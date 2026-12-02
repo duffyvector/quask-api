@@ -1,0 +1,325 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "WebChat Agent Declarative Logic Schema",
+  "description": "Complete JSON schema for WebChat agent logic configuration",
+  "version": "1.0",
+  
+  "definitions": {
+    "WebChatAgentLogic": {
+      "type": "object",
+      "required": ["version", "name"],
+      "properties": {
+        "version": {
+          "type": "string",
+          "description": "Schema version for backward compatibility",
+          "examples": ["1.0"]
+        },
+        "name": {
+          "type": "string",
+          "description": "Human-readable agent name",
+          "examples": ["Window Sales Agent", "Customer Support"]
+        },
+        "description": {
+          "type": "string",
+          "description": "What this agent does"
+        },
+        "settings": {
+          "$ref": "#/definitions/AgentSettings"
+        },
+        "paths": {
+          "type": "array",
+          "description": "Decision paths evaluated in order",
+          "items": {
+            "$ref": "#/definitions/DecisionPath"
+          }
+        },
+        "fallback": {
+          "$ref": "#/definitions/DecisionPath",
+          "description": "Path executed if no other paths match"
+        }
+      }
+    },
+    
+    "AgentSettings": {
+      "type": "object",
+      "description": "Global agent configuration",
+      "properties": {
+        "maxContextChunks": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 5,
+          "description": "Maximum knowledge chunks for RAG"
+        },
+        "similarityThreshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.5,
+          "description": "Minimum similarity score (0-1)"
+        },
+        "temperature": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.7,
+          "description": "AI model temperature (affects creativity)"
+        },
+        "maxTokens": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 4096,
+          "default": 2048,
+          "description": "Maximum response tokens"
+        },
+        "expandQueries": {
+          "type": "boolean",
+          "default": true,
+          "description": "Expand vague queries for better search"
+        },
+        "includeSourceReferences": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include source references in response"
+        }
+      }
+    },
+    
+    "DecisionPath": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique path identifier",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Human-readable path name"
+        },
+        "description": {
+          "type": "string",
+          "description": "What this path does"
+        },
+        "conditions": {
+          "type": "array",
+          "description": "Conditions that must be met (all evaluated)",
+          "items": {
+            "$ref": "#/definitions/Condition"
+          }
+        },
+        "actions": {
+          "type": "array",
+          "description": "Actions to execute if conditions met",
+          "items": {
+            "$ref": "#/definitions/Action"
+          }
+        },
+        "nestedPaths": {
+          "type": "array",
+          "description": "Nested decision paths for if/else logic",
+          "items": {
+            "$ref": "#/definitions/DecisionPath"
+          }
+        }
+      }
+    },
+    
+    "Condition": {
+      "type": "object",
+      "required": ["type", "target"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "contains",
+            "matches",
+            "equals",
+            "greaterThan",
+            "lessThan",
+            "hasProperty",
+            "in",
+            "startsWith",
+            "endsWith"
+          ],
+          "description": "Type of condition"
+        },
+        "target": {
+          "type": "string",
+          "enum": [
+            "userInput",
+            "userInputLower",
+            "context",
+            "time",
+            "userData"
+          ],
+          "description": "What to evaluate"
+        },
+        "value": {
+          "description": "Value to compare against (type depends on condition type)",
+          "oneOf": [
+            { "type": "string" },
+            { "type": "number" },
+            { "type": "array" },
+            { "type": "object" }
+          ]
+        },
+        "operator": {
+          "type": "string",
+          "enum": ["and", "or"],
+          "default": "and",
+          "description": "How to combine with next condition"
+        },
+        "negate": {
+          "type": "boolean",
+          "default": false,
+          "description": "Invert the condition (NOT)"
+        },
+        "expression": {
+          "type": "string",
+          "description": "Custom expression for advanced conditions"
+        }
+      }
+    },
+    
+    "Action": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["rag", "appointment", "redirect", "transform", "aggregate"],
+          "description": "Type of action"
+        },
+        "config": {
+          "oneOf": [
+            { "$ref": "#/definitions/RagActionConfig" },
+            { "$ref": "#/definitions/AppointmentActionConfig" },
+            { "$ref": "#/definitions/RedirectActionConfig" },
+            { "$ref": "#/definitions/TransformActionConfig" },
+            { "$ref": "#/definitions/AggregateActionConfig" }
+          ],
+          "description": "Action-specific configuration"
+        },
+        "outputVar": {
+          "type": "string",
+          "description": "Variable name to store result"
+        },
+        "stopOnError": {
+          "type": "boolean",
+          "default": false,
+          "description": "Stop execution if this action fails"
+        }
+      }
+    },
+    
+    "RagActionConfig": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Search query (supports {userInput} substitution)"
+        },
+        "topK": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50,
+          "default": 5,
+          "description": "Number of results to retrieve"
+        },
+        "similarityThreshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Minimum similarity threshold"
+        },
+        "resultTransform": {
+          "type": "string",
+          "description": "Transform results expression"
+        },
+        "promptTemplate": {
+          "type": "string",
+          "description": "Custom prompt template (supports {userInput})"
+        }
+      }
+    },
+    
+    "AppointmentActionConfig": {
+      "type": "object",
+      "properties": {
+        "step": {
+          "type": "string",
+          "enum": ["start", "selectPostalCode", "selectCounty", "selectStore", "confirmBooking"],
+          "description": "Appointment flow step"
+        },
+        "message": {
+          "type": "string",
+          "description": "Custom message for this step"
+        },
+        "formatting": {
+          "type": "object",
+          "description": "Custom styling/formatting"
+        }
+      }
+    },
+    
+    "RedirectActionConfig": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "enum": ["appointment", "dashboard", "api", "escalation", "custom"],
+          "description": "Target handler"
+        },
+        "parameters": {
+          "type": "object",
+          "description": "Parameters to pass to handler"
+        }
+      }
+    },
+    
+    "TransformActionConfig": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["filter", "map", "aggregate", "format", "custom"],
+          "description": "Type of transformation"
+        },
+        "expression": {
+          "type": "string",
+          "description": "Transformation expression"
+        },
+        "input": {
+          "type": "string",
+          "description": "Input variable to transform"
+        }
+      }
+    },
+    
+    "AggregateActionConfig": {
+      "type": "object",
+      "properties": {
+        "sources": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Variables to aggregate"
+        },
+        "method": {
+          "type": "string",
+          "enum": ["combine", "merge", "concat", "priority"],
+          "description": "Aggregation method"
+        },
+        "priority": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Priority order for sources"
+        }
+      }
+    }
+  },
+  
+  "type": "object",
+  "$ref": "#/definitions/WebChatAgentLogic"
+}

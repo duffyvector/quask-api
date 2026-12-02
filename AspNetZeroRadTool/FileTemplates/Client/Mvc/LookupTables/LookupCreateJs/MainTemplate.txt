@@ -1,0 +1,36 @@
+(function ($) {
+    app.modals.{{Entity_Name_Here}}{{NP_Foreign_Entity_Name_Here}}LookupCreateModal = function () {
+
+        var _modalManager;
+
+        var _{{entity_Name_Plural_Here}}Service = abp.services.app.{{entity_Name_Plural_Here}};
+        var _$form = null;
+
+        this.init = function (modalManager) {
+            _modalManager = modalManager;
+            _$form = _modalManager.getModal().find('form[name={{NP_Foreign_Entity_Name_Here}}LookupCreateForm]');
+            _$form.validate();
+
+            _$form.find('.date-picker').daterangepicker(app.createDateTimePickerOptions());
+        };
+
+        this.save = function () {
+            if (!_$form.valid()) {
+                return;
+            }
+
+            var input = _$form.serializeFormToObject();
+
+            _modalManager.setBusy(true);
+            _{{entity_Name_Plural_Here}}Service.create{{NP_Foreign_Entity_Name_Here}}ForLookup(input)
+                .done(function (result) {
+                    abp.notify.info(app.localize('SavedSuccessfully'));
+                    _modalManager.setResult(result);
+                    _modalManager.close();
+                })
+                .always(function () {
+                    _modalManager.setBusy(false);
+                });
+        };
+    };
+})(jQuery);

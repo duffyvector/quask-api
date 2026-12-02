@@ -1,0 +1,127 @@
+{
+"propertyTemplates":[
+		{
+			"placeholder" : "{{Property_Looped_Template_Here}}",
+			"condition" : "{{Property_Listed_Here}} == true",
+			"templates" : [
+					{
+					"type" : "enum",
+					"content" : "            <div class=\"col-6 mb-3\">
+                <h6>@L(\"{{Property_Name_Here}}\") :</h6>
+                @L(\"Enum_{{Property_Type_Here}}_\" + (int)Model.{{Entity_Name_Here}}.{{Property_Name_Here}})
+            </div>
+"
+					},
+					{
+					"type" : "file",
+					"content" : "            <div class=\"col-6 mb-3\">
+                <h6>@L(\"{{Property_Name_Here}}\") :</h6>
+                <a href=\"@(\"/File/DownloadBinaryFile?id=\" + Model.{{Entity_Name_Here}}.{{Property_Name_Here}})\" target=\"_blank\">@Model.{{Entity_Name_Here}}.{{Property_Name_Here}}FileName</a>
+            </div>
+"
+					},
+					{
+					"type" : "jsonClass",
+					"content" : "            <div class=\"col-6 mb-3\">
+                <h6>@L(\"{{Property_Name_Here}}\") :</h6>
+                @if (Model.{{Entity_Name_Here}}.{{Property_Name_Here}} != null) {
+                    @foreach (var prop in Model.{{Entity_Name_Here}}.{{Property_Name_Here}}.GetType().GetProperties()) {
+                        <div class=\"row mb-1\">
+                            <div class=\"col-4 fw-bold text-muted small\">@prop.Name</div>
+                            <div class=\"col-8 small\">@(prop.GetValue(Model.{{Entity_Name_Here}}.{{Property_Name_Here}})?.ToString() ?? \"-\")</div>
+                        </div>
+                    }
+                } else {
+                    <span>-</span>
+                }
+            </div>
+"
+					},
+                    {
+                    "type" : "jsonObject",
+                    "content" : "            <div class=\"col-6 mb-3\">\n                <h6>@L(\"{{Property_Name_Here}}\") :</h6>\n                @if (!string.IsNullOrWhiteSpace(Model.{{Entity_Name_Here}}.{{Property_Name_Here}})) {\n                    <pre class=\"mb-0 text-wrap\">@Model.{{Entity_Name_Here}}.{{Property_Name_Here}}</pre>\n                } else {\n                    <span>-</span>\n                }\n            </div>\n"
+                    },
+					{
+					"type" : "listPrimitive",
+					"content" : "            <div class=\"col-6 mb-3\">
+                <h6>@L(\"{{Property_Name_Here}}\") :</h6>
+                @if (Model.{{Entity_Name_Here}}.{{Property_Name_Here}} != null) {
+                    @string.Join(\", \", Model.{{Entity_Name_Here}}.{{Property_Name_Here}})
+                } else {
+                    <span>-</span>
+                }
+            </div>
+"
+					},
+                    {
+                    "type" : "listPrimitiveNumeric",
+                    "content" : "            <div class=\"col-6 mb-3\">\n                <h6>@L(\"{{Property_Name_Here}}\") :</h6>\n                @(Model.{{Entity_Name_Here}}.{{Property_Name_Here}} != null ? string.Join(\", \", Model.{{Entity_Name_Here}}.{{Property_Name_Here}}) : \"-\")\n            </div>\n"
+                    },
+                    {
+                    "type" : "List<DateTime>",
+                    "content" : "            <div class=\"col-6 mb-3\">\n                <h6>@L(\"{{Property_Name_Here}}\") :</h6>\n                @(Model.{{Entity_Name_Here}}.{{Property_Name_Here}} != null ? string.Join(\", \", Model.{{Entity_Name_Here}}.{{Property_Name_Here}}) : \"-\")\n            </div>\n"
+                    },
+					{
+					"type" : "default",
+					"content" : "            <div class=\"col-6 mb-3\">
+                <h6>@L(\"{{Property_Name_Here}}\") :</h6>
+                @Model.{{Entity_Name_Here}}.{{Property_Name_Here}}
+            </div>
+"
+					}
+				]
+		}
+	],
+"navigationPropertyTemplates":[
+		{
+			"placeholder" : "{{NP_Looped_Template_Here}}",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : "            <div class=\"col-6 mb-3\">
+                <h6>(@L(\"{{NP_Foreign_Entity_Name_Here}}\")) @L(\"{{NP_Display_Property_Name_Here}}\") :</h6>
+                @Model.{{NP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}
+            </div>
+"
+					}
+				]
+		}
+	],
+	"conditionalTemplates": [
+        {
+            "placeholder": "{{Container_Class_V3_Here}}",
+            "condition": "",
+            "content": "@(await GetContainerClass())"
+        },
+        {
+            "placeholder": "{{Page_Header}}",
+             "condition": "",
+             "content": "
+                  @{
+                      var breadcrumbs = new List<BreadcrumbItem>()
+                      {
+                          new BreadcrumbItem(\"/{{App_Area_Name_Here}}/{{Entity_Name_Plural_Here}}\", L(\"{{Entity_Name_Plural_Here}}\")),
+                          new BreadcrumbItem(L(\"Details\")),
+                      };
+                   }
+                  <abp-page-subheader title='@L(\"Details\")' breadcrumbs=\"breadcrumbs\">
+                  </abp-page-subheader>
+             "
+        },
+        {
+            "placeholder": "{{Card_Class_Here}}",
+            "condition": "",
+            "content": "card card-custom gutter-b"
+        },
+        {
+            "placeholder": "{{Card_Body_Class_Here}}",
+            "condition": "",
+            "content": "card-body"
+        },
+        {
+            "placeholder": "{{Using_Tag_Helper_Here}}",
+            "condition": "",
+            "content": "@using {{Namespace_Here}}.Web.TagHelpers"
+        }
+    ]
+}

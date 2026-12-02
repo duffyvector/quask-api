@@ -1,0 +1,295 @@
+/*
+ * EXAMPLE: Window Issue Classification & Routing Logic
+ * 
+ * This JSON configuration shows how to use image classification to route to specific support paths.
+ * 
+ * FLOW:
+ * 1. User uploads image of window problem
+ * 2. Vision AI classifies the issue (cracked, leak, seal failure, etc.)
+ * 3. Routes to the appropriate GuidedFlow topic or nested path
+ * 4. Provides targeted troubleshooting/solutions
+ */
+
+{
+  "version": "1.0",
+  "name": "Window Issue Support Agent",
+  "description": "Analyzes window problem images and routes to specific troubleshooting guides",
+  
+  "settings": {
+    "maxContextChunks": 5,
+    "similarityThreshold": 0.6,
+    "temperature": 0.7,
+    "maxTokens": 2048,
+    "expandQueries": true,
+    "includeSourceReferences": true
+  },
+
+  "paths": [
+    {
+      "id": "window_image_analysis",
+      "name": "Window Issue Image Analysis",
+      "description": "Main entry point - analyzes uploaded window images",
+      "conditions": [
+        {
+          "type": "hasProperty",
+          "target": "images",
+          "value": "count",
+          "operator": "and"
+        }
+      ],
+      "actions": [
+        {
+          "type": "image_classify",
+          "config": {
+            "classificationDomain": "window_issues",
+            "expectedClassifications": [
+              "cracked_window",
+              "water_leak",
+              "seal_failure",
+              "wont_slide",
+              "draft",
+              "fogged_glass",
+              "broken_hardware",
+              "frame_damage"
+            ],
+            "minimumConfidenceThreshold": 0.70,
+            "analysisPrompt": "Analyze this image of a window problem. Identify the specific issue: is it cracked, leaking, has seal failure, won't slide, drafty, fogged, has broken hardware, or frame damage? Provide your assessment with confidence level."
+          },
+          "outputVar": "classificationResult"
+        }
+      ],
+      "nestedPaths": [
+        {
+          "id": "cracked_window_path",
+          "name": "Cracked Window Detected",
+          "conditions": [
+            {
+              "type": "equals",
+              "target": "classificationResult.classificationId",
+              "value": "cracked_window"
+            }
+          ],
+          "actions": [
+            {
+              "type": "rag",
+              "config": {
+                "query": "cracked window repair how to fix broken glass safety hazards",
+                "topK": 5,
+                "similarityThreshold": 0.6,
+                "promptTemplate": "The customer has uploaded a photo of a cracked window. Based on our knowledge base, provide guidance on: 1) Is it safe to use? 2) Can it be repaired? 3) Replacement options and cost estimates."
+              },
+              "outputVar": "crackedWindowAdvice"
+            }
+          ]
+        },
+
+        {
+          "id": "water_leak_path",
+          "name": "Water Leak Detected",
+          "conditions": [
+            {
+              "type": "equals",
+              "target": "classificationResult.classificationId",
+              "value": "water_leak"
+            }
+          ],
+          "actions": [
+            {
+              "type": "rag",
+              "config": {
+                "query": "window water leak causes repair emergency damage prevention moisture",
+                "topK": 5,
+                "similarityThreshold": 0.6,
+                "promptTemplate": "The customer has water leaking through their window. This is urgent. Provide: 1) Immediate steps to prevent damage, 2) Root cause analysis, 3) Permanent repair solution, 4) When to call a professional."
+              },
+              "outputVar": "leakRepairAdvice"
+            }
+          ]
+        },
+
+        {
+          "id": "seal_failure_path",
+          "name": "Seal Failure Detected",
+          "conditions": [
+            {
+              "type": "equals",
+              "target": "classificationResult.classificationId",
+              "value": "seal_failure"
+            }
+          ],
+          "actions": [
+            {
+              "type": "rag",
+              "config": {
+                "query": "window seal weather stripping caulk replacement air infiltration",
+                "topK": 5,
+                "similarityThreshold": 0.6,
+                "promptTemplate": "The window seal has failed, allowing air/water infiltration. Provide: 1) What seal components failed, 2) DIY temporary fix, 3) Professional replacement process, 4) Prevention of future failures."
+              },
+              "outputVar": "sealRepairAdvice"
+            }
+          ]
+        },
+
+        {
+          "id": "wont_slide_path",
+          "name": "Window Won't Slide Detected",
+          "conditions": [
+            {
+              "type": "equals",
+              "target": "classificationResult.classificationId",
+              "value": "wont_slide"
+            }
+          ],
+          "actions": [
+            {
+              "type": "rag",
+              "config": {
+                "query": "window stuck won't slide lubrication track cleaning maintenance",
+                "topK": 5,
+                "similarityThreshold": 0.6,
+                "promptTemplate": "The window won't slide or operate smoothly. Provide: 1) Common causes (dirt, paint, misalignment), 2) DIY troubleshooting steps, 3) Lubrication recommendations, 4) When to call a professional."
+              },
+              "outputVar": "operationAdvice"
+            }
+          ]
+        },
+
+        {
+          "id": "draft_path",
+          "name": "Air Draft Detected",
+          "conditions": [
+            {
+              "type": "equals",
+              "target": "classificationResult.classificationId",
+              "value": "draft"
+            }
+          ],
+          "actions": [
+            {
+              "type": "rag",
+              "config": {
+                "query": "window draft air infiltration weatherization energy efficiency insulation",
+                "topK": 5,
+                "similarityThreshold": 0.6,
+                "promptTemplate": "The window is leaking air (drafty). Provide: 1) Energy efficiency impact, 2) DIY sealing options, 3) Caulking/weatherstripping guidance, 4) When replacement is needed."
+              },
+              "outputVar": "draftAdvice"
+            }
+          ]
+        },
+
+        {
+          "id": "fogged_glass_path",
+          "name": "Fogged Glass Detected",
+          "conditions": [
+            {
+              "type": "equals",
+              "target": "classificationResult.classificationId",
+              "value": "fogged_glass"
+            }
+          ],
+          "actions": [
+            {
+              "type": "rag",
+              "config": {
+                "query": "window fogged condensation double pane glass seal failure moisture",
+                "topK": 5,
+                "similarityThreshold": 0.6,
+                "promptTemplate": "The window glass is fogged/condensed between panes, indicating seal failure. Provide: 1) Causes, 2) Visibility concerns, 3) Repair options, 4) Replacement process and warranties."
+              },
+              "outputVar": "foggedGlassAdvice"
+            }
+          ]
+        },
+
+        {
+          "id": "broken_hardware_path",
+          "name": "Broken Hardware Detected",
+          "conditions": [
+            {
+              "type": "equals",
+              "target": "classificationResult.classificationId",
+              "value": "broken_hardware"
+            }
+          ],
+          "actions": [
+            {
+              "type": "rag",
+              "config": {
+                "query": "window hardware locks handles hinges replacement repair",
+                "topK": 5,
+                "similarityThreshold": 0.6,
+                "promptTemplate": "The window hardware (locks, handles, hinges) is broken. Provide: 1) Safety implications, 2) Replacement parts, 3) DIY vs professional repair, 4) Cost estimates."
+              },
+              "outputVar": "hardwareAdvice"
+            }
+          ]
+        },
+
+        {
+          "id": "frame_damage_path",
+          "name": "Frame Damage Detected",
+          "conditions": [
+            {
+              "type": "equals",
+              "target": "classificationResult.classificationId",
+              "value": "frame_damage"
+            }
+          ],
+          "actions": [
+            {
+              "type": "rag",
+              "config": {
+                "query": "window frame rot damage wood replacement structural integrity",
+                "topK": 5,
+                "similarityThreshold": 0.6,
+                "promptTemplate": "The window frame is damaged (rot, cracks, warping). Provide: 1) Structural safety assessment, 2) Repair vs replacement decision, 3) Damage extent indicators, 4) Professional assessment recommendation."
+              },
+              "outputVar": "frameDamageAdvice"
+            }
+          ]
+        },
+
+        {
+          "id": "unknown_issue_path",
+          "name": "Unable to Classify Issue",
+          "conditions": [
+            {
+              "type": "equals",
+              "target": "classificationResult.classificationId",
+              "value": "unknown"
+            }
+          ],
+          "actions": [
+            {
+              "type": "rag",
+              "config": {
+                "query": "window problems troubleshooting general support contact service",
+                "topK": 5,
+                "similarityThreshold": 0.5,
+                "promptTemplate": "We couldn't clearly identify the window issue from the image. Ask the customer to: 1) Describe the problem in words, 2) Provide additional photos from different angles, or 3) Schedule a professional assessment. Provide contact information."
+              },
+              "outputVar": "generalSupport"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+
+  "fallback": {
+    "id": "general_window_support",
+    "name": "General Window Support",
+    "actions": [
+      {
+        "type": "rag",
+        "config": {
+          "query": "{userInput}",
+          "topK": 5,
+          "similarityThreshold": 0.45
+        }
+      }
+    ]
+  }
+}

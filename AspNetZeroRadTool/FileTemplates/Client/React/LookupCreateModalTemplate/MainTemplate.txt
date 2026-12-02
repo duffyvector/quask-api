@@ -1,0 +1,70 @@
+import React, { useState } from "react";
+import { Modal, Form, Input, InputNumber, Switch, Select, DatePicker, message } from "antd";
+import {
+  {{Owner_Entity_Name_Plural_Here}}ServiceProxy,
+  Create{{Entity_Name_Here}}ForLookupInput,
+} from "@api/generated/service-proxies";
+import { useServiceProxy } from "@/api/service-proxy-factory";
+import L from "@/lib/L";
+{{Enum_Type_Import_Here}}
+
+interface {{Entity_Name_Here}}LookupCreateModalProps {
+  visible: boolean;
+  onClose: () => void;
+  onCreated: (id: {{NP_Id_Type_TS_Here}}, displayValue: string) => void;
+}
+
+const {{Entity_Name_Here}}LookupCreateModal: React.FC<{{Entity_Name_Here}}LookupCreateModalProps> = ({
+  visible,
+  onClose,
+  onCreated,
+}) => {
+  const {{owner_Entity_Name_Plural_Here}}Service = useServiceProxy({{Owner_Entity_Name_Plural_Here}}ServiceProxy, []);
+  const [form] = Form.useForm();
+  const [saving, setSaving] = useState(false);
+
+  const handleSave = async () => {
+    try {
+      const values = await form.validateFields();
+      setSaving(true);
+
+      const input = Create{{Entity_Name_Here}}ForLookupInput.fromJS(values);
+      {{Set_DateTime_Value_For_Lookup_Here}}
+
+      const result = await {{owner_Entity_Name_Plural_Here}}Service.create{{NP_Foreign_Entity_Name_Here}}ForLookup(input);
+
+      message.success(L("SavedSuccessfully"));
+      form.resetFields();
+      onCreated(result.id!, result.displayName ?? "");
+    } catch (error: any) {
+      if (error?.errorFields) return;
+      throw error;
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleCancel = () => {
+    form.resetFields();
+    onClose();
+  };
+
+  return (
+    <Modal
+      title={L("CreateNew{{Entity_Name_Here}}")}
+      open={visible}
+      onCancel={handleCancel}
+      onOk={handleSave}
+      confirmLoading={saving}
+      width={600}
+      zIndex={1200}
+      destroyOnClose
+    >
+      <Form form={form} layout="vertical">
+{{Property_Form_Items_Here}}
+      </Form>
+    </Modal>
+  );
+};
+
+export default {{Entity_Name_Here}}LookupCreateModal;

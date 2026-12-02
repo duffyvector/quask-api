@@ -1,0 +1,12 @@
+{{Enum_Using_Looped_Template_Here}}
+{{Json_Class_Using_Looped_Template_Here}}
+{{Using_Collections_Generic_Here}}
+using System;
+using System.ComponentModel.DataAnnotations;
+
+namespace {{Owner_Namespace_Here}}.{{Owner_Namespace_Relative_Full_Here}}.Dtos;
+
+public class Create{{Entity_Name_Here}}ForLookupInput
+{
+{{Property_Looped_Template_Here}}
+}

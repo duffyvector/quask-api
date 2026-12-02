@@ -1,0 +1,4 @@
+{
+	"path" : "{{Namespace_Here}}.Application.Shared\\{{Namespace_Relative_Full_Reverse_Slash_Here}}\\Dtos\\BulkUpdate{{Entity_Name_Plural_Here}}BooleanInput.cs",
+	"condition": "{{Create_Bulk_Update_Boolean_Here}} == true && {{Has_Bool_Type_Property}} == true"
+}

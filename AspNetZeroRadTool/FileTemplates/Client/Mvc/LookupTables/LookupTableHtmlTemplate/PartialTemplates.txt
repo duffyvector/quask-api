@@ -1,0 +1,44 @@
+{
+"conditionalTemplates":[
+        {
+            "placeholder": "{{Container_Class_V3_Here}}",
+            "condition": "",
+            "content": "@(await GetContainerClass())"
+        },
+        {
+            "placeholder": "{{Card_Class_Here}}",
+            "condition": "",
+            "content": "card card-custom gutter-b"
+        },
+        {
+            "placeholder": "{{Card_Body_Class_Here}}",
+            "condition": "",
+            "content": "card-body"
+        },
+        {
+            "placeholder": "{{Form_Class_Here}}",
+            "condition": "",
+            "content": "form"
+        },
+        {
+            "placeholder": "{{Input_Group_Here}}",
+            "condition": "",
+            "content": "form-group"
+        },
+        {
+            "placeholder": "{{Table_Width_100_Here}}",
+            "condition": "",
+            "content": "width=\"100%\""
+        },
+        {
+            "placeholder": "{{Lookup_Create_Button_Here}}",
+            "condition": "{{NP_Has_Foreign_Entity_Config_Here}} == True && {{Is_Master_Detail_Page_Child_Here}} == false",
+            "content": "<div class=\"px-8 pb-3\"><button class=\"btn btn-sm btn-success\" id=\"Create{{NP_Foreign_Entity_Name_Here}}Button\" type=\"button\"><i class=\"fa fa-plus\"></i> @L(\"CreateNew{{NP_Foreign_Entity_Name_Here}}\")</button></div>"
+        },
+        {
+            "placeholder": "{{NP_Parent_Hidden_Field_Here}}",
+            "condition": "{{NP_Has_Parent_Here}} == True",
+            "content": "<input type=\"hidden\" id=\"{{NP_Foreign_Entity_Name_Here}}ParentId\" value=\"@Model.ParentId\" />"
+        }
+	]
+}

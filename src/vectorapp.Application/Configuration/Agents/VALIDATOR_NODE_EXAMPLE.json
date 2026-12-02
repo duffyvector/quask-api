@@ -1,0 +1,358 @@
+{
+  "id": "window-support-with-validators",
+  "name": "Window Support with Input Validation",
+  "description": "Interactive flow for window support with postal code and phone validation",
+  "version": "1.0",
+  "entryNodeId": "start-message",
+  "settings": {
+    "maxValidationRetries": 3,
+    "timeoutSeconds": 300,
+    "allowBacktrack": false,
+    "defaultErrorMessage": "Sorry, I didn't understand that. Please try again."
+  },
+  "nodes": {
+    "start-message": {
+      "id": "start-message",
+      "type": "message",
+      "name": "Welcome Message",
+      "message": "?? Welcome to Window Support! I'm here to help with your window needs.",
+      "nextNodeId": "postal-input"
+    },
+    "postal-input": {
+      "id": "postal-input",
+      "type": "input",
+      "name": "Ask for Postal Code",
+      "prompt": "What's your postal code?",
+      "fieldType": "text",
+      "variableName": "postalCode",
+      "required": true,
+      "placeholder": "e.g., 12345",
+      "helpText": "We use this to find nearby service locations",
+      "errorMessage": "Please enter a postal code",
+      "nextNodeId": "postal-validator"
+    },
+    "postal-validator": {
+      "id": "postal-validator",
+      "type": "validator",
+      "name": "Validate Postal Code",
+      "description": "Check if postal code is in service area",
+      "variableName": "postalCode",
+      "validationStrategy": "allowedValues",
+      "strategyConfig": "{\"values\": [\"01001\", \"02101\", \"03101\", \"04101\", \"12345\", \"23456\", \"34567\"], \"caseSensitive\": false}",
+      "maxRetries": 3,
+      "errorMessage": "Sorry, postal code '{value}' is not in our service area.",
+      "maxRetriesExceededMessage": "We can't find a matching service area. Let's try another approach.",
+      "helpMessage": "We service: 01001, 02101, 03101, 04101, 12345, 23456, 34567",
+      "normalizeOnSuccess": "{\"transform\": \"uppercase\"}",
+      "successNodeId": "product-type-question",
+      "errorNodeId": "service-unavailable",
+      "resultVariableName": "postalCodeValid",
+      "errorDetailVariableName": "postalCodeError"
+    },
+    "service-unavailable": {
+      "id": "service-unavailable",
+      "type": "message",
+      "name": "Service Unavailable",
+      "message": "?? Unfortunately, we don't currently service your area. Please contact us at 1-800-WINDOWS for alternative options.",
+      "nextNodeId": "end-error"
+    },
+    "product-type-question": {
+      "id": "product-type-question",
+      "type": "input",
+      "name": "Ask Product Type",
+      "prompt": "What type of product are you interested in?",
+      "fieldType": "select",
+      "variableName": "productType",
+      "required": true,
+      "placeholder": "Please select one...",
+      "options": ["Windows", "Doors", "Skylights", "Get Quote"],
+      "errorMessage": "Please select a valid product type",
+      "nextNodeId": null,
+      "switchNodeId": "product-router"
+    },
+    "product-router": {
+      "id": "product-router",
+      "type": "switch",
+      "name": "Route by Product Type",
+      "variableName": "productType",
+      "matchType": "exact",
+      "caseSensitive": false,
+      "routes": {
+        "Windows": "window-issue-question",
+        "Doors": "doors-info",
+        "Skylights": "skylights-info",
+        "Get Quote": "phone-input"
+      },
+      "defaultNodeId": "unknown-product"
+    },
+    "window-issue-question": {
+      "id": "window-issue-question",
+      "type": "input",
+      "name": "Ask Window Issue",
+      "prompt": "What's your window issue?",
+      "fieldType": "select",
+      "variableName": "windowIssue",
+      "required": true,
+      "options": [
+        "Cracked Glass",
+        "Water Leak",
+        "Won't Open",
+        "Foggy/Condensation",
+        "Replacement",
+        "Other"
+      ],
+      "errorMessage": "Please select an issue type",
+      "nextNodeId": null,
+      "switchNodeId": "issue-router"
+    },
+    "issue-router": {
+      "id": "issue-router",
+      "type": "switch",
+      "name": "Route by Issue",
+      "variableName": "windowIssue",
+      "matchType": "exact",
+      "caseSensitive": false,
+      "routes": {
+        "Cracked Glass": "urgency-question",
+        "Water Leak": "urgency-question",
+        "Won't Open": "urgency-question",
+        "Replacement": "phone-input",
+        "Foggy/Condensation": "condensation-info",
+        "Other": "phone-input"
+      },
+      "defaultNodeId": "unknown-issue"
+    },
+    "urgency-question": {
+      "id": "urgency-question",
+      "type": "input",
+      "name": "Ask Urgency",
+      "prompt": "How urgent is this issue?",
+      "fieldType": "select",
+      "variableName": "urgency",
+      "required": true,
+      "options": [
+        "Emergency (Today)",
+        "Urgent (This Week)",
+        "Standard (This Month)"
+      ],
+      "errorMessage": "Please select an urgency level",
+      "nextNodeId": null,
+      "switchNodeId": "urgency-router"
+    },
+    "urgency-router": {
+      "id": "urgency-router",
+      "type": "switch",
+      "name": "Route by Urgency",
+      "variableName": "urgency",
+      "matchType": "exact",
+      "caseSensitive": false,
+      "routes": {
+        "Emergency (Today)": "emergency-confirmation",
+        "Urgent (This Week)": "urgent-info",
+        "Standard (This Month)": "phone-input"
+      },
+      "defaultNodeId": "unknown-urgency"
+    },
+    "emergency-confirmation": {
+      "id": "emergency-confirmation",
+      "type": "confirmation",
+      "name": "Emergency Confirmation",
+      "message": "?? Emergency service will be dispatched immediately.\n\nThis will incur emergency fees. Are you sure you want to proceed?",
+      "yesNodeId": "phone-input",
+      "noNodeId": "standard-service-message",
+      "resultVariableName": "emergencyConfirmed",
+      "yesButtonText": "Yes, Emergency",
+      "noButtonText": "Standard Service"
+    },
+    "standard-service-message": {
+      "id": "standard-service-message",
+      "type": "message",
+      "name": "Standard Service Message",
+      "message": "Got it! Standard service will handle your request this week.",
+      "nextNodeId": "phone-input"
+    },
+    "urgent-info": {
+      "id": "urgent-info",
+      "type": "message",
+      "name": "Urgent Service Info",
+      "message": "? Your urgent request will be handled this week.\n\nOur team typically responds within 24 business hours.",
+      "nextNodeId": "phone-input"
+    },
+    "condensation-info": {
+      "id": "condensation-info",
+      "type": "message",
+      "name": "Condensation Self-Help",
+      "message": "?? **Condensation on Windows - Self-Service Tips:**\n\n? Ensure proper ventilation\n? Use exhaust fans in bathrooms\n? Reduce indoor humidity\n? Check window seals\n\nIf the issue persists, we recommend a professional inspection.",
+      "nextNodeId": "quote-question"
+    },
+    "quote-question": {
+      "id": "quote-question",
+      "type": "input",
+      "name": "Quote or Done",
+      "prompt": "Would you like a quote for inspection or repair?",
+      "fieldType": "select",
+      "variableName": "wantQuote",
+      "required": true,
+      "options": ["Yes, Get Quote", "No, I'm Done"],
+      "nextNodeId": null,
+      "switchNodeId": "quote-router"
+    },
+    "quote-router": {
+      "id": "quote-router",
+      "type": "switch",
+      "name": "Quote Decision",
+      "variableName": "wantQuote",
+      "matchType": "contains",
+      "caseSensitive": false,
+      "routes": {
+        "Yes": "phone-input",
+        "No": "done-message"
+      },
+      "defaultNodeId": "done-message"
+    },
+    "phone-input": {
+      "id": "phone-input",
+      "type": "input",
+      "name": "Collect Phone Number",
+      "prompt": "What's the best phone number to reach you?",
+      "fieldType": "text",
+      "variableName": "phoneNumber",
+      "required": true,
+      "placeholder": "(555) 123-4567",
+      "errorMessage": "Please enter a phone number",
+      "helpText": "We'll use this to contact you about your request",
+      "nextNodeId": "phone-validator"
+    },
+    "phone-validator": {
+      "id": "phone-validator",
+      "type": "validator",
+      "name": "Validate Phone Number",
+      "description": "Ensure phone number has valid format",
+      "variableName": "phoneNumber",
+      "validationStrategy": "regex",
+      "strategyConfig": "{\"pattern\": \"^[\\\\d\\\\s\\\\-\\\\(\\\\)\\\\+]{10,}$\", \"caseSensitive\": false}",
+      "maxRetries": 2,
+      "errorMessage": "'{value}' doesn't look like a valid phone number.",
+      "maxRetriesExceededMessage": "We couldn't validate the phone number. Please contact us directly at 1-800-WINDOWS.",
+      "helpMessage": "Enter at least 10 digits (e.g., 555-123-4567 or (555) 123-4567)",
+      "normalizeOnSuccess": "{\"transform\": \"format\", \"formatPattern\": \"(###) ###-####\"}",
+      "successNodeId": "name-input",
+      "errorNodeId": "contact-support",
+      "resultVariableName": "phoneValid",
+      "errorDetailVariableName": "phoneError"
+    },
+    "contact-support": {
+      "id": "contact-support",
+      "type": "message",
+      "name": "Contact Support",
+      "message": "?? We couldn't validate the phone number. Please call us directly at 1-800-WINDOWS to schedule your service.",
+      "nextNodeId": "end-success"
+    },
+    "name-input": {
+      "id": "name-input",
+      "type": "input",
+      "name": "Collect Name",
+      "prompt": "What's your name?",
+      "fieldType": "text",
+      "variableName": "customerName",
+      "required": true,
+      "placeholder": "John Doe",
+      "errorMessage": "Please enter your name",
+      "nextNodeId": "service-request-action"
+    },
+    "service-request-action": {
+      "id": "service-request-action",
+      "type": "action",
+      "name": "Create Service Request",
+      "description": "Submit the service request to the backend",
+      "actionType": "webhook",
+      "config": "{\"method\": \"POST\", \"url\": \"/api/service-requests\", \"headers\": {\"Content-Type\": \"application/json\"}, \"body\": {\"customerName\": \"{customerName}\", \"postalCode\": \"{postalCode}\", \"productType\": \"{productType}\", \"phoneNumber\": \"{phoneNumber}\"}}",
+      "resultVariableName": "serviceRequestId",
+      "successNodeId": "completion-message",
+      "errorNodeId": "error-message",
+      "executingMessage": "Creating your service request...",
+      "successMessage": "Service request created successfully!",
+      "waitForCompletion": true
+    },
+    "completion-message": {
+      "id": "completion-message",
+      "type": "end",
+      "name": "Success End",
+      "message": "? Your service request has been submitted!\n\n**Details:**\n• Name: {customerName}\n• Postal Code: {postalCode}\n• Product: {productType}\n• Phone: {phoneNumber}\n\nWe'll contact you shortly to confirm your appointment.",
+      "exitStatus": "success",
+      "returnVariables": [
+        "customerName",
+        "postalCode",
+        "productType",
+        "windowIssue",
+        "urgency",
+        "phoneNumber",
+        "postalCodeValid",
+        "phoneValid"
+      ]
+    },
+    "doors-info": {
+      "id": "doors-info",
+      "type": "message",
+      "name": "Doors Info",
+      "message": "?? Great! You're interested in Doors.\n\nOur door specialists are standing by to help.",
+      "nextNodeId": "phone-input"
+    },
+    "skylights-info": {
+      "id": "skylights-info",
+      "type": "message",
+      "name": "Skylights Info",
+      "message": "?? Perfect! You're interested in Skylights.\n\nSkylight specialists will provide expert guidance.",
+      "nextNodeId": "phone-input"
+    },
+    "unknown-product": {
+      "id": "unknown-product",
+      "type": "message",
+      "name": "Unknown Product",
+      "message": "I didn't recognize that product type. Please try again.",
+      "nextNodeId": "product-type-question"
+    },
+    "unknown-issue": {
+      "id": "unknown-issue",
+      "type": "message",
+      "name": "Unknown Issue",
+      "message": "I didn't recognize that issue. Please try again.",
+      "nextNodeId": "window-issue-question"
+    },
+    "unknown-urgency": {
+      "id": "unknown-urgency",
+      "type": "message",
+      "name": "Unknown Urgency",
+      "message": "I didn't recognize that urgency level. Please try again.",
+      "nextNodeId": "urgency-question"
+    },
+    "done-message": {
+      "id": "done-message",
+      "type": "end",
+      "name": "Done",
+      "message": "Thank you for using Window Support. Have a great day! ??",
+      "exitStatus": "success"
+    },
+    "error-message": {
+      "id": "error-message",
+      "type": "end",
+      "name": "Error End",
+      "message": "? Sorry, there was an error creating your request.\n\nPlease try again or contact us directly at 1-800-WINDOWS.",
+      "exitStatus": "error"
+    },
+    "end-error": {
+      "id": "end-error",
+      "type": "end",
+      "name": "Service Unavailable End",
+      "message": "We're sorry we can't help at this time.",
+      "exitStatus": "cancelled"
+    },
+    "end-success": {
+      "id": "end-success",
+      "type": "end",
+      "name": "Alternative Contact End",
+      "message": "Thank you for contacting us. Our team will be in touch!",
+      "exitStatus": "success"
+    }
+  }
+}

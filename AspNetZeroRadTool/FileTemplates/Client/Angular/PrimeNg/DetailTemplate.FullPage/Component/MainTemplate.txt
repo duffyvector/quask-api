@@ -1,0 +1,45 @@
+﻿import { Component, ViewChild, {{Injector_Component_Import_Here}} Output, EventEmitter, OnInit{{Modal_Signal_Import_Here}} } from '@angular/core';
+import { {{Entity_Name_Plural_Here}}ServiceProxy, Get{{Entity_Name_Here}}ForViewDto, {{Entity_Name_Here}}Dto {{Enum_Import_Here}}} from '@shared/service-proxies/service-proxies';
+import { AppComponentBase } from '@shared/common/app-component-base';
+import { ActivatedRoute } from '@angular/router';
+import { appModuleAnimation } from '@shared/animations/routerTransition';
+{{Import_App_Const_Here}}
+{{Import_Breadcrumb_Here}}
+{{Import_Standalone_Imports_Here}}
+
+@Component({
+    templateUrl: './{{master_Detail_Child_Prefix_Here}}view-{{entity_Name_Dash_Case_Here}}.component.html',
+    animations: [appModuleAnimation()],
+    {{Components_For_Standalone_Here}}
+})
+export class {{Master_Detail_Child_Pascal_Case_Prefix_Here}}View{{Entity_Name_Here}}Component extends AppComponentBase implements OnInit {
+    {{Service_Inject_Set_Here}}
+
+    {{Active_Def_Here}}
+    {{Saving_Def_Here}}
+
+    readonly item = signal<Get{{Entity_Name_Here}}ForViewDto>(new Get{{Entity_Name_Here}}ForViewDto());
+{{Enum_Def_Here}}
+{{Breadcrumb_Definitions_Here}}
+    constructor(
+
+    ) {
+        super();
+        const item = new Get{{Entity_Name_Here}}ForViewDto();
+        item.{{entity_Name_Here}} = new {{Entity_Name_Here}}Dto();
+        this.item.set(item);
+    }
+
+    ngOnInit(): void {
+        this.show(this._activatedRoute.snapshot.queryParams['id']);
+    }
+
+    show({{entity_Name_Here}}Id: {{Primary_Key_Type_Here}}): void {
+      this._{{entity_Name_Plural_Here}}ServiceProxy.get{{Entity_Name_Here}}ForView({{entity_Name_Here}}Id).subscribe(result => {
+                 this.item.set(result);
+                {{Active_Set_True_Here}}
+            });
+    }
+
+    {{Get_Download_Url_Here}}
+}

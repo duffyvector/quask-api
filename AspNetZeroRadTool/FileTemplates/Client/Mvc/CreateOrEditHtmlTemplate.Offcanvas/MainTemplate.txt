@@ -1,0 +1,53 @@
+{{Enum_Using_Looped_Template_Here}}
+@using System.Globalization
+@using {{Namespace_Here}}.Web.Areas.{{App_Area_Name_Here}}.Models.Common.Modals
+@using {{Namespace_Here}}.Web.Areas.{{App_Area_Name_Here}}.Models.{{Entity_Name_Plural_Here}}
+@model {{Master_Detail_Child_Pascal_Case_Prefix_Here}}CreateOrEdit{{Entity_Name_Here}}ModalViewModel
+@using Abp.Extensions
+@await Html.PartialAsync("~/Areas/{{App_Area_Name_Here}}/Views/Common/Modals/_ModalHeader.cshtml", new ModalHeaderViewModel(Model.IsEditMode ? (L("Edit{{Entity_Name_Here}}")) : L("CreateNew{{Entity_Name_Here}}")))
+
+<div class="modal-body">
+        <div id="{{Entity_Name_Here}}InformationsTab">
+            <form name="{{Entity_Name_Here}}InformationsForm" role="form" novalidate class="form-validation">
+
+                @if (Model.IsEditMode)
+                {
+                    <input type="hidden" name="id" value="@Model.{{Entity_Name_Here}}.Id" />
+                }
+
+                {{NP_Looped_Template_After_V110000_Here}}
+                {{Property_Looped_Template_After_V110000_Here}}
+
+            </form>
+        </div>
+</div>
+
+@await Html.PartialAsync("~/Areas/{{App_Area_Name_Here}}/Views/Common/Modals/_ModalFooterWithSaveAndCancel.cshtml")
+
+<script>
+    (function () {
+        var $modal = $('.modal').last();
+        if ($modal.length && !$modal.hasClass('drawer-mode')) {
+            $modal.addClass('drawer-mode');
+
+            var style = document.createElement('style');
+            style.textContent =
+                '.modal.drawer-mode .modal-dialog {' +
+                '  position: fixed; top: 0; right: 0; bottom: 0;' +
+                '  margin: 0; width: 500px; max-width: 100%;' +
+                '  height: 100%; transform: translateX(100%);' +
+                '  transition: transform 0.3s ease;' +
+                '}' +
+                '.modal.drawer-mode.show .modal-dialog {' +
+                '  transform: translateX(0);' +
+                '}' +
+                '.modal.drawer-mode .modal-content {' +
+                '  height: 100%; border: 0; border-radius: 0;' +
+                '}' +
+                '.modal.drawer-mode .modal-body {' +
+                '  overflow-y: auto; flex: 1;' +
+                '}';
+            document.head.appendChild(style);
+        }
+    })();
+</script>

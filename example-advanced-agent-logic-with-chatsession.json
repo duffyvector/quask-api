@@ -1,0 +1,223 @@
+{
+  "version": "1.0",
+  "name": "Advanced Window Sales Agent with ChatSession",
+  "description": "Complete example using ChatSession for intelligent routing and personalization",
+  
+  "settings": {
+    "maxContextChunks": 5,
+    "similarityThreshold": 0.5,
+    "temperature": 0.7,
+    "maxTokens": 2048,
+    "expandQueries": true,
+    "includeSourceReferences": true
+  },
+  
+  "paths": [
+    {
+      "id": "returning-customer-pending-appt",
+      "name": "Returning Customer with Pending Appointment",
+      "description": "Greet returning customer and help with their pending appointment",
+      "conditions": [
+        {
+          "type": "equals",
+          "target": "returningcustomer",
+          "value": true
+        },
+        {
+          "type": "contains",
+          "target": "appointmentstatus",
+          "value": "Pending",
+          "operator": "and"
+        }
+      ],
+      "actions": [
+        {
+          "type": "rag",
+          "config": {
+            "query": "appointment confirmation reschedule {customerName} window consultation",
+            "topK": 5,
+            "similarityThreshold": 0.6,
+            "promptTemplate": "Welcome back {customerName}! You have a pending window appointment. Help them confirm or reschedule it."
+          }
+        }
+      ]
+    },
+    
+    {
+      "id": "new-customer-with-location",
+      "name": "New Customer with Location Info",
+      "description": "Greet new customer and provide location-specific information",
+      "conditions": [
+        {
+          "type": "equals",
+          "target": "returningcustomer",
+          "value": false
+        },
+        {
+          "type": "hasProperty",
+          "target": "postalcode",
+          "value": "true",
+          "operator": "and"
+        }
+      ],
+      "actions": [
+        {
+          "type": "rag",
+          "config": {
+            "query": "welcome new customer window types options {postalCode} {county} stores locations",
+            "topK": 5,
+            "similarityThreshold": 0.5,
+            "promptTemplate": "Greet {customerName} and show window options available in their area: {postalCode}, {county}."
+          }
+        }
+      ]
+    },
+    
+    {
+      "id": "new-customer-no-location",
+      "name": "New Customer without Location",
+      "description": "Welcome new customer and ask for location",
+      "conditions": [
+        {
+          "type": "equals",
+          "target": "returningcustomer",
+          "value": false
+        },
+        {
+          "type": "hasProperty",
+          "target": "postalcode",
+          "value": "false",
+          "operator": "or"
+        }
+      ],
+      "actions": [
+        {
+          "type": "rag",
+          "config": {
+            "query": "welcome introduction window types what area postal code location",
+            "topK": 5,
+            "promptTemplate": "Welcome to our window sales! Ask {customerName} about their general interest in windows and get their location."
+          }
+        }
+      ]
+    },
+    
+    {
+      "id": "long-conversation-path",
+      "name": "Long Conversation - Offer Escalation",
+      "description": "For customers in conversation >30 min, offer direct specialist assistance",
+      "conditions": [
+        {
+          "type": "greaterThan",
+          "target": "sessionduration",
+          "value": 30
+        }
+      ],
+      "actions": [
+        {
+          "type": "rag",
+          "config": {
+            "query": "specialist consultation free quote appointment scheduling {customerName}",
+            "topK": 5,
+            "similarityThreshold": 0.7,
+            "promptTemplate": "Thank you {customerName} for your detailed questions about windows. It seems like you might benefit from speaking with one of our window specialists. Offer to schedule a personalized consultation or free quote."
+          }
+        }
+      ]
+    },
+    
+    {
+      "id": "appointment-scheduled",
+      "name": "Customer with Confirmed Appointment",
+      "description": "Provide pre-appointment information and tips",
+      "conditions": [
+        {
+          "type": "contains",
+          "target": "appointmentstatus",
+          "value": "Confirmed"
+        }
+      ],
+      "actions": [
+        {
+          "type": "rag",
+          "config": {
+            "query": "appointment preparation tips what to expect {customerName} home visit consultation",
+            "topK": 5,
+            "similarityThreshold": 0.6,
+            "promptTemplate": "Great! {customerName}, I see your appointment is confirmed. Here's what to expect and how to prepare for your window consultation."
+          }
+        }
+      ]
+    },
+    
+    {
+      "id": "email-provided",
+      "name": "Customer Provided Email",
+      "description": "Offer email updates and promotions",
+      "conditions": [
+        {
+          "type": "hasProperty",
+          "target": "customeremail",
+          "value": "true"
+        }
+      ],
+      "actions": [
+        {
+          "type": "rag",
+          "config": {
+            "query": "special offers promotions email updates {customerName} seasonal deals",
+            "topK": 3,
+            "promptTemplate": "Perfect! {customerName}, we'll send updates to {customerEmail}. We have some special offers you might be interested in."
+          }
+        }
+      ]
+    },
+    
+    {
+      "id": "phone-provided-location",
+      "name": "Customer with Phone and Location",
+      "description": "Full context - provide comprehensive local service info",
+      "conditions": [
+        {
+          "type": "hasProperty",
+          "target": "customerphone",
+          "value": "true"
+        },
+        {
+          "type": "hasProperty",
+          "target": "postalcode",
+          "value": "true",
+          "operator": "and"
+        }
+      ],
+      "actions": [
+        {
+          "type": "rag",
+          "config": {
+            "query": "local service {postalCode} {county} free estimate appointment booking {customerName}",
+            "topK": 5,
+            "similarityThreshold": 0.6,
+            "promptTemplate": "Thanks for providing your contact info, {customerName}! We can schedule a visit in your area ({postalCode}, {county}). I'll have our team call you at {customerPhone} to confirm."
+          }
+        }
+      ]
+    }
+  ],
+  
+  "fallback": {
+    "id": "general-rag",
+    "name": "General RAG Search",
+    "description": "Default: Search knowledge base with user query",
+    "actions": [
+      {
+        "type": "rag",
+        "config": {
+          "query": "{userInput}",
+          "topK": 5,
+          "similarityThreshold": 0.4,
+          "promptTemplate": "Answer the customer's question about our windows and services based on the knowledge base."
+        }
+      }
+    ]
+  }
+}

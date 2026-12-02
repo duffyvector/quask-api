@@ -1,0 +1,18 @@
+@using {{Owner_Namespace_Here}}.Web.Areas.{{App_Area_Name_Here}}.Startup
+@using {{Owner_Namespace_Here}}.Web.Areas.{{App_Area_Name_Here}}.Models.Common.Modals
+{{Enum_Using_Looped_Template_Here}}
+
+@section Scripts
+    {
+    <script abp-src="/view-resources/Areas/{{App_Area_Name_Here}}/Views/{{Owner_Entity_Name_Plural_Here}}/_{{Owner_Entity_Name_Here}}{{NP_Foreign_Entity_Name_Here}}LookupCreateModal.js" asp-append-version="true"></script>
+}
+
+@await Html.PartialAsync("~/Areas/{{App_Area_Name_Here}}/Views/Common/Modals/_ModalHeader.cshtml", new ModalHeaderViewModel(L("CreateNew{{Entity_Name_Here}}")))
+
+<div class="modal-body">
+    <form name="{{NP_Foreign_Entity_Name_Here}}LookupCreateForm" role="form" novalidate class="form-validation">
+{{Property_Looped_Template_Here}}
+    </form>
+</div>
+
+@await Html.PartialAsync("~/Areas/{{App_Area_Name_Here}}/Views/Common/Modals/_ModalFooterWithSaveAndCancel.cshtml")

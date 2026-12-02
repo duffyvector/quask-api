@@ -1,0 +1,106 @@
+{
+  "EntityName": "TextMessage",
+  "EntityNamePlural": "TextMessages",
+  "TableName": "TextMessages",
+  "Namespace": "vectorapp.TextMessaging",
+  "DbContextName": "vectorappDbContext",
+  "CreateUserFriendlyUrl": true,
+  "GenerateAppService": true,
+  "GenerateApplicationDtoClasses": true,
+  "GenerateApplicationServiceInterfaceAndClass": true,
+  "GenerateApplicationServiceAsyncMethods": true,
+  "GenerateRepository": true,
+  "GeneratePermissions": true,
+  "GenerateTestClass": true,
+  "GenerateController": true,
+  "GenerateAngularComponent": false,
+  "GenerateMvcController": false,
+  "GenerateMvcView": false,
+  "Enum": false,
+  "EnumValue": null,
+  "BaseClass": "FullAuditedEntity",
+  "AuthorizationProvider": "vectorapp",
+  "ModuleName": "TextMessaging",
+  "Properties": [
+    {
+      "Name": "TenantId",
+      "Type": "int",
+      "IsNullable": true,
+      "DisplayAttribute": "Tenant",
+      "Description": "Tenant ID for multi-tenant isolation"
+    },
+    {
+      "Name": "PhoneNumber",
+      "Type": "string",
+      "IsNullable": false,
+      "MaxLength": 20,
+      "IsRequired": true,
+      "DisplayAttribute": "Phone Number",
+      "Description": "Recipient phone number in E.164 format (e.g., +1-555-0123)"
+    },
+    {
+      "Name": "MessageBody",
+      "Type": "string",
+      "IsNullable": false,
+      "MaxLength": 4096,
+      "IsRequired": true,
+      "DisplayAttribute": "Message Body",
+      "Description": "SMS message text content"
+    },
+    {
+      "Name": "MessageType",
+      "Type": "string",
+      "IsNullable": false,
+      "MaxLength": 50,
+      "IsRequired": true,
+      "DisplayAttribute": "Message Type",
+      "Description": "Message direction: Outbound or Inbound"
+    },
+    {
+      "Name": "Status",
+      "Type": "string",
+      "IsNullable": false,
+      "MaxLength": 50,
+      "IsRequired": true,
+      "DisplayAttribute": "Status",
+      "Description": "Current status: Pending, Sent, Delivered, Failed, Received"
+    },
+    {
+      "Name": "ConversationThreadId",
+      "Type": "Guid",
+      "IsNullable": true,
+      "DisplayAttribute": "Conversation Thread",
+      "Description": "Links to conversation/thread this message belongs to"
+    },
+    {
+      "Name": "TwilioMessageSid",
+      "Type": "string",
+      "IsNullable": true,
+      "MaxLength": 34,
+      "DisplayAttribute": "Twilio Message SID",
+      "Description": "Twilio message identifier (e.g., SMxxxxxxxxxxxxxxxxxxxxxxxxxxxxx)"
+    },
+    {
+      "Name": "SentTime",
+      "Type": "DateTime",
+      "IsNullable": true,
+      "DisplayAttribute": "Sent Time",
+      "Description": "When message was sent to Twilio"
+    },
+    {
+      "Name": "DeliveredTime",
+      "Type": "DateTime",
+      "IsNullable": true,
+      "DisplayAttribute": "Delivered Time",
+      "Description": "When Twilio confirmed delivery to phone"
+    },
+    {
+      "Name": "ErrorMessage",
+      "Type": "string",
+      "IsNullable": true,
+      "MaxLength": 500,
+      "DisplayAttribute": "Error Message",
+      "Description": "Error details if sending failed"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+	"path" : "app\\{{menu_Position_Here}}\\{{parent_Namespace_Dash_Case_Here}}\\{{parent_Entity_Name_Plural_Dash_Case_Here}}\\{{master_Detail_Child_Prefix_Here}}view-{{entity_Name_Dash_Case_Here}}-modal.component.ts",
+	"condition" : "{{Is_Master_Detail_Page_Child_Here}} == true && {{Create_View_Only_Here}} == true"
+}

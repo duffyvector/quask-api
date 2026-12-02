@@ -1,0 +1,63 @@
+import React, { useEffect, useState } from "react";
+import { useParams, useNavigate } from "react-router-dom";
+import { Card, Descriptions, Spin } from "antd";
+import { useServiceProxy } from "@/api/service-proxy-factory";
+import {
+  Get{{Entity_Name_Here}}ForViewDto,
+  {{Entity_Name_Plural_Here}}ServiceProxy,{{Enum_Type_Import_Here}}
+} from "@api/generated/service-proxies";
+import L from "@/lib/L";{{DateTime_Import_Here}}{{File_Prop_Import_Here}}
+{{Get_Download_Url_Here}}
+const View{{Entity_Name_Here}}Page: React.FC = () => {
+  const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
+  const {{entity_Name_Plural_Here}}Service = useServiceProxy({{Entity_Name_Plural_Here}}ServiceProxy, []);
+
+  const [loading, setLoading] = useState(false);
+  const [data, setData] = useState<Get{{Entity_Name_Here}}ForViewDto | undefined>();
+
+  useEffect(() => {
+    if (id) {
+      loadEntity();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id]);
+
+  const loadEntity = async () => {
+    setLoading(true);
+    try {
+      const result = await {{entity_Name_Plural_Here}}Service.get{{Entity_Name_Here}}ForView({{Parse_Primary_Key_Here}});
+      setData(result);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <Card
+      title={
+        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <button
+            type="button"
+            className="btn btn-sm btn-light"
+            onClick={() => navigate(-1)}
+          >
+            <i className="fa fa-arrow-left" />
+          </button>
+          {L("View{{Entity_Name_Here}}")}
+        </div>
+      }
+    >
+      <Spin spinning={loading}>
+        {data && (
+          <Descriptions bordered column={1}>
+            {{Property_View_Items_Here}}
+            {{NP_View_Items_Here}}
+          </Descriptions>
+        )}
+      </Spin>
+    </Card>
+  );
+};
+
+export default View{{Entity_Name_Here}}Page;

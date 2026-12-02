@@ -1,0 +1,63 @@
+import { Component, inject, viewChild, output, signal } from '@angular/core';
+import { ModalDirective } from 'ngx-bootstrap/modal';
+import { finalize } from 'rxjs/operators';
+import { {{Owner_Entity_Name_Plural_Here}}ServiceProxy, Create{{Entity_Name_Here}}ForLookupInput } from '@shared/service-proxies/service-proxies';
+import { AppComponentBase } from '@shared/common/app-component-base';
+{{Import_Datetime_Here}}
+{{Import_DateTime_Service_Here}}
+import { FormsModule } from '@angular/forms';
+import { ValidationMessagesComponent } from '@shared/utils/validation-messages.component';
+import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
+{{DateTime_Component_Imports_Here}}
+
+@Component({
+    selector: '{{Owner_Entity_Name_Dash_Case_Here}}-{{nP_Foreign_Entity_Name_Dash_Case_Here}}-lookup-create-modal',
+    templateUrl: './{{Owner_Entity_Name_Dash_Case_Here}}-{{nP_Foreign_Entity_Name_Dash_Case_Here}}-lookup-create-modal.component.html',
+    styleUrls: ['./{{Owner_Entity_Name_Dash_Case_Here}}-{{nP_Foreign_Entity_Name_Dash_Case_Here}}-lookup-create-modal.component.less'],
+    imports: [
+        FormsModule,
+        ModalDirective,
+        ValidationMessagesComponent,
+        ButtonBusyDirective,
+        {{DateTime_Component_Here}}
+    ]
+})
+export class {{Owner_Entity_Name_Here}}{{NP_Foreign_Entity_Name_Here}}LookupCreateModalComponent extends AppComponentBase {
+    private _{{owner_Entity_Name_Plural_Here}}ServiceProxy = inject({{Owner_Entity_Name_Plural_Here}}ServiceProxy);
+    {{Get_DateTime_Service_Here}}
+
+    readonly modal = viewChild<ModalDirective>('lookupCreateModal');
+    readonly modalSave = output<any>();
+
+    readonly active = signal<boolean>(false);
+    readonly saving = signal<boolean>(false);
+
+    {{entity_Name_Here}}: Create{{Entity_Name_Here}}ForLookupInput = new Create{{Entity_Name_Here}}ForLookupInput();
+
+    constructor() {
+        super();
+    }
+
+    show(): void {
+        this.{{entity_Name_Here}} = new Create{{Entity_Name_Here}}ForLookupInput();{{Property_Datetime_Init_Looped_Template_Here}}
+        this.active.set(true);
+        this.modal()!.show();
+    }
+
+    save(): void {
+        this.saving.set(true);
+        this._{{owner_Entity_Name_Plural_Here}}ServiceProxy.create{{NP_Foreign_Entity_Name_Here}}ForLookup(this.{{entity_Name_Here}})
+            .pipe(finalize(() => this.saving.set(false)))
+            .subscribe((result) => {
+                this.notify.info(this.l('SavedSuccessfully'));
+                this.active.set(false);
+                this.modal()!.hide();
+                this.modalSave.emit(result);
+            });
+    }
+
+    close(): void {
+        this.active.set(false);
+        this.modal()!.hide();
+    }
+}

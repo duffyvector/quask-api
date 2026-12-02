@@ -1,0 +1,82 @@
+    <div {{Container_Attribute_Here}}>
+        <div class="{{Card_Class_Here}}">
+           {{Card_Header_Here}}
+            <div class="{{Card_Body_Here}}">
+                <form class="{{Form_Class_Here}}" autocomplete="off">
+                    <div>
+                        <div class="row align-items-center">
+                            <div class="col-xl-12">
+
+                                {{Filter_Form_Group_Here}}
+                            </div>
+                        </div>
+						 <div class="row" [hidden]="!advancedFiltersAreShown">
+						 	<div class="col-md-12">
+
+						     </div>
+
+
+{{Property_Filter_Template_Here}}
+
+{{NP_Filter_Template_Here}}
+
+                        </div>
+                        <div class="row my-4">
+                            <div class="col-sm-12">
+                                {{NgIf_Show_Advanced_Filters_Condition_IfSyntax}}
+                                    <span class="clickable-item text-muted"  (click)="advancedFiltersAreShown=!advancedFiltersAreShown"><i class="fa fa-angle-down"></i> {{l("ShowAdvancedFilters")}}</span>
+                                {{If_Syntax_Close}}
+                                {{NgIf_Hide_Advanced_Filters_Condition_IfSyntax}}
+                                    <span class="clickable-item text-muted"  (click)="advancedFiltersAreShown=!advancedFiltersAreShown"><i class="fa fa-angle-up"></i> {{l("HideAdvancedFilters")}}</span>
+                                {{If_Syntax_Close}}
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="row align-items-center">
+                    <!--<NgZorro-Table-Start>-->
+                    <div class="nz-datatable-container col-12"
+                         [busyIf]="nzTableHelper.isLoading()">
+                        {{Action_Menu_Shared_Here}}
+                        <nz-table #dataTable
+                                      [nzData]="nzTableHelper.records()"
+                                      [nzFrontPagination]="false"
+                                      [nzShowPagination]="true"
+                                      [nzTotal]="nzTableHelper.totalRecordsCount()"
+                                      [nzPageIndex]="nzTableHelper.pageIndex()"
+                                      [nzPageSize]="nzTableHelper.pageSize()"
+                                      [nzPageSizeOptions]="nzTableHelper.predefinedRecordsCountPerPage"
+                                      [nzShowSizeChanger]="true"
+                                      [nzShowTotal]="rangeTemplate"
+                                      (nzQueryParams)="get{{Entity_Name_Plural_Here}}($event)"
+                                      [nzScroll]="{ x: '50rem' }">
+                            <thead>
+                                <tr>
+                                    <th nzWidth="130px" [hidden]="!isGrantedAny('{{Permission_Value_Here}}.Edit', '{{Permission_Value_Here}}.Delete')">{{l('Actions')}}</th>
+{{NP_Looped_Header_Template_Here}}{{Property_Looped_Header_Template_Here}}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (record of nzTableHelper.records(); track $index; let i = $index) {
+                                <tr>
+                                    <td style="width: 130px"
+                                        [hidden]="!isGrantedAny('{{Permission_Value_Here}}.Edit', '{{Permission_Value_Here}}.Delete')">
+                                       {{Action_Column_Here}}
+                                    </td>
+{{NP_Looped_Template_Here}}{{Property_Looped_Template_Here}}
+                                </tr>
+                                }
+                            </tbody>
+                            <ng-template #rangeTemplate let-total>{{'TotalRecordsCount' | localize:total}}</ng-template>
+                        </nz-table>
+                    </div>
+                    <!--<NgZorro-Table-End>-->
+                </div>
+            </div>
+        </div>
+    </div>
+    {{Create_Or_Edit_Modal_Tag_Here}}
+    {{Excel_Column_Selection_Modal_Tag_Here}}
+    {{View_Modal_Tag_Here}}
+    {{Json_Detail_Modal_Here}}

@@ -1,0 +1,171 @@
+{
+  "version": "1.0",
+  "name": "Appointment Scheduling Workflow",
+  "description": "Complete multi-step appointment collection: contact info ? postal code ? county ? date/time ? CRM submission",
+  
+  "settings": {
+    "maxContextChunks": 0,
+    "similarityThreshold": 0.5,
+    "temperature": 0.7,
+    "maxTokens": 2048,
+    "expandQueries": false,
+    "includeSourceReferences": false
+  },
+  
+  "paths": [
+    {
+      "id": "appointment-workflow-main",
+      "name": "Main Appointment Scheduling",
+      "description": "Entry point for appointment scheduling workflow",
+      
+      "conditions": [
+        {
+          "type": "in",
+          "target": "userInputLower",
+          "value": [
+            "schedule", "appointment", "book", "reserve",
+            "availability", "available", "meeting", "consultation",
+            "visit", "walkthrough", "walkthrough visit",
+            "can i see", "can you visit", "can you come",
+            "home visit", "site visit", "schedule a visit",
+            "book a time", "set up appointment", "make an appointment",
+            "reserve time", "book a consultation", "need to see",
+            "want to meet", "would like to visit"
+          ]
+        }
+      ],
+      
+      "actions": [
+        {
+          "type": "appointment_workflow_start",
+          "config": {
+            "step": "contact_info"
+          },
+          "outputVar": "workflowStarted"
+        }
+      ],
+      
+      "nestedPaths": [
+        {
+          "id": "urgent-appointment",
+          "name": "Urgent Appointment Detection",
+          "conditions": [
+            {
+              "type": "in",
+              "target": "userInputLower",
+              "value": [
+                "urgent", "asap", "today", "emergency", 
+                "right away", "immediately", "urgent appointment",
+                "emergency visit", "same day"
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": "appointment_workflow_start",
+              "config": {
+                "step": "contact_info",
+                "urgent": true,
+                "message": "I see this is urgent! Let me help you get scheduled as soon as possible."
+              },
+              "outputVar": "workflowStarted"
+            }
+          ]
+        },
+        {
+          "id": "after-hours-appointment",
+          "name": "After-Hours Appointment Request",
+          "conditions": [
+            {
+              "type": "in",
+              "target": "userInputLower",
+              "value": [
+                "evening", "weekend", "after hours", 
+                "night", "early morning", "late evening"
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": "appointment_workflow_start",
+              "config": {
+                "step": "contact_info",
+                "preferredTimeframe": "after_hours"
+              },
+              "outputVar": "workflowStarted"
+            }
+          ]
+        }
+      ]
+    },
+    
+    {
+      "id": "reschedule-appointment",
+      "name": "Reschedule Existing Appointment",
+      "conditions": [
+        {
+          "type": "in",
+          "target": "userInputLower",
+          "value": [
+            "reschedule", "change appointment", "different time", 
+            "move appointment", "reschedule appointment", "change time",
+            "reschedule visit", "need to reschedule"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "type": "appointment_workflow_start",
+          "config": {
+            "step": "contact_info",
+            "isReschedule": true,
+            "message": "I'll help you reschedule. What's your phone number or email associated with the appointment?"
+          },
+          "outputVar": "workflowStarted"
+        }
+      ]
+    },
+    
+    {
+      "id": "cancel-appointment",
+      "name": "Cancel Appointment",
+      "conditions": [
+        {
+          "type": "in",
+          "target": "userInputLower",
+          "value": [
+            "cancel", "cancel appointment", "cancel visit",
+            "need to cancel", "I can't make it", "can't make appointment"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "type": "appointment_cancel",
+          "config": {
+            "requireConfirmation": true
+          },
+          "outputVar": "cancelRequested"
+        }
+      ]
+    }
+  ],
+  
+  "fallback": {
+    "id": "default-rag-fallback",
+    "name": "General Knowledge Search (Fallback)",
+    "description": "If no appointment keywords detected, use RAG to search knowledge base",
+    "actions": [
+      {
+        "type": "rag",
+        "config": {
+          "query": "{userInput}",
+          "topK": 5,
+          "similarityThreshold": 0.4,
+          "promptTemplate": "Based on the context provided, answer the user's question: {userInput}"
+        },
+        "outputVar": "ragResult"
+      }
+    ]
+  }
+}

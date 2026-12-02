@@ -1,0 +1,22 @@
+@using {{Namespace_Here}}.Web.Areas.{{App_Area_Name_Here}}.Startup
+@using {{Namespace_Here}}.Web.Areas.{{App_Area_Name_Here}}.Models.{{Entity_Name_Plural_Here}}
+@model {{Entity_Name_Here}}ViewModel
+{{Using_Tag_Helper_Here}}
+@{
+    ViewBag.CurrentPageName = {{App_Area_Name_Here}}PageNames.{{Page_Names_Sub_Class_Name_Here}}.{{Entity_Name_Plural_Here}};
+}
+
+{{Page_Header}}
+
+<div class="{{Container_Class_V3_Here}}">
+    <div class="{{Card_Class_Here}}">
+        <div class="{{Card_Body_Class_Here}}">
+             <div id="{{Entity_Name_Here}}InformationsTab">
+                <div class="row">
+                    {{Property_Looped_Template_Here}}
+                    {{NP_Looped_Template_Here}}
+                </div>
+            </div>
+		</div>
+    </div>
+</div>

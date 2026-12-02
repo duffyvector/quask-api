@@ -1,0 +1,1674 @@
+{
+"propertyTemplates":[
+		{
+			"placeholder" : "{{Bulk_Boolean_Property_Allowed_Names_Here}}",
+			"condition" : "{{Create_Bulk_Update_Boolean_Here}} == true",
+			"templates" : [
+					{
+					"type" : "bool",
+					"content" : "\"{{Property_Name_Here}}\","
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Bulk_Boolean_Property_Update_Cases_Here}}",
+			"condition" : "{{Create_Bulk_Update_Boolean_Here}} == true",
+			"templates" : [
+					{
+					"type" : "bool",
+					"content" : "
+            case \"{{Property_Name_Here}}\":
+                await query.ExecuteUpdateAsync(s => s.SetProperty(e => e.{{Property_Name_Here}}, input.Value));
+                break;
+"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Bulk_Enum_Property_Allowed_Names_Here}}",
+			"condition" : "{{Create_Bulk_Update_Enum_Here}} == true",
+			"templates" : [
+					{
+					"type" : "enum",
+					"content" : "\"{{Property_Name_Here}}\","
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Bulk_Enum_Property_Update_Cases_Here}}",
+			"condition" : "{{Create_Bulk_Update_Enum_Here}} == true",
+			"templates" : [
+					{
+					"type" : "enum",
+					"content" : "
+            case \"{{Property_Name_Here}}\":
+                await query.ExecuteUpdateAsync(s => s.SetProperty(e => e.{{Property_Name_Here}}, ({{Property_Type_Here}})input.Value));
+                break;
+"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Property_Enum_Variable_Here}}",
+			"condition" : "{{Property_Advanced_Filter_Here}} == true",
+			"templates" : [
+					{
+					"type" : "enum",
+					"content" : "var {{property_Name_Here}}Filter = input.{{Property_Name_Here}}Filter.HasValue
+                        ? ({{Property_Type_Here}}) input.{{Property_Name_Here}}Filter
+                        : default;			
+					"
+					}
+				] 
+		},
+		{
+			"placeholder" : "{{Property_Query_Filter_Here}}",
+			"condition" : "{{Property_Advanced_Filter_Here}} == true && {{Is_Multi_Lingual_Property}} == false",
+			"templates" : [
+					{
+					"type" : "DateTime",
+					"content" : "
+						.WhereIf(input.Min{{Property_Name_Here}}Filter != null, e => e.{{Property_Name_Here}} >= input.Min{{Property_Name_Here}}Filter)
+						.WhereIf(input.Max{{Property_Name_Here}}Filter != null, e => e.{{Property_Name_Here}} <= input.Max{{Property_Name_Here}}Filter)"
+					},
+					{
+					"type" : "numeric",
+					"content" : "
+						.WhereIf(input.Min{{Property_Name_Here}}Filter != null, e => e.{{Property_Name_Here}} >= input.Min{{Property_Name_Here}}Filter)
+						.WhereIf(input.Max{{Property_Name_Here}}Filter != null, e => e.{{Property_Name_Here}} <= input.Max{{Property_Name_Here}}Filter)"
+					},
+					{
+					"type" : "enum",
+					"content" : "
+						.WhereIf(input.{{Property_Name_Here}}Filter.HasValue && input.{{Property_Name_Here}}Filter > -1, e => e.{{Property_Name_Here}} == {{property_Name_Here}}Filter)"
+					},
+					{
+					"type" : "string",
+					"content" : "
+							.WhereIf(!string.IsNullOrWhiteSpace(input.{{Property_Name_Here}}Filter),  e => e.{{Property_Name_Here}}.Contains(input.{{Property_Name_Here}}Filter))
+						"
+					},
+					{
+					"type" : "bool",
+					"content" : "
+						.WhereIf(input.{{Property_Name_Here}}Filter.HasValue && input.{{Property_Name_Here}}Filter > -1,  e => (input.{{Property_Name_Here}}Filter == 1 && e.{{Property_Name_Here}}) || (input.{{Property_Name_Here}}Filter == 0 && !e.{{Property_Name_Here}}) )"
+					},
+					{
+					"type" : "file",
+					"content" : ""
+					},
+					{
+					"type" : "jsonObject",
+					"content" : ""
+					},
+					{
+					"type" : "jsonClass",
+					"content" : ""
+					},
+					{
+					"type" : "listPrimitive",
+					"content" : ""
+					},
+					{
+					"type" : "default",
+					"content" : "
+						.WhereIf(!string.IsNullOrWhiteSpace(input.{{Property_Name_Here}}Filter.ToString()),  e => e.{{Property_Name_Here}}.ToString() == input.{{Property_Name_Here}}Filter.ToString())"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Property_Looped_Template_Here}}",
+			"condition" : "{{Is_Multi_Lingual_Property}} == false",
+			"templates" : [
+					{
+					"type" : "string",
+					"content" : " || e.{{Property_Name_Here}}.Contains(input.Filter)"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Check_Empty_Translations}}",
+			"condition" : "{{Is_Multi_Lingual_Property}} == true",
+			"templates" : [
+					{
+					"type" : "string",
+					"content" : " && x.{{Property_Name_Here}}.IsNullOrEmpty()"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Property_Manuel_Mapping_Here}}",
+			"condition" : "{{Property_Listed_Here}} == true && {{Is_Multi_Lingual_Property}} == false",
+			"templates" : [
+					{
+					"type" : "jsonClass",
+					"content" : "
+                                o.{{Property_Name_Here}}Json,"
+					},
+					{
+					"type" : "listPrimitive",
+					"content" : "
+                                o.{{Property_Name_Here}}Json,"
+					},
+					{
+					"type" : "default",
+					"content" : "
+                                o.{{Property_Name_Here}},"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Property_Manuel_Mapping_Inside_Here}}",
+			"condition" : "{{Property_Listed_Here}} == true && {{Is_Multi_Lingual_Property}} == false",
+			"templates" : [
+					{
+					"type" : "jsonClass",
+					"content" : "
+                                {{Property_Name_Here}} = string.IsNullOrEmpty(o.{{Property_Name_Here}}Json) ? new {{Property_Type_Here}}() : JsonSerializer.Deserialize<{{Property_Type_Here}}>(o.{{Property_Name_Here}}Json),"
+					},
+					{
+					"type" : "listPrimitive",
+					"content" : "
+                                {{Property_Name_Here}} = string.IsNullOrEmpty(o.{{Property_Name_Here}}Json) ? new {{Property_Type_Here}}() : JsonSerializer.Deserialize<{{Property_Type_Here}}>(o.{{Property_Name_Here}}Json),"
+					},
+					{
+					"type" : "default",
+					"content" : "
+                                {{Property_Name_Here}} = o.{{Property_Name_Here}},"
+					}
+				]
+		},
+		{
+            "placeholder" : "{{Remove_File_Prop_Here}}",            
+            "templates" : [
+                    {
+                    "type" : "file",
+                    "content" : "
+                    [AbpAuthorize(AppPermissions.{{Permission_Name_Here}}_Edit)]
+                    public virtual async Task Remove{{Property_Name_Here}}File(EntityDto{{Primary_Key_Inside_Tag_Here}} input)
+                    {
+                        var {{entity_Name_Here}} = await _{{entity_Name_Here}}Repository.FirstOrDefaultAsync(input.Id);
+                        if ({{entity_Name_Here}} == null)
+                        {
+                            throw new UserFriendlyException(L(\"EntityNotFound\"));
+                        }
+            
+                        if (!{{entity_Name_Here}}.{{Property_Name_Here}}.HasValue)
+                        {
+                            throw new UserFriendlyException(L(\"FileNotFound\"));
+                        }
+            
+                        await _binaryObjectManager.DeleteAsync({{entity_Name_Here}}.{{Property_Name_Here}}.Value);
+                        {{entity_Name_Here}}.{{Property_Name_Here}} = null;
+                    }        
+        "
+                    }
+                ]
+        },
+		{
+			"placeholder" : "{{File_Prop_Get_File_Name_Here}}",
+			"condition" : "{{Property_Listed_Here}} == true",
+			"templates" : [
+					{
+					"type" : "file",
+					"content" : "res.{{Entity_Name_Here}}.{{Property_Name_Here}}FileName = await GetBinaryFileName(o.{{Property_Name_Here}});
+					"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{File_Prop_Get_File_Name_For_Edit_Here}}",
+			"condition" : "{{Property_Listed_Here}} == true",
+			"templates" : [
+					{
+					"type" : "file",
+					"content" : "
+					output.{{Property_Name_Here}}FileName = await GetBinaryFileName({{entity_Name_Here}}.{{Property_Name_Here}});
+					"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{File_Prop_Get_File_Name_For_View_Here}}",
+			"condition" : "{{Property_Listed_Here}} == true",
+			"templates" : [
+					{
+					"type" : "file",
+					"content" : "
+					output.{{Entity_Name_Here}}.{{Property_Name_Here}}FileName = await GetBinaryFileName({{entity_Name_Here}}.{{Property_Name_Here}});
+					"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Use_Get_Binary_Object_From_Cache_Here}}",
+			"templates" : [
+					{
+					"type" : "file",
+					"content" : "
+						if(!string.IsNullOrEmpty(input.{{Property_Name_Here}}Token))
+						{
+							{{entity_Name_Here}}.{{Property_Name_Here}} = await GetBinaryObjectFromCache(input.{{Property_Name_Here}}Token);
+						}
+					"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Multi_Lingual_Property_Query_Filter_Here}}",
+			"condition" : "{{Property_Advanced_Filter_Here}} == true && {{Is_Multi_Lingual_Property}} == true",
+			"templates" : [
+					{
+					"type" : "string",
+					"content" : "
+							.WhereIf(!string.IsNullOrWhiteSpace(input.{{Property_Name_Here}}Filter), e => e.Translations.Any(t => t.{{Property_Name_Here}}.Contains(input.{{Property_Name_Here}}Filter)))
+						"
+					},
+				]
+		},
+	],
+"navigationPropertyTemplates":[
+		{
+			"placeholder" : "{{Bulk_Assign_Lookup_Allowed_Names_Here}}",
+			"viewType": "LookupTable",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : "\"{{NP_Name_Here}}\","
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Bulk_Assign_Lookup_Update_Cases_Here}}",
+			"viewType": "LookupTable",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : "
+            case \"{{NP_Name_Here}}\":
+                await query.ExecuteUpdateAsync(s => s.SetProperty(e => e.{{NP_Name_Here}}, {{Bulk_Assign_Lookup_Value_Here}}));
+                break;
+"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{NP_Loop_Include_In_GetList_Here}}",
+			"templates" : [
+					{
+					"relation" : "single",
+					"preventDuplicate" : true,
+					"content" : "
+						.Include( e => e.{{NP_Object_Name_Here}}Fk)"
+					}
+				]
+		},
+        {
+            "placeholder" : "{{NP_Excel_Export_Looped_Map_Join_Here}}",
+            "templates" : [					
+                    {
+                    "relation" : "single",
+                    "content" : ", {{NP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}} = {{NP_Excel_Export_Looped_Value_Here}}"
+                    }
+                ]
+        },        
+        {
+            "placeholder" : "{{NP_Manuel_Mapping_Inside_Here}}",
+            "templates" : [					
+                    {
+                    "relation" : "single",
+                    "content" : "
+                                {{NP_Name_Here}} = o.{{NP_Name_Here}},"
+                    }
+                ]
+        },
+		{
+			"placeholder" : "{{NP_Query_Filter_Here}}",
+			"templates" : [
+					{
+					"relation" : "single",
+					"preventDuplicate" : true,
+					"content" : "
+						.WhereIf(!string.IsNullOrWhiteSpace(input.{{NP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}Filter), e => {{NP_Filter_By_Display_Property_Name_Here}})"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{NP_Looped_Declaration_Here}}",
+			"templates" : [
+					{
+					"relation" : "single",
+					"preventDuplicate" : true,
+					"content" : "
+						{{NP_Looped_Declaration_Inject_Here}}
+					"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{NP_Looped_Primary_Declaration_Here}}",
+			"templates" : [
+					{
+					"relation" : "single",
+					"preventDuplicate" : true,
+					"content" : "
+						{{NP_Looped_Primary_Inject_Here}}
+					"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{NP_Looped_Ctor_Parameter_Here}}",
+			"templates" : [
+					{
+					"relation" : "single",
+					"preventDuplicate" : true,
+					"content" : ", IRepository<{{NP_Foreign_Entity_Name_Here}}, {{NP_Id_Type_Here}}> lookup{{NP_Foreign_Entity_Name_Here}}Repository"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{NP_Looped_Ctor_Initialize_Here}}",
+			"templates" : [
+					{
+					"relation" : "single",
+					"preventDuplicate" : true,
+					"content" : "_lookup{{NP_Foreign_Entity_Name_Here}}Repository = lookup{{NP_Foreign_Entity_Name_Here}}Repository;
+		"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{NP_Looped_Query_Join_Here}}",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : "
+                         join o{{Loop_Index}} in _lookup{{NP_Foreign_Entity_Name_Here}}Repository.GetAll() on o.{{NP_Name_Here}} equals o{{Loop_Index}}.Id into j{{Loop_Index}}
+                         from s{{Loop_Index}} in j{{Loop_Index}}.DefaultIfEmpty()
+                         "
+					}
+				]
+		},
+        {
+            "placeholder" : "{{Excel_Export_Master_Detail_Id_Filter_Here}}",
+            "templates" : [
+                    {
+                    "relation" : "single",
+                    "preventDuplicate" : true,
+                    "content" : "
+                        .WhereIf(input.{{NP_Name_Here}}Filter.HasValue, e => e.{{NP_Name_Here}} == input.{{NP_Name_Here}}Filter)"
+                    }
+                ]
+        },
+		{
+			"placeholder" : "{{NP_Looped_Map_Join_Here}}",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : ",
+                         	{{NP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}} = {{NP_Display_Properties_For_Looped_Map_Join_Implementation_Here}}"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{NP_Looped_Map_Join_Inside_Here}}",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : ",
+                         	{{NP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}} = o.{{NP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{NP_Loop_Include_In_Get_Here}}",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : "
+							{{NP_Loop_Include_In_Get_Implemantation_Here}}
+						"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{NP_Using_Looped_Template_Here}}",
+			"preventDuplicate":true,
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : "using {{NP_Namespace_Here}};
+"
+					},
+					{
+					"relation" : "multi",
+					"content" : "using {{NP_Namespace_Here}};
+"
+					},
+					{
+					"relation" : "single",
+					"viewType": "Dropdown",						
+					"preventDuplicate":true,
+					"content" : "using {{NP_Namespace_Here}};
+"
+					},
+				]
+		},
+		{
+			"placeholder" : "{{NP_Looped_GetAllForLookupTable_Here}}",
+			"templates" : [
+					{
+					"relation" : "single",
+					"preventDuplicate":true,
+					"viewType": "LookupTable",
+					"content" : "
+
+		[AbpAuthorize(AppPermissions.{{Permission_Name_Here}})]
+         public async Task<PagedResultDto<{{Entity_Name_Here}}{{NP_Foreign_Entity_Name_Here}}LookupTableDto>> GetAll{{NP_Foreign_Entity_Name_Here}}ForLookupTable(GetAllForLookupTableInput input)
+         {
+			{{NP_Looped_GetAllForLookupTable_Display_Name_Query_Field_Set_Here}}
+			{{NP_Looped_GetAllForLookupTable_Display_Name_Query_Int_Field_Set_Here}}
+             var query = _lookup{{NP_Foreign_Entity_Name_Here}}Repository.GetAll(){{NP_Translations_Include_In_Get_All_Lookup_Here}}{{NP_Parent_Filter_Input_WhereIf_Here}}.WhereIf(
+                    {{NP_Looped_GetAllForLookupTable_Display_Name_WhereIf_Query_Here}}
+                );
+
+            var totalCount = await query.CountAsync();
+
+            var {{nP_Foreign_Entity_Name_Here}}List = await query
+                .PageBy(input)
+                .ToListAsync();
+
+			var lookupTableDtoList = new List<{{Entity_Name_Here}}{{NP_Foreign_Entity_Name_Here}}LookupTableDto>();
+			foreach(var {{nP_Foreign_Entity_Name_Here}} in {{nP_Foreign_Entity_Name_Here}}List){
+				lookupTableDtoList.Add(new {{Entity_Name_Here}}{{NP_Foreign_Entity_Name_Here}}LookupTableDto
+				{
+					Id = {{nP_Foreign_Entity_Name_Here}}.Id{{NP_Id_Type_ToStringIfNeeded_Here}},
+					DisplayName =  {{NP_Looped_GetAllForLookupTable_Display_Name_Definition_For_ViewType_Lookup_Table_Here}}
+				});
+			}
+
+            return new PagedResultDto<{{Entity_Name_Here}}{{NP_Foreign_Entity_Name_Here}}LookupTableDto>(
+                totalCount,
+                lookupTableDtoList
+            );
+         }"
+		},
+		{
+		"relation" : "single",
+		"preventDuplicate":true,
+		"viewType": "Typeahead",
+		"content" : "
+
+		[AbpAuthorize(AppPermissions.{{Permission_Name_Here}})]
+         public async Task<PagedResultDto<{{Entity_Name_Here}}{{NP_Foreign_Entity_Name_Here}}LookupTableDto>> GetAll{{NP_Foreign_Entity_Name_Here}}ForLookupTable(GetAllForLookupTableInput input)
+         {
+			{{NP_Looped_GetAllForLookupTable_Display_Name_Query_Field_Set_Here}}
+			{{NP_Looped_GetAllForLookupTable_Display_Name_Query_Int_Field_Set_Here}}
+             var query = _lookup{{NP_Foreign_Entity_Name_Here}}Repository.GetAll(){{NP_Translations_Include_In_Get_All_Lookup_Here}}{{NP_Parent_Filter_Input_WhereIf_Here}}.WhereIf(
+                    {{NP_Looped_GetAllForLookupTable_Display_Name_WhereIf_Query_Here}}
+                );
+
+            var totalCount = await query.CountAsync();
+
+            var {{nP_Foreign_Entity_Name_Here}}List = await query
+                .PageBy(input)
+                .ToListAsync();
+
+			var lookupTableDtoList = new List<{{Entity_Name_Here}}{{NP_Foreign_Entity_Name_Here}}LookupTableDto>();
+			foreach(var {{nP_Foreign_Entity_Name_Here}} in {{nP_Foreign_Entity_Name_Here}}List){
+				lookupTableDtoList.Add(new {{Entity_Name_Here}}{{NP_Foreign_Entity_Name_Here}}LookupTableDto
+				{
+					Id = {{nP_Foreign_Entity_Name_Here}}.Id{{NP_Id_Type_ToStringIfNeeded_Here}},
+					DisplayName =  {{NP_Looped_GetAllForLookupTable_Display_Name_Definition_For_ViewType_Lookup_Table_Here}}
+				});
+			}
+
+            return new PagedResultDto<{{Entity_Name_Here}}{{NP_Foreign_Entity_Name_Here}}LookupTableDto>(
+                totalCount,
+                lookupTableDtoList
+            );
+         }"
+					},
+					{
+						"relation" : "single",
+						"preventDuplicate":true,
+						"viewType": "Dropdown",					
+						"content" : "
+			[AbpAuthorize(AppPermissions.{{Permission_Name_Here}})]
+			public async Task<List<{{Entity_Name_Here}}{{NP_Foreign_Entity_Name_Here}}LookupTableDto>> GetAll{{NP_Foreign_Entity_Name_Here}}ForTableDropdown({{NP_Parent_Filter_Dropdown_Param_Here}})
+			{
+				return await _lookup{{NP_Foreign_Entity_Name_Here}}Repository.GetAll(){{NP_Parent_Filter_WhereIf_Here}}
+					.Select({{nP_Foreign_Entity_Name_Here}} => new {{Entity_Name_Here}}{{NP_Foreign_Entity_Name_Here}}LookupTableDto
+					{
+						Id = {{nP_Foreign_Entity_Name_Here}}.Id{{NP_Id_Type_ToStringIfNeeded_Here}},
+						DisplayName = {{NP_Looped_GetAllForLookupTable_Display_Name_Definition_For_ViewType_Dropdown_Table_Here}}
+					}).ToListAsync();
+			}
+							"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{NP_Looped_CreateForLookup_Here}}",
+			"condition" : "{{NP_Has_Foreign_Entity_Config_Here}} == True && {{Is_Master_Detail_Page_Child_Here}} == false",
+			"templates" : [
+					{
+					"relation" : "single",
+					"preventDuplicate":true,
+					"viewType": "LookupTable",
+					"content" : "
+
+		[AbpAuthorize(AppPermissions.{{Permission_Name_Here}}_Create)]
+         public async Task<{{Entity_Name_Here}}{{NP_Foreign_Entity_Name_Here}}LookupTableDto> Create{{NP_Foreign_Entity_Name_Here}}ForLookup(Create{{NP_Foreign_Entity_Name_Here}}ForLookupInput input)
+         {
+            var {{nP_Foreign_Entity_Name_Here}} = ObjectMapper.Map<{{NP_Foreign_Entity_Name_Here}}>(input);
+
+            await _lookup{{NP_Foreign_Entity_Name_Here}}Repository.InsertAsync({{nP_Foreign_Entity_Name_Here}});
+            await CurrentUnitOfWork.SaveChangesAsync();
+
+            return new {{Entity_Name_Here}}{{NP_Foreign_Entity_Name_Here}}LookupTableDto
+            {
+                Id = {{nP_Foreign_Entity_Name_Here}}.Id{{NP_Id_Type_ToStringIfNeeded_Here}},
+                DisplayName = {{NP_Looped_GetAllForLookupTable_Display_Name_Definition_For_ViewType_Lookup_Table_Here}}
+            };
+         }"
+				}
+			]
+		},
+		{
+			"placeholder" : "{{NP_Get_Foreign_Entity_For_Lookup_Method}}",
+			"templates" : [
+                {
+                "relation" : "single",
+				"preventDuplicate":true,
+				"viewType": "Typeahead",
+                "content" : "
+						public async Task<{{Entity_Name_Here}}{{NP_Foreign_Entity_Name_Here}}LookupTableDto> Get{{NP_Foreign_Entity_Name_Here}}For{{Entity_Name_Here}}Lookup(EntityDto<int> input)
+						{
+							var {{nP_Foreign_Entity_Name_Here}} = await _lookup{{NP_Foreign_Entity_Name_Here}}Repository.FirstOrDefaultAsync(input.Id);
+
+							if ({{nP_Foreign_Entity_Name_Here}} == null)
+							{
+								return null;
+							}
+
+							return new {{Entity_Name_Here}}{{NP_Foreign_Entity_Name_Here}}LookupTableDto
+							{
+								Id = {{nP_Foreign_Entity_Name_Here}}.Id,
+								DisplayName = {{nP_Foreign_Entity_Name_Here}}.Name?.ToString()
+							};
+						}
+					"
+                }
+            ]
+		},
+		{
+			"placeholder" : "{{NP_File_Display_Get_File_Name_Here}}",
+			"condition" : "{{NP_Display_Property_Type_Here}} == file",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : "
+					if (!string.IsNullOrEmpty(res.{{NP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}) && Guid.TryParse(res.{{NP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}, out var {{nP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}Guid))
+					{
+						res.{{NP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}Id = {{nP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}Guid;
+						res.{{NP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}} = await GetBinaryFileName({{nP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}Guid);
+					}
+					"
+					}
+				]
+		},
+	],
+"enumTemplates":[
+		{
+			"placeholder" : "{{Enum_Using_Looped_Template_Here}}",
+			"preventDuplicate":true,
+			"content" : "using {{Enum_Namespace_Here}};
+"
+		}
+	],
+"jsonClassTemplates":[
+		{
+			"placeholder" : "{{Json_Class_Using_Looped_Template_Here}}",
+			"preventDuplicate":true,
+			"content" : "using {{Json_Class_Namespace_Here}};\n"
+		}
+	],
+"conditionalTemplates":[
+        {
+            "placeholder": "{{Get_Filtered_Ids_Method_Here}}",
+            "condition": "{{Has_Bulk_Actions_Here}} == true",
+            "content": ""
+        },
+        {
+            "placeholder": "{{Apply_Filters_Method_Here}}",
+            "condition": "",
+            "content": "
+      private IQueryable<{{Entity_Name_Here}}> ApplyFilters(IQueryable<{{Entity_Name_Here}}> query, GetAll{{Entity_Name_Plural_Here}}Input input)
+      {
+         {{Property_Enum_Variable_Here}}
+         return query
+            .WhereIf(!string.IsNullOrWhiteSpace(input.Filter), e => false {{Property_Looped_Template_Here}}){{Property_Query_Filter_Here}}{{Multi_Lingual_Property_Query_Filter_Here}}{{NP_Query_Filter_Here}};
+      }
+      "
+        },
+        {
+            "placeholder": "{{Bulk_Delete_Method_Here}}",
+            "condition": "{{Create_Bulk_Delete_Here}} == true && {{Base_Class_Here}} == 'FullAuditedEntity'",
+            "content": "
+      [AbpAuthorize(AppPermissions.{{Permission_Name_Here}}_Delete)]
+      [HttpPost]
+      public virtual async Task DeleteBulk(BulkDelete{{Entity_Name_Plural_Here}}Input input)
+      {
+         var query = _{{entity_Name_Here}}Repository.GetAll();
+
+         if (input.SelectAllFiltered)
+         {
+            query = ApplyFilters(query, input.Filter);
+         }
+         else
+         {
+            var ids = input.Ids.Distinct().ToList();
+            query = query.Where(e => ids.Contains(e.Id));
+         }
+
+         foreach (var {{entity_Name_Here}} in await query.ToListAsync())
+         {
+            await _{{entity_Name_Here}}Repository.DeleteAsync({{entity_Name_Here}});
+         }
+      }
+      "
+        },
+        {
+            "placeholder": "{{Bulk_Delete_Method_Here}}",
+            "condition": "{{Create_Bulk_Delete_Here}} == true",
+            "content": "
+      [AbpAuthorize(AppPermissions.{{Permission_Name_Here}}_Delete)]
+      [HttpPost]
+      public virtual async Task DeleteBulk(BulkDelete{{Entity_Name_Plural_Here}}Input input)
+      {
+         var query = _{{entity_Name_Here}}Repository.GetAll();
+
+         if (input.SelectAllFiltered)
+         {
+            query = ApplyFilters(query, input.Filter);
+         }
+         else
+         {
+            var ids = input.Ids.Distinct().ToList();
+            query = query.Where(e => ids.Contains(e.Id));
+         }
+
+         await query.ExecuteDeleteAsync();
+      }
+      "
+        },
+		{
+			"placeholder": "{{Resolve_Bulk_Ids_Method_Here}}",
+			"condition": "{{Has_Bulk_Actions_Here}} == true",
+			"content": ""
+		},
+		{
+			"placeholder": "{{Bulk_Export_Method_Here}}",
+			"condition": "{{Create_Bulk_Excel_Export_Here}} == true && {{Create_Excel_Export_Here}} == true",
+			"content": "
+      [HttpPost]
+      public virtual async Task<FileDto> GetSelected{{Entity_Name_Plural_Here}}ToExcel(BulkExport{{Entity_Name_Plural_Here}}Input input)
+      {
+         var baseQuery = _{{entity_Name_Here}}Repository.GetAll();
+
+         if (input.SelectAllFiltered)
+         {
+            baseQuery = ApplyFilters(baseQuery, input.Filter);
+         }
+         else if (input.Ids == null || input.Ids.Count == 0)
+         {
+            return await _{{entity_Name_Plural_Here}}ExcelExporter.ExportToFile(new List<Get{{Entity_Name_Here}}ForViewDto>(), input?.SelectedColumns);
+         }
+         else
+         {
+            var ids = input.Ids.Distinct().ToList();
+            baseQuery = baseQuery.Where(e => ids.Contains(e.Id));
+         }
+
+         var filteredIds = baseQuery.Select(e => e.Id);
+         var filtered{{Entity_Name_Plural_Here}} = (await _{{entity_Name_Here}}Repository.GetAllReadonlyAsync()){{NP_Loop_Include_In_GetList_Here}}
+            .Include(e => e.Translations)
+            .Where(e => filteredIds.Contains(e.Id));
+
+         var dbList = await filtered{{Entity_Name_Plural_Here}}.ToListAsync();
+         var results = new List<Get{{Entity_Name_Here}}ForViewDto>();
+
+         foreach (var o in dbList)
+         {
+            var res = new Get{{Entity_Name_Here}}ForViewDto()
+            {
+               {{Entity_Name_Here}} = ObjectMapper.Map<{{Entity_Name_Here}}Dto>(
+                  new {{Entity_Name_Here}}
+                  {
+                     {{Property_Manuel_Mapping_Inside_Here}}{{NP_Manuel_Mapping_Inside_Here}}
+                     Translations = o.Translations,
+                     Id = o.Id,
+                  }
+               ){{NP_Excel_Export_Looped_Map_Join_Here}}
+            };
+            results.Add(res);
+         }
+
+         return await _{{entity_Name_Plural_Here}}ExcelExporter.ExportToFile(results, input.SelectedColumns);
+      }
+      "
+		},
+		{
+			"placeholder": "{{Bulk_Update_Boolean_Method_Here}}",
+			"condition": "{{Create_Bulk_Update_Boolean_Here}} == true && {{Has_Bool_Type_Property}} == true",
+			"content": "
+      [AbpAuthorize(AppPermissions.{{Permission_Name_Here}}_Edit)]
+      [HttpPost]
+      public virtual async Task BulkUpdateBoolean(BulkUpdate{{Entity_Name_Plural_Here}}BooleanInput input)
+      {
+         if (input.PropertyName.IsNullOrWhiteSpace())
+         {
+            return;
+         }
+
+         var allowedProperties = new[] { {{Bulk_Boolean_Property_Allowed_Names_Here}} };
+         if (!allowedProperties.Contains(input.PropertyName))
+         {
+            throw new UserFriendlyException($\"Invalid bulk update property: {input.PropertyName}\");
+         }
+
+         var query = _{{entity_Name_Here}}Repository.GetAll();
+
+         if (input.SelectAllFiltered)
+         {
+            query = ApplyFilters(query, input.Filter);
+         }
+         else
+         {
+            var ids = input.Ids.Distinct().ToList();
+            query = query.Where(e => ids.Contains(e.Id));
+         }
+
+         switch (input.PropertyName)
+         {
+{{Bulk_Boolean_Property_Update_Cases_Here}}
+         }
+      }
+      "
+		},
+		{
+			"placeholder": "{{Bulk_Update_Enum_Method_Here}}",
+			"condition": "{{Create_Bulk_Update_Enum_Here}} == true && {{Has_Enum_Type_Property}} == true",
+			"content": "
+      [AbpAuthorize(AppPermissions.{{Permission_Name_Here}}_Edit)]
+      [HttpPost]
+      public virtual async Task BulkUpdateEnum(BulkUpdate{{Entity_Name_Plural_Here}}EnumInput input)
+      {
+         if (input.PropertyName.IsNullOrWhiteSpace())
+         {
+            return;
+         }
+
+         var allowedProperties = new[] { {{Bulk_Enum_Property_Allowed_Names_Here}} };
+         if (!allowedProperties.Contains(input.PropertyName))
+         {
+            throw new UserFriendlyException($\"Invalid bulk update property: {input.PropertyName}\");
+         }
+
+         var query = _{{entity_Name_Here}}Repository.GetAll();
+
+         if (input.SelectAllFiltered)
+         {
+            query = ApplyFilters(query, input.Filter);
+         }
+         else
+         {
+            var ids = input.Ids.Distinct().ToList();
+            query = query.Where(e => ids.Contains(e.Id));
+         }
+
+         switch (input.PropertyName)
+         {
+{{Bulk_Enum_Property_Update_Cases_Here}}
+         }
+      }
+      "
+		},
+		{
+			"placeholder": "{{Bulk_Assign_Lookup_Method_Here}}",
+			"condition": "{{Create_Bulk_Assign_Lookup_Here}} == true && {{Has_Lookup_Table_Navigation_Property}} == true",
+			"content": "
+      [AbpAuthorize(AppPermissions.{{Permission_Name_Here}}_Edit)]
+      [HttpPost]
+      public virtual async Task BulkAssignLookup(BulkAssign{{Entity_Name_Plural_Here}}LookupInput input)
+      {
+         if (input.PropertyName.IsNullOrWhiteSpace())
+         {
+            return;
+         }
+
+         var allowedProperties = new[] { {{Bulk_Assign_Lookup_Allowed_Names_Here}} };
+         if (!allowedProperties.Contains(input.PropertyName))
+         {
+            throw new UserFriendlyException($\"Invalid bulk lookup property: {input.PropertyName}\");
+         }
+
+         var query = _{{entity_Name_Here}}Repository.GetAll();
+
+         if (input.SelectAllFiltered)
+         {
+            query = ApplyFilters(query, input.Filter);
+         }
+         else
+         {
+            var ids = input.Ids.Distinct().ToList();
+            query = query.Where(e => ids.Contains(e.Id));
+         }
+
+         switch (input.PropertyName)
+         {
+{{Bulk_Assign_Lookup_Update_Cases_Here}}
+         }
+      }
+      "
+		},
+		{
+			"placeholder": "{{Bulk_Custom_Action_Method_Here}}",
+			"condition": "{{Create_Bulk_Custom_Action_Here}} == true",
+			"content": "
+      [AbpAuthorize(AppPermissions.{{Permission_Name_Here}}_Edit)]
+      [HttpPost]
+      public virtual async Task CustomBulkAction(BulkCustomAction{{Entity_Name_Plural_Here}}Input input)
+      {
+         var query = _{{entity_Name_Here}}Repository.GetAll();
+
+         if (input.SelectAllFiltered)
+         {
+            query = ApplyFilters(query, input.Filter);
+         }
+         else
+         {
+            var ids = input.Ids.Distinct().ToList();
+            query = query.Where(e => ids.Contains(e.Id));
+         }
+
+         // TODO: Implement custom bulk action logic.
+         await Task.CompletedTask;
+      }
+      "
+		},
+		{
+			"placeholder": "{{Bulk_Assign_Lookup_Value_Here}}",
+			"condition": "{{NP_Id_Type_Here}} == int",
+			"content": "int.Parse(input.Value)"
+		},
+		{
+			"placeholder": "{{Bulk_Assign_Lookup_Value_Here}}",
+			"condition": "{{NP_Id_Type_Here}} == long",
+			"content": "long.Parse(input.Value)"
+		},
+		{
+			"placeholder": "{{Bulk_Assign_Lookup_Value_Here}}",
+			"condition": "{{NP_Id_Type_Here}} == short",
+			"content": "short.Parse(input.Value)"
+		},
+		{
+			"placeholder": "{{Bulk_Assign_Lookup_Value_Here}}",
+			"condition": "{{NP_Id_Type_Here}} == Guid",
+			"content": "Guid.Parse(input.Value)"
+		},
+		{
+			"placeholder": "{{Bulk_Assign_Lookup_Value_Here}}",
+			"condition": "{{NP_Id_Type_Here}} == string",
+			"content": "input.Value"
+		},
+		{
+			"placeholder": "{{Bulk_Assign_Lookup_Value_Here}}",
+			"condition": "true",
+			"content": "({{NP_Id_Type_Here}})Convert.ChangeType(input.Value, typeof({{NP_Id_Type_Here}}))"
+		},
+        {
+            "placeholder": "{{Excel_Select_Columns_Here}}",
+            "condition": "{{Create_Excel_Export_Here}} == true",
+            "content": ", input.SelectedColumns"
+        },
+		{
+			"placeholder": "{{Primary_Key_Inside_Tag_Here}}",
+			"condition": "{{Primary_Key_Here}} != 'int'",
+			"content": "<{{Primary_Key_Here}}>"
+		},
+		{
+			"placeholder": "{{Primary_Key_With_Comma_Here}}",
+			"condition": "{{Primary_Key_Here}} != 'int'",
+			"content": ", {{Primary_Key_Here}}"
+		},
+		{
+			"placeholder": "{{Set_Tenant_Id_Here}}",
+			"condition": "{{Is_Available_To_Host_Here}} != true && {{Is_Available_To_Tenant_Here}} == true",
+			"content": "
+			if (AbpSession.TenantId != null)
+			{
+				{{entity_Name_Here}}.TenantId = (int) AbpSession.TenantId;
+			}
+		"
+		},
+		{
+			"placeholder": "{{Set_Tenant_Id_Here}}",
+			"condition": "{{Is_Available_To_Host_Here}} == true && {{Is_Available_To_Tenant_Here}} == true",
+			"content": "
+			if (AbpSession.TenantId != null)
+			{
+				{{entity_Name_Here}}.TenantId = (int?) AbpSession.TenantId;
+			}
+		"
+		},
+		{
+			"placeholder": "{{Get_Excel_Method_Here}}",
+			"condition": "{{Create_Excel_Export_Here}} == true",
+			"content": "
+				public virtual async Task<FileDto> Get{{Entity_Name_Plural_Here}}ToExcel(GetAll{{Entity_Name_Plural_Here}}ForExcelInput input)
+				{
+					{{Property_Enum_Variable_Here}}
+					var filtered{{Entity_Name_Plural_Here}} = (await _{{entity_Name_Here}}Repository.GetAllReadonlyAsync()){{NP_Loop_Include_In_GetList_Here}}.Include(e => e.Translations)
+						.WhereIf(!string.IsNullOrWhiteSpace(input.Filter), e => false {{Property_Looped_Template_Here}}){{Property_Query_Filter_Here}}{{Multi_Lingual_Property_Query_Filter_Here}}{{NP_Query_Filter_Here}}{{Excel_Export_Master_Detail_Id_Filter_Here}};
+
+					var dbList = await filtered{{Entity_Name_Plural_Here}}.ToListAsync();
+					var results = new List<Get{{Entity_Name_Here}}ForViewDto>();
+
+					foreach (var o in dbList)
+					{
+						var res = new Get{{Entity_Name_Here}}ForViewDto()
+						{
+							{{Entity_Name_Here}} = ObjectMapper.Map<{{Entity_Name_Here}}Dto>(
+								new {{Entity_Name_Here}}{
+							{{Property_Manuel_Mapping_Inside_Here}}{{NP_Manuel_Mapping_Inside_Here}}
+								Translations = o.Translations,
+								Id = o.Id,
+							}
+							){{NP_Excel_Export_Looped_Map_Join_Here}}
+						};
+						results.Add(res);
+					}
+
+					return {{Await_Here}}_{{entity_Name_Plural_Here}}ExcelExporter.ExportToFile(results{{Excel_Select_Columns_Here}});
+				}
+			"
+		},
+        {
+            "placeholder": "{{Await_Here}}",
+            "condition": "",
+            "content": "await "
+        },
+		{
+			"placeholder": "{{Excel_Constructor_Parameter_Here}}",
+			"condition": "{{Create_Excel_Export_Here}} == true",
+			"content": ", I{{Entity_Name_Plural_Here}}ExcelExporter {{entity_Name_Plural_Here}}ExcelExporter"
+		},
+		{
+			"placeholder": "{{Excel_Constructor_Init_Here}}",
+			"condition": "{{Create_Excel_Export_Here}} == true",
+			"content": "
+			_{{entity_Name_Plural_Here}}ExcelExporter = {{entity_Name_Plural_Here}}ExcelExporter;"
+		},
+		{
+			"placeholder": "{{Excel_Declaration_Here}}",
+			"condition": "{{Create_Excel_Export_Here}} == true",
+			"content": "
+		 private readonly I{{Entity_Name_Plural_Here}}ExcelExporter _{{entity_Name_Plural_Here}}ExcelExporter;"
+		},
+		{
+			"placeholder": "{{Excel_Using_Statement_Here}}",
+			"condition": "{{Create_Excel_Export_Here}} == true",
+			"content": "
+using {{Namespace_Here}}.{{Namespace_Relative_Full_Here}}.Exporting;"
+		},
+        {
+            "placeholder": "{{Entity_Export_Helper_Using_Statement_Here}}",
+            "condition": "{{Create_Excel_Export_Here}} == true",
+            "content": "
+using {{Namespace_Here}}.Exporting;"
+        },
+		{
+			"placeholder": "{{Id_Null_Check_Here}}",
+			"condition": "{{Primary_Key_Here}} != 'string'",
+			"content": "input.Id == null"
+		},
+		{
+			"placeholder": "{{Id_Null_Check_Here}}",
+			"condition": "{{Primary_Key_Here}} == 'string'",
+			"content": "input.Id.IsNullOrWhiteSpace()"
+		},
+		{
+			"placeholder": "{{Set_String_Id_Here}}",
+			"condition": "{{Primary_Key_Here}} == 'string'",
+			"content": "
+
+             if ({{entity_Name_Here}}.Id.IsNullOrWhiteSpace())
+             {
+                 {{entity_Name_Here}}.Id = Guid.NewGuid().ToString();
+             }"
+		},
+		{
+			"placeholder": "{{GetForView_Method_Here}}",
+			"condition": "{{Create_View_Only_Here}} == true",
+			"content": "
+		 
+		 public virtual async Task<Get{{Entity_Name_Here}}ForViewDto> Get{{Entity_Name_Here}}ForView(EntityDto<{{Primary_Key_Here}}> input)
+         {
+            var {{entity_Name_Here}} = await _{{entity_Name_Here}}Repository
+				.GetAllIncluding(x => x.Translations)
+				.FirstOrDefaultAsync(x => x.Id == ({{Primary_Key_Here}})input.Id);
+
+            var output = new Get{{Entity_Name_Here}}ForViewDto { {{Entity_Name_Here}} = ObjectMapper.Map<{{Entity_Name_Here}}Dto>({{entity_Name_Here}}) };
+			{{NP_Loop_Include_In_Get_Here}}
+			{{File_Prop_Get_File_Name_For_View_Here}}
+            return output;
+         }"
+		},
+		{
+			"placeholder": "{{Get_Binary_Object_From_Cache_Here}}",
+			"condition": "{{Has_File_Prop}} == true",
+			"content": "
+                protected virtual async Task<Guid?> GetBinaryObjectFromCache(string fileToken)
+                {
+                    if (fileToken.IsNullOrWhiteSpace())
+                    {
+                        return null;
+                    }
+        
+                    var fileCache = _tempFileCacheManager.GetFileInfo(fileToken);
+        
+                    if (fileCache == null)
+                    {
+                        throw new UserFriendlyException(\"There is no such file with the token: \" + fileToken);
+                    }
+        
+                    var storedFile = new BinaryObject(AbpSession.TenantId, fileCache.File, fileCache.FileName);
+                    await _binaryObjectManager.SaveAsync(storedFile);
+        
+                    return storedFile.Id;
+                }
+                
+                protected virtual async Task<string> GetBinaryFileName(Guid? fileId)
+                {
+                    if (!fileId.HasValue)
+                    {
+                        return null;
+                    }
+        
+                    var file = await _binaryObjectManager.GetOrNullAsync(fileId.Value);
+                    return file?.Description;
+                }
+		"
+		},
+		{
+			"placeholder": "{{File_Prop_Ctor_Parameters_Here}}",
+			"condition": "{{Has_File_Prop}} == true",
+			"content": ", ITempFileCacheManager tempFileCacheManager, IBinaryObjectManager binaryObjectManager"
+		},
+		{
+			"placeholder": "{{File_Prop_Ctor_Initialize_Here}}",
+			"condition": "{{Has_File_Prop}} == true",
+			"content": "
+                    _tempFileCacheManager = tempFileCacheManager;
+                    _binaryObjectManager = binaryObjectManager;
+			"
+		},
+        {
+            "placeholder": "{{Primary_Key_Inside_Tag_Here}}",
+            "condition": "{{Primary_Key_Here}} != 'int'",
+            "content": "<{{Primary_Key_Here}}>"
+        },
+        {
+            "placeholder": "{{NP_Loop_Include_In_Get_Output_Definition_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == true",
+            "content": "{{NP_Display_Property_Name_With_String_Format_With_Lookup_Prefix_Here}}"
+        },
+        {
+            "placeholder": "{{NP_Loop_Include_In_Get_Output_Definition_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == DateTime",
+            "content": "_lookup{{NP_Foreign_Entity_Name_Here}}?.{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}?.ToString(\"yyyy-MM-dd\")"
+        },
+        {
+            "placeholder": "{{NP_Loop_Include_In_Get_Output_Definition_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == file",
+            "content": "await GetBinaryFileName(_lookup{{NP_Foreign_Entity_Name_Here}}?.{{NP_Display_Property_Name_Here}})"
+        },
+        {
+            "placeholder": "{{NP_Loop_Include_In_Get_Output_Definition_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false",
+            "content": "_lookup{{NP_Foreign_Entity_Name_Here}}?.{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}?.ToString()"
+        },
+		{
+            "placeholder": "{{NP_Loop_Include_In_Get_Output_Definition_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == true",
+            "content": "_lookup{{NP_Foreign_Entity_Name_Here}}?.{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}?.ToString()"
+        },
+        {
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_WhereIf_Query_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == file",
+            "content": "false, e => false"
+        },
+        {
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_WhereIf_Query_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} != Guid && {{NP_Display_Property_Type_Here}} != int && {{NP_Display_Property_Type_Here}} != long && {{NP_Display_Property_Type_Here}} != short && {{NP_Display_Property_Type_Here}} != byte && {{NP_Display_Property_Type_Here}} != decimal && {{NP_Display_Property_Type_Here}} != double && {{NP_Display_Property_Type_Here}} != float && {{NP_Display_Property_Type_Here}} != bool && {{NP_Display_Property_Type_Here}} != file",
+            "content": "!string.IsNullOrWhiteSpace(input.Filter), e=> {{NP_Looped_GetAllForLookupTable_Display_Name_Query_Here}}"
+        },
+		{
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_WhereIf_Query_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == Guid",
+            "content": "{{NP_Looped_GetAllForLookupTable_Display_Name_Query_Here}}"
+        },
+		{
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_WhereIf_Query_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == int",
+            "content": "{{NP_Looped_GetAllForLookupTable_Display_Name_Query_Here}}"
+        },
+		{
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_WhereIf_Query_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == long",
+            "content": "{{NP_Looped_GetAllForLookupTable_Display_Name_Query_Here}}"
+        },
+		{
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_WhereIf_Query_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == short",
+            "content": "{{NP_Looped_GetAllForLookupTable_Display_Name_Query_Here}}"
+        },
+		{
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_WhereIf_Query_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == byte",
+            "content": "{{NP_Looped_GetAllForLookupTable_Display_Name_Query_Here}}"
+        },
+		{
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_WhereIf_Query_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == decimal",
+            "content": "{{NP_Looped_GetAllForLookupTable_Display_Name_Query_Here}}"
+        },
+		{
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_WhereIf_Query_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == double",
+            "content": "{{NP_Looped_GetAllForLookupTable_Display_Name_Query_Here}}"
+        },
+		{
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_WhereIf_Query_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == float",
+            "content": "{{NP_Looped_GetAllForLookupTable_Display_Name_Query_Here}}"
+        },
+		{
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_WhereIf_Query_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == bool",
+            "content": "{{NP_Looped_GetAllForLookupTable_Display_Name_Query_Here}}"
+        },
+		{
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_WhereIf_Query_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == true",
+            "content": "!string.IsNullOrWhiteSpace(input.Filter), e=> {{NP_Looped_GetAllForLookupTable_Display_Name_Query_Here}}"
+        },
+		{
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_WhereIf_Query_Here}}",
+            "condition": "{{Is_Multi_Lingual_Property}} == true",
+            "content": "!string.IsNullOrWhiteSpace(input.Filter), e=> {{NP_Looped_GetAllForLookupTable_Display_Name_Query_Here}}"
+        },
+		{
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_Query_Field_Set_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == Guid",
+            "content": "Guid guidFilter;"
+        },
+        {
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_Query_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == true",
+            "content": "{{NP_Looped_GetAllForLookupTable_Display_Name_For_Query_Contains_Here}}"
+        },
+        {
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_Query_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == file",
+            "content": "false"
+        },
+        {
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_Query_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == string",
+            "content": "e.{{NP_Display_Property_Name_Here}} != null && e.{{NP_Display_Property_Name_Here}}.Contains(input.Filter)"
+        },
+		{
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_Query_Int_Field_Set_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == int",
+            "content": "int.TryParse(input.Filter, out var intFilter);"
+        },
+		{
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_Query_Int_Field_Set_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == long",
+            "content": "long.TryParse(input.Filter, out var longFilter);"
+        },
+		{
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_Query_Int_Field_Set_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == short",
+            "content": "short.TryParse(input.Filter, out var shortFilter);"
+        },
+		{
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_Query_Int_Field_Set_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == byte",
+            "content": "byte.TryParse(input.Filter, out var byteFilter);"
+        },
+		{
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_Query_Int_Field_Set_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == decimal",
+            "content": "decimal.TryParse(input.Filter, out var decimalFilter);"
+        },
+		{
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_Query_Int_Field_Set_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == double",
+            "content": "double.TryParse(input.Filter, out var doubleFilter);"
+        },
+		{
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_Query_Int_Field_Set_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == float",
+            "content": "float.TryParse(input.Filter, out var floatFilter);"
+        },
+        {
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_Query_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == string",
+            "content": "e.{{NP_Display_Property_Name_Here}} != null && e.{{NP_Display_Property_Name_Here}}.Contains(input.Filter)"
+        },
+		{
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_Query_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == int",
+            "content": "int.TryParse(input.Filter, out var intFilter), e => e.{{NP_Display_Property_Name_Here}} == intFilter"
+        },
+		{
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_Query_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == Guid",
+            "content": "Guid.TryParse(input.Filter, out var guidFilter), e => e.{{NP_Display_Property_Name_Here}} == guidFilter"
+        },
+		{
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_Query_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == DateTime",
+            "content": "e.{{NP_Display_Property_Name_Here}} != null && e.{{NP_Display_Property_Name_Here}}.Date == DateTime.Parse(input.Filter).Date"
+        },
+		{
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_Query_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == long",
+            "content": "long.TryParse(input.Filter, out var longFilter), e => e.{{NP_Display_Property_Name_Here}} == longFilter"
+        },
+		{
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_Query_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == short",
+            "content": "short.TryParse(input.Filter, out var shortFilter), e => e.{{NP_Display_Property_Name_Here}} == shortFilter"
+        },
+		{
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_Query_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == byte",
+            "content": "byte.TryParse(input.Filter, out var byteFilter), e => e.{{NP_Display_Property_Name_Here}} == byteFilter"
+        },
+		{
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_Query_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == decimal",
+            "content": "decimal.TryParse(input.Filter, out var decimalFilter), e => e.{{NP_Display_Property_Name_Here}} == decimalFilter"
+        },
+		{
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_Query_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == double",
+            "content": "double.TryParse(input.Filter, out var doubleFilter), e => e.{{NP_Display_Property_Name_Here}} == doubleFilter"
+        },
+		{
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_Query_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == float",
+            "content": "float.TryParse(input.Filter, out var floatFilter), e => e.{{NP_Display_Property_Name_Here}} == floatFilter"
+        },
+		{
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_Query_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == bool",
+            "content": "bool.TryParse(input.Filter, out var boolFilter), e => e.{{NP_Display_Property_Name_Here}} == boolFilter"
+        },
+		{
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_Query_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == true",
+            "content": "e.Translations != null && e.Translations.Any(t => t.Language == input.Filter)"
+        },
+        {
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_Definition_For_ViewType_Lookup_Table_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == true",
+            "content": "{{NP_Display_Property_Name_With_String_Format_With_Lowercased_Entity_Name_Here}}"
+        },
+        {
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_Definition_For_ViewType_Lookup_Table_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == DateTime",
+            "content": "{{nP_Foreign_Entity_Name_Here}}.{{NP_Display_Property_Name_Here}}.ToString(\"yyyy-MM-dd\")"
+        },
+        {
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_Definition_For_ViewType_Lookup_Table_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == file",
+            "content": "{{nP_Foreign_Entity_Name_Here}}.{{NP_Display_Property_Name_Here}}.ToString()"
+        },
+        {
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_Definition_For_ViewType_Lookup_Table_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false",
+            "content": "{{nP_Foreign_Entity_Name_Here}}.{{NP_Display_Property_Name_Here}}.ToString()"
+        },
+		 {
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_Definition_For_ViewType_Lookup_Table_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == true",
+            "content": "{{nP_Foreign_Entity_Name_Here}}.Translations?.FirstOrDefault(t => t.Language == CultureInfo.CurrentUICulture.Name)?.{{NP_Display_Property_Name_Here}} ?? {{nP_Foreign_Entity_Name_Here}}.Translations?.FirstOrDefault()?.{{NP_Display_Property_Name_Here}}"
+        },
+        {
+            "placeholder": "{{NP_Filter_By_Display_Property_Name_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == true",
+            "content": "{{NP_Display_Property_Names_For_Query_With_E_Dot_Object_Name_Here}}"
+        },
+        {
+            "placeholder": "{{NP_Filter_By_Display_Property_Name_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == file",
+            "content": "false"
+        },
+        {
+            "placeholder": "{{NP_Filter_By_Display_Property_Name_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == true",
+            "content": "e.{{NP_Object_Name_Here}}Fk != null && e.{{NP_Object_Name_Here}}Fk.Translations.Any(t => t.Language == input.{{NP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}Filter)"
+        },
+		{
+            "placeholder": "{{NP_Filter_By_Display_Property_Name_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == string",
+            "content": "e.{{NP_Object_Name_Here}}Fk != null && e.{{NP_Object_Name_Here}}Fk.{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}.Contains(input.{{NP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}Filter)"
+        },
+		{
+            "placeholder": "{{NP_Filter_By_Display_Property_Name_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == int",
+            "content": "e.{{NP_Object_Name_Here}}Fk != null && e.{{NP_Object_Name_Here}}Fk.{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}.ToString() == input.{{NP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}Filter"
+        },
+		{
+            "placeholder": "{{NP_Filter_By_Display_Property_Name_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == Guid",
+            "content": "e.{{NP_Object_Name_Here}}Fk != null && e.{{NP_Object_Name_Here}}Fk.{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}} == Guid.Parse(input.{{NP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}Filter)"
+        },
+		{
+            "placeholder": "{{NP_Filter_By_Display_Property_Name_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == DateTime",
+            "content": "e.{{NP_Object_Name_Here}}Fk != null && e.{{NP_Object_Name_Here}}Fk.{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}.Date == DateTime.Parse(input.{{NP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}Filter).Date"
+        },
+		{
+            "placeholder": "{{NP_Filter_By_Display_Property_Name_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == long",
+            "content": "e.{{NP_Object_Name_Here}}Fk != null && e.{{NP_Object_Name_Here}}Fk.{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}.ToString() == input.{{NP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}Filter"
+        },
+		{
+            "placeholder": "{{NP_Filter_By_Display_Property_Name_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == short",
+            "content": "e.{{NP_Object_Name_Here}}Fk != null && e.{{NP_Object_Name_Here}}Fk.{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}.ToString() == input.{{NP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}Filter"
+        },
+		{
+            "placeholder": "{{NP_Filter_By_Display_Property_Name_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == byte",
+            "content": "e.{{NP_Object_Name_Here}}Fk != null && e.{{NP_Object_Name_Here}}Fk.{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}.ToString() == input.{{NP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}Filter"
+        },
+		{
+            "placeholder": "{{NP_Filter_By_Display_Property_Name_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == decimal",
+            "content": "e.{{NP_Object_Name_Here}}Fk != null && e.{{NP_Object_Name_Here}}Fk.{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}.ToString() == input.{{NP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}Filter"
+        },
+		{
+            "placeholder": "{{NP_Filter_By_Display_Property_Name_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == double",
+            "content": "e.{{NP_Object_Name_Here}}Fk != null && e.{{NP_Object_Name_Here}}Fk.{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}.ToString() == input.{{NP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}Filter"
+        },
+		{
+            "placeholder": "{{NP_Filter_By_Display_Property_Name_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == float",
+            "content": "e.{{NP_Object_Name_Here}}Fk != null && e.{{NP_Object_Name_Here}}Fk.{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}.ToString() == input.{{NP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}Filter"
+        },
+		{
+            "placeholder": "{{NP_Filter_By_Display_Property_Name_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == bool",
+            "content": "e.{{NP_Object_Name_Here}}Fk != null && e.{{NP_Object_Name_Here}}Fk.{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}.ToString() == input.{{NP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}Filter"
+        },
+        {
+            "placeholder": "{{NP_Display_Properties_For_Looped_Map_Join_Implementation_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == true && {{Is_Multi_Lingual_Property}} == false",
+            "content": "{{NP_Display_Properties_For_Looped_Map_Join_Here}}"
+        },
+		{
+            "placeholder": "{{NP_Display_Properties_For_Looped_Map_Join_Implementation_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false",
+            "content": "s{{Loop_Index}}.{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}"
+        },
+		{
+            "placeholder": "{{NP_Display_Properties_For_Looped_Map_Join_Implementation_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == true",
+            "content": "s{{Loop_Index}} == null ? \"\" : (s{{Loop_Index}}.Translations
+				.Where(t => t.Language == CultureInfo.CurrentUICulture.Name).Select(t => t.{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}).FirstOrDefault()
+				?? s{{Loop_Index}}.Translations.Select(t => t.{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}).FirstOrDefault())"
+        },
+		{
+            "placeholder": "{{NP_Loop_Include_In_Get_Implemantation_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == true",
+            "content": "
+				if (output.{{Entity_Name_Here}}.{{NP_Name_Here}} != null)
+				{
+					var _lookup{{NP_Foreign_Entity_Name_Here}} = await _lookup{{NP_Foreign_Entity_Name_Here}}Repository.GetAll()
+					.Where(e=>e.Id == output.{{Entity_Name_Here}}.{{NP_Name_Here}})
+					.Select(e=> new
+					{
+						{{NP_Foreign_Entity_Name_Here}} = e,
+						{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}} = e.Translations
+								.Where(t => t.Language == CultureInfo.CurrentUICulture.Name)
+								.Select(t => t.{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}})
+								.FirstOrDefault()
+								?? e.Translations.Select(t => t.{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}).FirstOrDefault()
+					})
+					.FirstOrDefaultAsync();
+
+					output.{{NP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}} = {{NP_Loop_Include_In_Get_Output_Definition_Here}};
+				}
+			"
+        },
+		{
+            "placeholder": "{{NP_Loop_Include_In_Get_Implemantation_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false",
+            "content": "
+				if (output.{{Entity_Name_Here}}.{{NP_Name_Here}} != null)
+				{
+					var _lookup{{NP_Foreign_Entity_Name_Here}} = await _lookup{{NP_Foreign_Entity_Name_Here}}Repository.GetAll()
+					.Where(e=>e.Id == output.{{Entity_Name_Here}}.{{NP_Name_Here}})
+					.Select(e=> new
+					{
+						{{NP_Foreign_Entity_Name_Here}} = e,
+						{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}} = e.{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}} 
+					})
+					.FirstOrDefaultAsync();
+
+					output.{{NP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}} = {{NP_Loop_Include_In_Get_Output_Definition_Here}};
+				}
+			"
+        },
+        {
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_Definition_For_ViewType_Dropdown_Table_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == true",
+            "content": "{{NP_Display_Property_Name_With_String_Format_With_Lowercased_Entity_Name_Here}}"
+        },
+        {
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_Definition_For_ViewType_Dropdown_Table_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false && {{NP_Display_Property_Type_Here}} == DateTime",
+            "content": "{{nP_Foreign_Entity_Name_Here}} == null || {{nP_Foreign_Entity_Name_Here}}.{{NP_Display_Property_Name_Here}} == null ? \"\" : {{nP_Foreign_Entity_Name_Here}}.{{NP_Display_Property_Name_Here}}.ToString(\"yyyy-MM-dd\")"
+        },
+        {
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_Definition_For_ViewType_Dropdown_Table_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false",
+            "content": "{{nP_Foreign_Entity_Name_Here}} == null || {{nP_Foreign_Entity_Name_Here}}.{{NP_Display_Property_Name_Here}} == null ? \"\" : {{nP_Foreign_Entity_Name_Here}}.{{NP_Display_Property_Name_Here}}.ToString()"
+        },
+		{
+            "placeholder": "{{NP_Looped_GetAllForLookupTable_Display_Name_Definition_For_ViewType_Dropdown_Table_Here}}",
+            "condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == true",
+            "content": "{{nP_Foreign_Entity_Name_Here}}.Translations
+                    .Where(t => t.Language == CultureInfo.CurrentUICulture.Name)
+                    .Select(t => t.{{NP_Display_Property_Name_Here}})
+                    .FirstOrDefault() ?? {{nP_Foreign_Entity_Name_Here}}.Translations.Select(t => t.{{NP_Display_Property_Name_Here}}).FirstOrDefault()"
+        },
+        {
+            "placeholder": "{{Overridable_Entity_Base_Here}}",
+            "condition": "{{Generate_Overridable_Entity_Here}} == true",
+            "content": "Base"
+        },
+        {
+            "placeholder": "{{Overridable_Entity_Abstract_Here}}",
+            "condition": "{{Generate_Overridable_Entity_Here}} == true",
+            "content": " abstract"
+        },
+        {
+            "placeholder": "{{Add_Interface_Here}}",
+            "condition": "{{Generate_Overridable_Entity_Here}} == false",
+            "content": ", I{{Entity_Name_Plural_Here}}AppService"
+        },
+        {
+            "placeholder": "{{Get_Excel_Columns_Method_Here}}",
+            "condition": "{{Create_Excel_Export_Here}} == true",
+            "content": "
+              public async Task<List<string>> Get{{Entity_Name_Here}}ExcelColumnsToExcel()
+                    {
+                        return await Task.FromResult(EntityExportHelper.GetEntityColumnNames<{{Entity_Name_Here}}Dto>());
+                    }
+            "
+        },
+		{
+			"placeholder" : "{{NP_Translations_Include_In_Get_All_Lookup_Here}}",
+			"condition": "{{Is_Multi_Lingual_Property}} == true",
+			"content" : ".Include(t => t.Translations)"
+		},
+		{
+			"placeholder" : "{{NP_Excel_Export_Looped_Value_Here}}",
+			"condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == true",
+			"content" : "{{NP_Display_Property_Name_With_String_Format_With_Object_Fk_Prefix_Here}}"
+		},
+		{
+			"placeholder" : "{{NP_Excel_Export_Looped_Value_Here}}",
+			"condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == false",
+			"content" : "o.{{NP_Object_Name_Here}}Fk?.{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}"
+		},
+		{
+			"placeholder" : "{{NP_Excel_Export_Looped_Value_Here}}",
+			"condition": "{{NP_Must_Use_Multiple_Display_Property_Name_Here}} == false && {{Is_Multi_Lingual_Property}} == true",
+			"content" : "o.{{NP_Object_Name_Here}}Fk?.Translations?.FirstOrDefault(t => t.Language == CultureInfo.CurrentUICulture.Name)?.{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}
+				?? o.{{NP_Object_Name_Here}}Fk?.Translations?.FirstOrDefault()?.{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}} "
+		},
+		{
+			"placeholder" : "{{NP_Looped_Declaration_Inject_Here}}",
+			"condition": "",
+			"content" : "private readonly IRepository<{{NP_Foreign_Entity_Name_Here}},{{NP_Id_Type_Here}}> _lookup{{NP_Foreign_Entity_Name_Here}}Repository = lookup{{NP_Foreign_Entity_Name_Here}}Repository;"
+		},
+		{
+			"placeholder" : "{{Excel_Primary_Inject_Here}}",
+			"condition": "{{Create_Excel_Export_Here}} == true",
+			"content" : ", I{{Entity_Name_Plural_Here}}ExcelExporter {{entity_Name_Plural_Here}}ExcelExporter"
+		},
+		{
+			"placeholder" : "{{NP_Looped_Primary_Inject_Here}}",
+			"condition": "",
+			"content" : ", IRepository<{{NP_Foreign_Entity_Name_Here}},{{NP_Id_Type_Here}}> lookup{{NP_Foreign_Entity_Name_Here}}Repository"
+		},
+		{
+			"placeholder" : "{{File_Primary_Inject_Here}}",
+			"condition": "{{Has_File_Prop}} == true",
+			"content" : "
+				, ITempFileCacheManager tempFileCacheManager
+                , IBinaryObjectManager binaryObjectManager
+			"
+		},
+		{
+            "placeholder": "{{Primary_Constructor_Inject_Here}}",
+            "condition": "",
+            "content": "(
+					{{Dependency_Inject_Here}}
+					{{Excel_Primary_Inject_Here}}
+					{{NP_Looped_Primary_Declaration_Here}}
+					{{File_Primary_Inject_Here}}
+                )
+            "
+        },
+        {
+            "placeholder": "{{Dependency_Inject_Here}}",
+            "condition": "",
+            "content": "
+                IRepository<{{Entity_Name_Here}}{{Primary_Key_With_Comma_Here}}> {{entity_Name_Here}}Repository
+            "
+        },
+        {
+            "placeholder": "{{Dependency_Field_Inject_Here}}",
+            "condition": "",
+            "content": "
+				private readonly IRepository<{{Entity_Name_Here}}{{Primary_Key_With_Comma_Here}}> _{{entity_Name_Here}}Repository = {{entity_Name_Here}}Repository;
+
+				{{Excel_Primary_Declaration_Here}}
+				{{NP_Looped_Declaration_Here}}
+				{{File_Prop_Primary_Declaration_Here}}
+            "
+        },
+		{
+			"placeholder": "{{Excel_Primary_Declaration_Here}}",
+			"condition": "{{Create_Excel_Export_Here}} == true",
+			"content": "
+				private readonly I{{Entity_Name_Plural_Here}}ExcelExporter _{{entity_Name_Plural_Here}}ExcelExporter = {{entity_Name_Plural_Here}}ExcelExporter;
+			"
+		},
+		{
+			"placeholder": "{{File_Prop_Declaration_Here}}",
+			"condition": "{{Has_File_Prop}} == true",
+			"content": "
+			        private readonly ITempFileCacheManager _tempFileCacheManager = tempFileCacheManager;
+                    private readonly IBinaryObjectManager _binaryObjectManager = binaryObjectManager;
+			"
+		},
+		{
+			"placeholder": "{{File_Prop_Primary_Declaration_Here}}",
+			"condition": "{{Has_File_Prop}} == true",
+			"content": "
+			        private readonly ITempFileCacheManager _tempFileCacheManager = tempFileCacheManager;
+                    private readonly IBinaryObjectManager _binaryObjectManager = binaryObjectManager;
+			"
+		},
+
+		{
+			"placeholder" : "{{NP_Parent_Filter_Dropdown_Param_Here}}",
+			"condition": "{{NP_Has_Parent_Here}} == True",
+			"content" : "{{NP_Parent_Id_Type_Here}}? parentId"
+		},
+		{
+			"placeholder" : "{{NP_Parent_Filter_Input_WhereIf_Here}}",
+			"condition": "{{NP_Has_Parent_Here}} == True && {{NP_Parent_Id_Type_Here}} == int",
+			"content" : "\n\t\t\t\t\t\t\t.WhereIf(int.TryParse(input.ParentId, out var parentId), e => e.{{NP_Parent_Property_Name_Here}} == parentId)"
+		},
+		{
+			"placeholder" : "{{NP_Parent_Filter_Input_WhereIf_Here}}",
+			"condition": "{{NP_Has_Parent_Here}} == True && {{NP_Parent_Id_Type_Here}} == long",
+			"content" : "\n\t\t\t\t\t\t\t.WhereIf(long.TryParse(input.ParentId, out var parentId), e => e.{{NP_Parent_Property_Name_Here}} == parentId)"
+		},
+		{
+			"placeholder" : "{{NP_Parent_Filter_Input_WhereIf_Here}}",
+			"condition": "{{NP_Has_Parent_Here}} == True && {{NP_Parent_Id_Type_Here}} == Guid",
+			"content" : "\n\t\t\t\t\t\t\t.WhereIf(Guid.TryParse(input.ParentId, out var parentId), e => e.{{NP_Parent_Property_Name_Here}} == parentId)"
+		},
+		{
+			"placeholder" : "{{NP_Parent_Filter_Input_WhereIf_Here}}",
+			"condition": "{{NP_Has_Parent_Here}} == True && {{NP_Parent_Id_Type_Here}} == string",
+			"content" : "\n\t\t\t\t\t\t\t.WhereIf(!string.IsNullOrWhiteSpace(input.ParentId), e => e.{{NP_Parent_Property_Name_Here}} == input.ParentId)"
+		},
+		{
+			"placeholder" : "{{NP_Parent_Filter_Input_WhereIf_Here}}",
+			"condition": "{{NP_Has_Parent_Here}} == True",
+			"content" : "\n\t\t\t\t\t\t\t.WhereIf(!string.IsNullOrWhiteSpace(input.ParentId), e => e.{{NP_Parent_Property_Name_Here}}.ToString() == input.ParentId)"
+		},
+		{
+			"placeholder" : "{{NP_Parent_Filter_WhereIf_Here}}",
+			"condition": "{{NP_Has_Parent_Here}} == True",
+			"content" : "\n\t\t\t\t\t\t\t.WhereIf(parentId.HasValue, e => e.{{NP_Parent_Property_Name_Here}} == parentId)"
+		},
+		{
+			"placeholder": "{{ML_Property_Translation_Variable_Here}}",
+			"condition": "",
+			"content": ""
+		},
+		{
+			"placeholder": "{{ML_Property_Assign_Here}}",
+			"condition": "",
+			"content": ""
+		},
+	],
+}

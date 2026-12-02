@@ -1,0 +1,410 @@
+﻿{
+  "propertyTemplates": [
+    {
+      "placeholder": "{{Property_Looped_Template_Here}}",
+      "condition": "{{Property_CreateOrEdit_Here}} == true",
+      "templates": [
+        {
+          "type": "enum",
+          "content": "
+                                <div class=\"my-3\">
+                                    <label class=\"form-label\" for=\"{{Entity_Name_Here}}_{{Property_Name_Here}}\">{{l(\"{{Property_Name_Here}}\")}}</label>
+                                    <select #{{Entity_Name_Here}}_{{Property_Name_Here}}=\"ngModel\" class=\"form-select\" name=\"{{Property_Name_Here}}\" id=\"{{Entity_Name_Here}}_{{Property_Name_Here}}\" [(ngModel)]=\"{{entity_Name_Here}}.{{property_Name_Here}}\">
+{{Enum_Option_Looped_Template_Here}}
+                                    </select>
+                                    <validation-messages [formCtrl]=\"{{Entity_Name_Here}}_{{Property_Name_Here}}\"></validation-messages>
+                                </div>
+                    "
+        },
+        {
+          "type": "numeric",
+          "content": "
+                                <div class=\"my-3\">
+                                    <label class=\"form-label\" for=\"{{Entity_Name_Here}}_{{Property_Name_Here}}\">{{l(\"{{Property_Name_Here}}\")}}</label>
+                                    <input type=\"number\" #{{Entity_Name_Here}}_{{Property_Name_Here}}=\"ngModel\" id=\"{{Entity_Name_Here}}_{{Property_Name_Here}}\" class=\"form-control\" [(ngModel)]=\"{{entity_Name_Here}}.{{property_Name_Here}}\" name=\"{{Property_Name_Here}}\" {{MinValue}} {{MaxValue}} {{Decimal_Precision}}/>
+                                    <validation-messages [formCtrl]=\"{{Entity_Name_Here}}_{{Property_Name_Here}}\"></validation-messages>
+                                </div>
+                    "
+        },
+        {
+          "type": "bool",
+          "content": "
+                                <br/>
+                                <label class=\"form-check form-check-custom form-check-solid\">
+                                    <input
+                                        id=\"{{Entity_Name_Here}}_{{Property_Name_Here}}\" 
+                                        #{{Entity_Name_Here}}_{{Property_Name_Here}}=\"ngModel\"
+                                        name=\"{{Property_Name_Here}}\" 
+                                        [(ngModel)]=\"{{entity_Name_Here}}.{{property_Name_Here}}\"
+                                        type=\"checkbox\"
+                                        class=\"form-check-input\"
+                                    />
+                                    <span class=\"form-check-label\">
+                                        {{l(\"{{Property_Name_Here}}\")}}
+                                    </span>
+                                </label>
+                                <validation-messages [formCtrl]=\"{{Entity_Name_Here}}_{{Property_Name_Here}}\"></validation-messages>
+                    "
+        },
+        {
+          "type": "DateTime",
+          "content": "
+                                <div class=\"my-3\">
+                                    <label class=\"form-label\" for=\"{{Entity_Name_Here}}_{{Property_Name_Here}}\">{{l(\"{{Property_Name_Here}}\")}}</label>
+                                    {{AbpDateTimePicker_Here}}
+                                    <validation-messages [formCtrl]=\"{{Entity_Name_Here}}_{{Property_Name_Here}}\"></validation-messages>
+                                </div>
+                    "
+        },
+        {
+          "type": "file",
+          "content": "
+                                <div class=\"my-3\">                                    
+                                    <label class=\"form-label\">{{ l('{{Property_Name_Here}}') }}</label>
+                                     {{NgIf_FileName_Condition_IfSyntax}}                   
+                                         <div  class=\"mb-3 card\">
+                                            <div class=\"card-body p-3 d-flex align-items-center\" style=\"background-color:var(--bs-gray-100)\">
+                                                <a [href]=\"getDownloadUrl({{entity_Name_Here}}.{{property_Name_Here}})\" target=\"_blank\" class=\"card-link text-truncate\">{{{{property_Name_Here}}FileName}}</a>
+                                                <button type=\"button\" class=\"btn btn-sm btn-icon ms-auto\" aria-label=\"Close\" (click)=\"remove{{Property_Name_Here}}File()\" id=\"{{Entity_Name_Here}}_{{Property_Name_Here}}_Remove\">
+                                                    <i class=\"fa fa-times\"></i>
+                                                </button>
+                                            </div>
+                                        </div>  
+                                    {{If_Syntax_Close}}
+
+                                    <p-fileUpload class=\"d-block\" #{{property_Name_Here}}FileUpload mode=\"basic\" [customUpload]=\"true\" (uploadHandler)=\"upload{{Property_Name_Here}}File($event)\" [auto]=\"true\" [accept]=\"{{property_Name_Here}}FileAcceptedTypes\" chooseLabel=\"{{ l('ChooseAFile') }}\" chooseIcon=\"pi pi-upload\" />
+                                </div>
+                    "
+        },
+        {
+          "type" : "jsonObject",
+          "content" : "<div class=\"my-3\">
+        <label class=\"form-label\" for=\"{{Entity_Name_Here}}_{{Property_Name_Here}}\">{{l(\"{{Property_Name_Here}}\")}}</label>
+        <textarea id=\"{{Entity_Name_Here}}_{{Property_Name_Here}}\" class=\"form-control\" rows=\"4\" [(ngModel)]=\"{{entity_Name_Here}}.{{property_Name_Here}}\" name=\"{{property_Name_Here}}\" placeholder='{\"key\": \"value\"}'></textarea>
+    </div>"
+        },
+        {
+          "type" : "jsonClass",
+          "content" : "<fieldset class=\"form-group border rounded p-3 mb-3\">
+  <legend class=\"w-auto px-2\">{{l(\"{{Property_Name_Here}}\")}}</legend>
+{{Json_Class_Property_Fields_Here}}</fieldset>
+"
+        },
+        {
+          "type" : "List<DateTime>",
+          "content" : "<div class=\"my-3\">
+    <label class=\"form-label\">{{l(\"{{Property_Name_Here}}\")}}</label>
+    @if ({{entity_Name_Here}}.{{property_Name_Here}}) {
+    <div class=\"border rounded p-3\">
+        @for (item of {{entity_Name_Here}}.{{property_Name_Here}}; track $index) {
+        <div class=\"input-group mb-2\">
+            <input type=\"datetime-local\" class=\"form-control\" [value]=\"{{property_Name_Here}}ItemInputValue(item)\" (change)=\"set{{Property_Name_Here}}ItemFromInput($index, $any($event.target).value)\" />
+            <button type=\"button\" class=\"btn btn-outline-danger\" (click)=\"{{entity_Name_Here}}.{{property_Name_Here}}.splice($index, 1)\"><i class=\"fa fa-times\"></i></button>
+        </div>
+        }
+        <button type=\"button\" class=\"btn btn-sm btn-outline-primary\" (click)=\"add{{Property_Name_Here}}Item()\"><i class=\"fa fa-plus me-1\"></i>{{l(\"Add\")}}</button>
+    </div>
+    }
+</div>"
+        },
+        {
+          "type" : "listPrimitiveNumeric",
+          "content" : "<div class=\"my-3\">
+    <label class=\"form-label\">{{l(\"{{Property_Name_Here}}\")}}</label>
+    @if ({{entity_Name_Here}}.{{property_Name_Here}}) {
+    <div class=\"border rounded p-3\">
+        @for (item of {{entity_Name_Here}}.{{property_Name_Here}}; track $index) {
+        <div class=\"input-group mb-2\">
+            <input type=\"number\" step=\"any\" class=\"form-control\" [value]=\"item\" (change)=\"{{entity_Name_Here}}.{{property_Name_Here}}[$index] = $any($event.target).valueAsNumber || 0\" />
+            <button type=\"button\" class=\"btn btn-outline-danger\" (click)=\"{{entity_Name_Here}}.{{property_Name_Here}}.splice($index, 1)\"><i class=\"fa fa-times\"></i></button>
+        </div>
+        }
+        <button type=\"button\" class=\"btn btn-sm btn-outline-primary\" (click)=\"{{entity_Name_Here}}.{{property_Name_Here}}.push($any(0))\"><i class=\"fa fa-plus me-1\"></i>{{l(\"Add\")}}</button>
+    </div>
+    }
+</div>"
+        },
+        {
+          "type" : "listPrimitive",
+          "content" : "<div class=\"my-3\">
+    <label class=\"form-label\">{{l(\"{{Property_Name_Here}}\")}}</label>
+    @if ({{entity_Name_Here}}.{{property_Name_Here}}) {
+    <div class=\"border rounded p-3\">
+        @for (item of {{entity_Name_Here}}.{{property_Name_Here}}; track $index) {
+        <div class=\"input-group mb-2\">
+            <input type=\"text\" class=\"form-control\" [value]=\"item\" (input)=\"{{entity_Name_Here}}.{{property_Name_Here}}[$index] = $any($event.target).value\" />
+            <button type=\"button\" class=\"btn btn-outline-danger\" (click)=\"{{entity_Name_Here}}.{{property_Name_Here}}.splice($index, 1)\"><i class=\"fa fa-times\"></i></button>
+        </div>
+        }
+        <button type=\"button\" class=\"btn btn-sm btn-outline-primary\" (click)=\"{{entity_Name_Here}}.{{property_Name_Here}}.push($any(''))\"><i class=\"fa fa-plus me-1\"></i>{{l(\"Add\")}}</button>
+    </div>
+    }
+</div>"
+        },
+        {
+          "type": "default",
+          "content": "
+                                <div class=\"form-group\">
+                                    <label for=\"{{Entity_Name_Here}}_{{Property_Name_Here}}\">{{l(\"{{Property_Name_Here}}\")}}{{Required_Symbol}}</label>
+                                    <input type=\"text\" #{{Entity_Name_Here}}_{{Property_Name_Here}}=\"ngModel\" id=\"{{Entity_Name_Here}}_{{Property_Name_Here}}\" class=\"form-control\" [(ngModel)]=\"{{entity_Name_Here}}.{{property_Name_Here}}\" name=\"{{Property_Name_Here}}\" {{Regex}} {{MinLengthHere}} {{MaxLengthHere}} {{Required}}/>
+                                    <validation-messages [formCtrl]=\"{{Entity_Name_Here}}_{{Property_Name_Here}}\"></validation-messages>
+                                </div>
+                    "
+        }
+      ]
+    }
+  ],
+  "jsonClassFieldTemplates":[
+    {
+        "placeholder" : "{{Json_Class_Property_Fields_Here}}",
+        "templates" : [
+            {
+                "type" : "bool",
+                "content" : "  <label class=\"form-check form-check-custom form-check-solid mt-3\">
+    <input type=\"checkbox\" class=\"form-check-input\" [(ngModel)]=\"{{entity_Name_Here}}.{{property_Name_Here}}.{{json_Class_Property_Name_Here}}\" name=\"{{property_Name_Here}}_{{json_Class_Property_Name_Here}}\" />
+    <span class=\"form-check-label\">{{l(\"{{Json_Class_Property_Name_Here}}\")}}</span>
+  </label>
+"
+            },
+            {
+                "type" : "DateTime",
+                "content" : "  <div class=\"my-3\">
+    <label class=\"form-label\">{{l(\"{{Json_Class_Property_Name_Here}}\")}}</label>
+    <input type=\"datetime-local\" class=\"form-control\" [(ngModel)]=\"{{entity_Name_Here}}.{{property_Name_Here}}.{{json_Class_Property_Name_Here}}\" name=\"{{property_Name_Here}}_{{json_Class_Property_Name_Here}}\" />
+  </div>
+"
+            },
+            {
+                "type" : "numeric",
+                "content" : "  <div class=\"my-3\">
+    <label class=\"form-label\">{{l(\"{{Json_Class_Property_Name_Here}}\")}}</label>
+    <input type=\"number\" class=\"form-control\" [(ngModel)]=\"{{entity_Name_Here}}.{{property_Name_Here}}.{{json_Class_Property_Name_Here}}\" name=\"{{property_Name_Here}}_{{json_Class_Property_Name_Here}}\" />
+  </div>
+"
+            },
+            {
+                "type" : "default",
+                "content" : "  <div class=\"my-3\">
+    <label class=\"form-label\">{{l(\"{{Json_Class_Property_Name_Here}}\")}}</label>
+    <input type=\"text\" class=\"form-control\" [(ngModel)]=\"{{entity_Name_Here}}.{{property_Name_Here}}.{{json_Class_Property_Name_Here}}\" name=\"{{property_Name_Here}}_{{json_Class_Property_Name_Here}}\" />
+  </div>
+"
+            }
+        ]
+    }
+  ],
+  "navigationPropertyTemplates": [
+    {
+      "placeholder": "{{NP_Looped_Template_Here}}",
+      "templates": [
+        {
+          "relation": "single",
+          "viewType": "LookupTable",
+          "content": "
+                    <div class=\"form-group m-form__group\">
+                        <label for=\"{{NP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}\">{{l(\"{{NP_Foreign_Entity_Name_Here}}\")}}</label>
+                        <div class=\"input-group\">
+                            <input class=\"form-control\" id=\"{{NP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}\" name=\"{{nP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}\" [(ngModel)]=\"{{nP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}\" type=\"text\" disabled>     
+                            <div class=\"input-group-append\">
+                                <button class=\"btn btn-primary blue\" (click)=\"openSelect{{NP_Foreign_Entity_Name_Here}}Modal{{NP_Duplication_Number_Here}}()\" type=\"button\"><i class=\"fa fa-search\"></i> {{l(\"Pick\")}}</button>
+                            </div> <div class=\"input-group-prepend\">
+                                <button class=\"btn btn-danger btn-icon\" type=\"button\" (click)=\"set{{NP_Name_Here}}Null()\"><i class=\"fa fa-times\"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <input class=\"form-control\" name=\"{{entity_Name_Here}}.{{nP_Name_Here}}\" [(ngModel)]=\"{{entity_Name_Here}}.{{nP_Name_Here}}\" type=\"text\" {{NP_IsNullable_Required_Here}} hidden>
+         "
+        },
+        {
+          "relation": "single",
+          "viewType": "Dropdown",
+          "content": "
+                    <div class=\"form-group m-form__group\">
+                        <label for=\"{{NP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}\">{{l(\"{{NP_Foreign_Entity_Name_Here}}\")}}</label>
+                        <select name=\"{{entity_Name_Here}}.{{nP_Name_Here}}\" [(ngModel)]=\"{{entity_Name_Here}}.{{nP_Name_Here}}\" (ngModelChange)=\"onNpChanged('{{nP_Name_Here}}')\" class=\"form-select\" {{NP_IsNullable_Required_Here}}>
+                            <option value=\"\">{{l(\"SelectA{{NP_Foreign_Entity_Name_Here}}\")}}</option>
+                            {{NgFor_Foreign_Entity_ForSyntax}}
+                                <option  [value]=\"item.id\">{{item.displayName}}</option>
+                            {{If_Syntax_Close}}
+                        </select>
+                    </div>
+                     "
+        },
+        {
+          "relation": "single",
+          "viewType": "Typeahead",
+          "content": "
+                        <div class=\"my-3\">
+                            <label class=\"form-label\" for=\"{{NP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}\">{{l(\"{{NP_Foreign_Entity_Name_Here}}\")}}</label>
+                            <p-select
+                                [options]=\"{{nP_Foreign_Entity_Name_Plural_Here}}\"
+                                [(ngModel)]=\"{{nP_Foreign_Entity_Name_Here}}SelectedItem\"
+                                optionLabel=\"displayName\"
+                                [style]=\"{ width: '100%' }\"
+                                [virtualScroll]=\"true\"
+                                [virtualScrollItemSize]=\"34\"
+                                [ngModelOptions]=\"{ standalone: true }\"
+                                (filter)=\"filter{{NP_Foreign_Entity_Name_Plural_Here}}($event)\"
+                                filter=\"true\"
+                                dataKey=\"id\">
+                            </p-select>
+                        </div>
+                        "
+        }
+      ]
+    },
+    {
+      "placeholder": "{{NP_Looped_Modal_Here}}",
+      "templates": [
+        {
+          "relation": "single",
+          "viewType": "LookupTable",
+          "preventDuplicate": true,
+          "content": "<{{master_Detail_Child_Prefix_Here}}{{entity_Name_Dash_Case_Here}}-{{nP_Foreign_Entity_Name_Dash_Case_Here}}-lookup-table-modal #{{entity_Name_Here}}{{NP_Foreign_Entity_Name_Here}}LookupTableModal{{NP_Duplication_Number_Here}} (modalSave)=\"getNew{{NP_Name_Here}}()\"></{{master_Detail_Child_Prefix_Here}}{{entity_Name_Dash_Case_Here}}-{{nP_Foreign_Entity_Name_Dash_Case_Here}}-lookup-table-modal>
+         "
+        }
+      ]
+    }
+  ],
+  "enumTemplates": [
+    {
+      "placeholder": "{{Enum_Option_Looped_Template_Here}}",
+      "content": "                                    <option value=\"{{Enum_Property_Value_Here}}\">{{l('{{Enum_Property_Name_Here}}')}}</option>
+"
+    }
+  ],
+  "conditionalTemplates": [
+    {
+      "placeholder": "{{Required}}",
+      "condition": "{{Property_Required_Here}} == true",
+      "content": " required"
+    },
+    {
+      "placeholder": "{{Required_Symbol}}",
+      "condition": "{{Property_Required_Here}} == true",
+      "content": " *"
+    },
+    {
+      "placeholder": "{{Regex}}",
+      "condition": "{{Property_Regex_Here}} != ''",
+      "content": " pattern=\"{{Property_Regex_Here}}\""
+    },
+    {
+      "placeholder": "{{MaxLengthHere}}",
+      "condition": "{{Property_MaxLength_Here}} > -1",
+      "content": " maxlength=\"{{Property_MaxLength_Here}}\""
+    },
+    {
+      "placeholder": "{{MinLengthHere}}",
+      "condition": "{{Property_MinLength_Here}} > -1",
+      "content": " minlength=\"{{Property_MinLength_Here}}\""
+    },
+    {
+      "placeholder": "{{MaxValue}}",
+      "condition": "{{Property_Is_Range_Set_Here}} == true",
+      "content": " max=\"{{Property_RangeMax_Here}}\""
+    },
+    {
+      "placeholder": "{{MinValue}}",
+      "condition": "{{Property_Is_Range_Set_Here}} == true",
+      "content": " min=\"{{Property_RangeMin_Here}}\""
+    },
+    {
+      "placeholder": "{{Datetime_Nullable_Input}}",
+      "condition": "{{Property_Is_Nullable_Here}} == true",
+      "content": " <input class=\"form-control m-input\" #{{Entity_Name_Here}}_{{Property_Name_Here}} type=\"datetime\" bsDatepicker {{Date_Picker_Modifier_Pipe_Here}} [(date)]=\"{{entity_Name_Here}}.{{property_Name_Here}}\" id=\"{{Entity_Name_Here}}_{{Property_Name_Here}}\" name=\"{{Entity_Name_Here}}_{{Property_Name_Here}}\">"
+    },
+    {
+      "placeholder": "{{Datetime_NotNullable_Input}}",
+      "condition": "{{Property_Is_Nullable_Here}} == false",
+      "content": " <input required class=\"form-control m-input\" #{{Entity_Name_Here}}_{{Property_Name_Here}} type=\"datetime\" bsDatepicker {{Date_Picker_Modifier_Pipe_Here}} [(date)]=\"{{entity_Name_Here}}.{{property_Name_Here}}\" id=\"{{Entity_Name_Here}}_{{Property_Name_Here}}\" name=\"{{Entity_Name_Here}}_{{Property_Name_Here}}\">"
+    },
+    {
+      "placeholder": "{{AbpDateTimePicker_Here}}",
+      "content": "                    
+                         <abp-datetime-picker
+                             #{{Entity_Name_Here}}_{{Property_Name_Here}}=\"ngModel\"
+                             [(ngModel)]=\"{{entity_Name_Here}}.{{property_Name_Here}}\" 
+                             id=\"{{Entity_Name_Here}}_{{Property_Name_Here}}\" 
+                             name=\"{{Entity_Name_Here}}_{{Property_Name_Here}}\"
+                             {{Required}}
+                         ></abp-datetime-picker>
+                        "
+    },
+    {
+      "placeholder": "{{Container_Attribute_Here}}",
+      "content": "[class]=\"containerClass\""
+    },
+    {
+      "placeholder": "{{Container_Close_Here}}",
+      "content": "</div>"
+    },
+    {
+      "placeholder": "{{Container_Open_Here}}",
+      "content": "<div [class]=\"containerClass\">"
+    },
+    {
+      "placeholder": "{{Page_Header_Here}}",
+      "content": "<sub-header [title]=\"('{{Entity_Name_Plural_Here}}' | localize) +' '+ ('Details' | localize)\" [breadcrumbs]=\"breadcrumbs\">
+            </sub-header>
+            "
+    },
+    {
+      "placeholder": "{{Card_Class_Here}}",
+      "content": "card card-custom gutter-b"
+    },
+    {
+      "placeholder": "{{Card_Body_Here}}",
+      "content": "card-body"
+    },
+    {
+      "placeholder": "{{Card_Footer_Here}}",
+      "content": "card-footer"
+    },
+    {
+      "placeholder": "{{Date_Picker_Modifier_Pipe_Here}}",
+      "content": " datePickerLuxonModifier "
+    },
+    {
+      "placeholder": "{{Decimal_Precision}}",
+      "condition": "{{Property_Has_Decimal_Precision_Here}} == true",
+      "content": " step=\"{{Property_Decimal_Precision_Here}}\" "
+    },
+    {
+      "placeholder": "{{If_Syntax_Close}}",
+      "content": "}"
+    },
+    {
+      "placeholder": "{{NgIf_SaveAndNew_Condition_IfSyntax}}",
+      "content": "
+                @if(!this.{{entity_Name_Here}}.id){
+            "
+    },
+    {
+      "placeholder": "{{NgIf_FileName_Condition_IfSyntax}}",
+      "content": "
+                @if({{property_Name_Here}}FileName){
+            "
+    },
+    {
+      "placeholder": "{{NgIf_Active_And_Entity_Id_Condition_IfSyntax}}",
+      "content": "
+                @if(active && {{entity_Name_Here}}.id){
+            "
+    },
+    {
+      "placeholder": "{{NgIf_Active_And_Not_Entity_Id_Condition_IfSyntax}}",
+      "content": "
+                @if(active() && !{{entity_Name_Here}}.id){
+            "
+    },
+    {
+      "placeholder": "{{NgFor_Foreign_Entity_ForSyntax}}",
+      "content": "@for (item of all{{NP_Foreign_Entity_Name_Here}}s; track item.id){"
+    },
+    {
+      "placeholder": "{{Saving_Signal_Read_Here}}",
+      "content": "()"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+    "conditionalTemplates" : [
+        {
+            "placeholder": "{{Excel_Selected_Column_Parameter_Here}}",
+            "condition": "",
+            "content": ", List<string> selectedColumns"
+        },
+        {
+            "placeholder": "{{Threading_Tasks_Namespace_Here}}",
+            "condition": "",
+            "content": "using System.Threading.Tasks;"
+        },
+        {
+            "placeholder": "{{Return_Type_Here}}",
+            "condition": "",
+            "content": "Task<FileDto>"
+        }
+    ],
+}

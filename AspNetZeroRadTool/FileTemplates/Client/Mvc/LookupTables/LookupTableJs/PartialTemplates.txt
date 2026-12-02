@@ -1,0 +1,42 @@
+{
+	"conditionalTemplates":[
+		{
+			"placeholder": "{{NP_Parent_Filter_Input_Here}}",
+			"condition": "{{NP_Has_Parent_Here}} == True",
+			"content": ",\n                        parentId: $('#{{NP_Foreign_Entity_Name_Here}}ParentId').val()"
+		},
+		{
+			"placeholder": "{{Lookup_Create_Modal_Var_Here}}",
+			"condition": "{{NP_Has_Foreign_Entity_Config_Here}} == True && {{Is_Master_Detail_Page_Child_Here}} == false",
+			"content": "
+        var _{{nP_Foreign_Entity_Name_Here}}LookupCreateModal;"
+		},
+		{
+			"placeholder": "{{Lookup_Create_Modal_Init_Here}}",
+			"condition": "{{NP_Has_Foreign_Entity_Config_Here}} == True && {{Is_Master_Detail_Page_Child_Here}} == false",
+			"content": "
+            _{{nP_Foreign_Entity_Name_Here}}LookupCreateModal = new app.ModalManager({
+                viewUrl: abp.appPath + '{{App_Area_Name_Here}}/{{Entity_Name_Plural_Here}}/{{NP_Foreign_Entity_Name_Here}}LookupCreateModal',
+                scriptUrl: abp.appPath + 'view-resources/Areas/{{App_Area_Name_Here}}/Views/{{Entity_Name_Plural_Here}}/_{{Entity_Name_Here}}{{NP_Foreign_Entity_Name_Here}}LookupCreateModal.js',
+                modalClass: '{{Entity_Name_Here}}{{NP_Foreign_Entity_Name_Here}}LookupCreateModal'
+            });"
+		},
+		{
+			"placeholder": "{{Lookup_Create_Modal_Handler_Here}}",
+			"condition": "{{NP_Has_Foreign_Entity_Config_Here}} == True && {{Is_Master_Detail_Page_Child_Here}} == false",
+			"content": "        $('#Create{{NP_Foreign_Entity_Name_Here}}Button').click(function (e) {
+            e.preventDefault();
+            _{{nP_Foreign_Entity_Name_Here}}LookupCreateModal.open({}, function (result) {
+                if (result) {
+                    _modalManager.setResult(result);
+                    _modalManager.close();
+                    return;
+                }
+
+                get{{NP_Foreign_Entity_Name_Here}}();
+            });
+        });
+"
+		}
+	]
+}

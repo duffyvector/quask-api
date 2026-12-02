@@ -1,0 +1,144 @@
+{
+  "EntityName": "MessageMedia",
+  "EntityNamePlural": "MessageMedias",
+  "TableName": "MessageMedia",
+  "Namespace": "vectorapp.TextMessaging",
+  "DbContextName": "vectorappDbContext",
+  "CreateUserFriendlyUrl": true,
+  "GenerateAppService": true,
+  "GenerateApplicationDtoClasses": true,
+  "GenerateApplicationServiceInterfaceAndClass": true,
+  "GenerateApplicationServiceAsyncMethods": true,
+  "GenerateRepository": true,
+  "GeneratePermissions": true,
+  "GenerateTestClass": true,
+  "GenerateController": false,
+  "GenerateAngularComponent": false,
+  "GenerateMvcController": false,
+  "GenerateMvcView": false,
+  "Enum": false,
+  "EnumValue": null,
+  "BaseClass": "Entity",
+  "AuthorizationProvider": "vectorapp",
+  "ModuleName": "TextMessaging",
+  "Properties": [
+    {
+      "Name": "TextMessageId",
+      "Type": "Guid",
+      "IsNullable": false,
+      "IsRequired": true,
+      "DisplayAttribute": "Text Message",
+      "Description": "Parent TextMessage ID (foreign key)"
+    },
+    {
+      "Name": "FileName",
+      "Type": "string",
+      "IsNullable": false,
+      "MaxLength": 100,
+      "IsRequired": true,
+      "DisplayAttribute": "File Name",
+      "Description": "Original filename including extension (e.g., photo.jpg)"
+    },
+    {
+      "Name": "ContentType",
+      "Type": "string",
+      "IsNullable": false,
+      "MaxLength": 50,
+      "IsRequired": true,
+      "DisplayAttribute": "Content Type",
+      "Description": "MIME type (e.g., image/jpeg, video/mp4)"
+    },
+    {
+      "Name": "BinaryData",
+      "Type": "byte[]",
+      "IsNullable": true,
+      "DisplayAttribute": "Binary Data",
+      "Description": "File data for small files (< 1 MB, stored in database)"
+    },
+    {
+      "Name": "StorageUrl",
+      "Type": "string",
+      "IsNullable": true,
+      "MaxLength": 500,
+      "DisplayAttribute": "Storage URL",
+      "Description": "URL reference for large files stored in Azure Blob or S3"
+    },
+    {
+      "Name": "FileSizeBytes",
+      "Type": "long",
+      "IsNullable": false,
+      "DisplayAttribute": "File Size (Bytes)",
+      "Description": "File size in bytes (helps determine storage strategy)"
+    },
+    {
+      "Name": "ImageWidth",
+      "Type": "int",
+      "IsNullable": true,
+      "DisplayAttribute": "Image Width",
+      "Description": "Image width in pixels (metadata for images)"
+    },
+    {
+      "Name": "ImageHeight",
+      "Type": "int",
+      "IsNullable": true,
+      "DisplayAttribute": "Image Height",
+      "Description": "Image height in pixels (metadata for images)"
+    },
+    {
+      "Name": "DurationSeconds",
+      "Type": "int",
+      "IsNullable": true,
+      "DisplayAttribute": "Duration (Seconds)",
+      "Description": "Duration in seconds (metadata for video/audio)"
+    },
+    {
+      "Name": "TwilioMediaSid",
+      "Type": "string",
+      "IsNullable": true,
+      "MaxLength": 100,
+      "DisplayAttribute": "Twilio Media SID",
+      "Description": "Twilio media identifier after successful upload"
+    },
+    {
+      "Name": "TwilioMediaUrl",
+      "Type": "string",
+      "IsNullable": true,
+      "MaxLength": 2000,
+      "DisplayAttribute": "Twilio Media URL",
+      "Description": "Twilio URL where media is hosted after upload"
+    },
+    {
+      "Name": "UploadStatus",
+      "Type": "string",
+      "IsNullable": false,
+      "MaxLength": 50,
+      "IsRequired": true,
+      "DisplayAttribute": "Upload Status",
+      "Description": "Status of file upload to Twilio: Pending, Uploaded, Failed"
+    },
+    {
+      "Name": "DeliveryStatus",
+      "Type": "string",
+      "IsNullable": false,
+      "MaxLength": 50,
+      "IsRequired": true,
+      "DisplayAttribute": "Delivery Status",
+      "Description": "Delivery status of this media file: Pending, Delivered, Failed"
+    },
+    {
+      "Name": "UploadedTime",
+      "Type": "DateTime",
+      "IsNullable": true,
+      "DisplayAttribute": "Uploaded Time",
+      "Description": "When file was successfully uploaded to Twilio"
+    },
+    {
+      "Name": "ErrorMessage",
+      "Type": "string",
+      "IsNullable": true,
+      "MaxLength": 500,
+      "DisplayAttribute": "Error Message",
+      "Description": "Error message if upload or delivery failed"
+    }
+  ]
+}

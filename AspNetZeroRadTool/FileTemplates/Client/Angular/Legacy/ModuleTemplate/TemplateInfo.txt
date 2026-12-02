@@ -1,0 +1,4 @@
+﻿{
+	"path" : "app\\{{menu_Position_Here}}\\{{namespace_Relative_Dash_Case_Here}}\\{{entity_Name_Plural_Dash_Case_Here}}\\{{master_Detail_Child_Prefix_Here}}{{entity_Name_Dash_Case_Here}}.module.ts",
+	"condition": "{{Project_Version_Here}} >= 100300 && {{Project_Version_Here}} < 150200"
+}

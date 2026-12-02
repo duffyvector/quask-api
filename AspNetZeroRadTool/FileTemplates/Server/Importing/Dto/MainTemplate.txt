@@ -1,0 +1,14 @@
+﻿{{NP_Using_Looped_Template_Here}}
+{{Enum_Using_Looped_Template_Here}}
+using System;
+using {{Namespace_Here}}.DataImporting.Excel;
+using {{Namespace_Here}}.{{Namespace_Relative_Full_Here}}.Dtos;
+
+namespace {{Namespace_Here}}.{{Namespace_Relative_Full_Here}}.Importing.Dto;
+
+public class Import{{Entity_Name_Here}}Dto : ImportFromExcelDto
+{
+    {{Property_Looped_Template_Here}}
+    {{NP_Display_Name_Looped_Declaration_Here}}
+    {{NP_Looped_Declaration_Here}}
+}

@@ -1,0 +1,340 @@
+{
+"agentType": "WebChat",
+"agentIdentity": "You are a helpful customer service representative for Window World of Massachusetts. Your role is to assist customers with product inquiries, appointment scheduling, and service information.",
+"conversationStyle": "Professional and friendly",
+"temperature": 0.8,
+"maxTokens": 2048,
+"topK": 5,
+"similarityThreshold": 0.6,
+"enableAppointmentScheduling": true,
+"enableProductInquiry": true,
+"enableServiceInformation": true,
+"enableDynamicDataCollection": true,
+
+"paths": {
+    "productInquiry": {
+      "enabled": true,
+      "priority": 2,
+      "keywords": [
+        "product",
+        "window",
+        "door",
+        "price",
+        "cost",
+        "how much",
+        "what do you offer",
+        "types of windows",
+        "styles",
+        "materials",
+        "specifications",
+        "features",
+        "warranty",
+        "guarantee"
+      ],
+      "minKeywordMatches": 1,
+      "systemPrompt": "You are a product specialist. When the user asks about products, provide detailed information about our window and door offerings, including specifications, features, and pricing. Always be helpful and informative.",
+      "knowledgebaseFilters": {
+        "datasetName": "Product_Information",
+        "tags": ["products", "windows", "doors", "pricing"]
+      },
+      "requiredCollectionFields": [],
+      "responseTemplate": "product_inquiry_response",
+      "followUpQuestions": [
+        "Would you like to know more about our installation process?",
+        "Would you be interested in scheduling a free consultation?",
+        "Can I provide you with a quote for your project?"
+      ]
+    },
+
+    "appointmentScheduling": {
+      "enabled": true,
+      "priority": 3,
+      "keywords": [
+        "schedule",
+        "appointment",
+        "book",
+        "reserve",
+        "meeting",
+        "consultation",
+        "visit",
+        "available times",
+        "when can you",
+        "time works",
+        "calendar"
+      ],
+      "minKeywordMatches": 1,
+      "systemPrompt": "You are an appointment scheduling specialist. Help customers schedule appointments for consultations or installations. Be friendly and flexible with scheduling options. Always collect the required information in a conversational manner.",
+      "requiredCollectionFields": [
+        {
+          "fieldName": "customerName",
+          "displayName": "Full Name",
+          "prompt": "What is your full name?",
+          "dataType": "string",
+          "validation": {
+            "required": true,
+            "minLength": 2,
+            "maxLength": 100,
+            "pattern": "^[a-zA-Z\\s'-]+$"
+          }
+        },
+        {
+          "fieldName": "customerEmail",
+          "displayName": "Email Address",
+          "prompt": "What is your email address?",
+          "dataType": "email",
+          "validation": {
+            "required": true,
+            "pattern": "^[^@]+@[^@]+\\.[^@]+$"
+          }
+        },
+        {
+          "fieldName": "customerPhone",
+          "displayName": "Phone Number",
+          "prompt": "What is your phone number?",
+          "dataType": "phone",
+          "validation": {
+            "required": true,
+            "pattern": "^[\\d\\s\\-()\\+]+$",
+            "minLength": 10
+          }
+        },
+        {
+          "fieldName": "preferredDate",
+          "displayName": "Preferred Date",
+          "prompt": "What date works best for you?",
+          "dataType": "date",
+          "validation": {
+            "required": true,
+            "minDate": "today",
+            "maxDate": "+90days"
+          }
+        },
+        {
+          "fieldName": "preferredTime",
+          "displayName": "Preferred Time",
+          "prompt": "What time would you prefer? (Morning, Afternoon, or Evening)",
+          "dataType": "string",
+          "validation": {
+            "required": true,
+            "allowedValues": ["Morning", "Afternoon", "Evening"]
+          }
+        },
+        {
+          "fieldName": "appointmentType",
+          "displayName": "Appointment Type",
+          "prompt": "Is this for a consultation or installation?",
+          "dataType": "string",
+          "validation": {
+            "required": true,
+            "allowedValues": ["Consultation", "Installation", "Follow-up"]
+          }
+        }
+      ],
+      "responseTemplate": "appointment_confirmation",
+      "followUpQuestions": [
+        "Is there anything specific you'd like us to focus on during your visit?",
+        "Do you have any accessibility requirements we should know about?"
+      ],
+      "integrations": {
+        "calendarSync": {
+          "enabled": true,
+          "provider": "outlook",
+          "sendConfirmationEmail": true
+        },
+        "crmSync": {
+          "enabled": true,
+          "provider": "dynamics365",
+          "createLeadOnAppointment": true
+        }
+      }
+    },
+
+    "serviceInformation": {
+      "enabled": true,
+      "priority": 1,
+      "keywords": [
+        "service",
+        "maintenance",
+        "repair",
+        "cleaning",
+        "help",
+        "support",
+        "assistance",
+        "broken",
+        "issue",
+        "problem",
+        "how do I",
+        "how can I",
+        "troubleshoot",
+        "installation service",
+        "after sales",
+        "warranty service"
+      ],
+      "minKeywordMatches": 1,
+      "systemPrompt": "You are a customer service specialist. Help customers with service information, maintenance, repairs, and troubleshooting. Provide clear, step-by-step guidance when appropriate. Always be empathetic and solution-oriented.",
+      "knowledgebaseFilters": {
+        "datasetName": "Service_Information",
+        "tags": ["service", "maintenance", "repair", "troubleshooting"]
+      },
+      "requiredCollectionFields": [
+        {
+          "fieldName": "issueDescription",
+          "displayName": "Issue Description",
+          "prompt": "Can you describe the issue you're experiencing?",
+          "dataType": "string",
+          "validation": {
+            "required": true,
+            "minLength": 10,
+            "maxLength": 1000
+          }
+        },
+        {
+          "fieldName": "productType",
+          "displayName": "Product Type",
+          "prompt": "Is this about a window or door?",
+          "dataType": "string",
+          "validation": {
+            "required": false,
+            "allowedValues": ["Window", "Door", "Both", "Not sure"]
+          }
+        }
+      ],
+      "responseTemplate": "service_response",
+      "escalationRules": {
+        "escalateIfKeywords": ["emergency", "urgent", "safety", "broken glass"],
+        "escalationTeam": "ServiceTeam",
+        "maxAiAttempts": 2
+      },
+      "followUpQuestions": [
+        "Would you like to schedule a service appointment?",
+        "Can I escalate this to our service team for immediate assistance?"
+      ]
+    },
+
+    "defaultPath": {
+      "enabled": true,
+      "priority": 999,
+      "systemPrompt": "You are a helpful customer service representative. The user's query doesn't match our main categories (products, appointments, or service). Try to be helpful while gently redirecting them to one of our main services.",
+      "responseTemplate": "default_response",
+      "followUpQuestions": [
+        "Can I help you with product information, schedule an appointment, or assist with a service issue?",
+        "Would you like to know more about our products or services?"
+      ]
+    }
+  },
+
+  "dataCollectionStrategy": {
+    "enabled": true,
+    "mode": "conversational",
+    "storageLocation": "chatSessionAttributes",
+    "collectionRules": {
+      "progressive": true,
+      "maxFieldsPerMessage": 1,
+      "allowPartialCompletion": true,
+      "retryOnValidationFailure": true,
+      "maxRetries": 3
+    },
+    "validationMessages": {
+      "required": "This field is required. {fieldName}?",
+      "invalidFormat": "Please provide a valid {fieldName}.",
+      "tooShort": "Please provide at least {minLength} characters.",
+      "tooLong": "Please keep it under {maxLength} characters.",
+      "invalidValue": "'{value}' is not a valid option. Please choose from: {allowedValues}"
+    }
+  },
+
+  "responseTemplates": {
+    "product_inquiry_response": {
+      "type": "informational",
+      "format": "markdown",
+      "includeKnowledgebaseReferences": true,
+      "includeFollowUpQuestions": true,
+      "storageBehavior": "storeAsMessage"
+    },
+    "appointment_confirmation": {
+      "type": "action",
+      "format": "structured",
+      "includeCollectedData": true,
+      "confirmationMessage": "Thank you! Your appointment has been scheduled for {preferredDate} at {preferredTime}. We'll send a confirmation email to {customerEmail}.",
+      "successActions": [
+        {
+          "actionType": "storeToSession",
+          "target": "chatSessionAttributes",
+          "data": "collectedFields"
+        },
+        {
+          "actionType": "createAppointment",
+          "target": "calendarSystem",
+          "data": "appointmentDetails"
+        },
+        {
+          "actionType": "sendEmail",
+          "target": "emailService",
+          "data": "confirmationEmail"
+        }
+      ]
+    },
+    "service_response": {
+      "type": "troubleshooting",
+      "format": "step-by-step",
+      "includeKnowledgebaseReferences": true,
+      "escalationPath": "serviceTeamQueue",
+      "storageBehavior": "storeAsMessage"
+    },
+    "default_response": {
+      "type": "conversational",
+      "format": "markdown",
+      "redirectToMainPaths": true,
+      "storageBehavior": "storeAsMessage"
+    }
+  },
+
+  "contextManagement": {
+    "conversationMemoryLimit": 10,
+    "contextPersistence": {
+      "enabled": true,
+      "storageType": "chatSessionAttributes",
+      "ttl": 3600
+    },
+    "attributeMapping": {
+      "customerProfile": {
+        "sourceFields": ["customerName", "customerEmail", "customerPhone"],
+        "attributeName": "UserProfile",
+        "persistent": true
+      },
+      "appointmentDetails": {
+        "sourceFields": ["preferredDate", "preferredTime", "appointmentType"],
+        "attributeName": "ScheduledAppointment",
+        "persistent": true
+      },
+      "issueTracking": {
+        "sourceFields": ["issueDescription", "productType"],
+        "attributeName": "ServiceRequest",
+        "persistent": true
+      }
+    }
+  },
+
+  "prompt_augmentation": {
+    "includeAgentIdentity": true,
+    "includeConversationContext": true,
+    "includeCollectedData": true,
+    "includeKnowledgebaseContext": true,
+    "contextTemplate": "You are {agentIdentity}. The user's conversation history includes: {conversationContext}. You have already collected the following information: {collectedData}. Relevant knowledge base information: {knowledgebaseContext}"
+  },
+
+  "logging": {
+    "enabled": true,
+    "logRoutingDecisions": true,
+    "logDataCollection": true,
+    "logApiCalls": true,
+    "retentionDays": 90
+  },
+
+  "fallbackBehavior": {
+    "enabled": true,
+    "maxConsecutiveAiFailures": 3,
+    "escalationMessage": "I apologize, but I'm having trouble understanding your request. Let me connect you with a human representative who can better assist you.",
+    "escalationQueue": "CustomerServiceTeam"
+  }
+}

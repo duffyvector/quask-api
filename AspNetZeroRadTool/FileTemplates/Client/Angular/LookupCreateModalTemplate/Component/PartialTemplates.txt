@@ -1,0 +1,47 @@
+{
+  "propertyTemplates": [
+    {
+      "placeholder": "{{Property_Datetime_Init_Looped_Template_Here}}",
+      "condition": "{{Property_CreateOrEdit_Here}} == true",
+      "templates": [
+        {
+          "type": "DateTime",
+          "content": "
+            this.{{entity_Name_Here}}.{{property_Name_Here}} = {{Start_Of_Day_Here}};"
+        }
+      ]
+    }
+  ],
+  "conditionalTemplates": [
+    {
+      "placeholder": "{{Import_Datetime_Here}}",
+      "condition": "{{Has_DateTime_Type_Property}} == true",
+      "content": "import { DateTime } from 'luxon';"
+    },
+    {
+      "placeholder": "{{Import_DateTime_Service_Here}}",
+      "condition": "{{Has_DateTime_Type_Property}} == true",
+      "content": "
+             import { DateTimeService } from '@app/shared/common/timing/date-time.service';"
+    },
+    {
+      "placeholder": "{{Get_DateTime_Service_Here}}",
+      "condition": "{{Has_DateTime_Type_Property}} == true",
+      "content": "private _dateTimeService = inject(DateTimeService);"
+    },
+    {
+      "placeholder": "{{Start_Of_Day_Here}}",
+      "content": "this._dateTimeService.getStartOfDay().toDateTime()"
+    },
+    {
+      "placeholder": "{{DateTime_Component_Imports_Here}}",
+      "condition": "{{Has_DateTime_Type_Property}} == true",
+      "content": "import { AbpDateTimePickerComponent } from '@app/shared/common/timing/abp-datetime-picker/abp-datetime-picker.component';"
+    },
+    {
+      "placeholder": "{{DateTime_Component_Here}}",
+      "condition": "{{Has_DateTime_Type_Property}} == true",
+      "content": "AbpDateTimePickerComponent,"
+    }
+  ]
+}

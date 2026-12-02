@@ -1,0 +1,75 @@
+<div bsModal #createOrEditModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="createOrEditModal" aria-hidden="true" [config]="{backdrop: 'static'}">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">
+                    <span>{{l("Pick{{NP_Foreign_Entity_Name_Here}}")}}</span>
+                </h4>
+
+                {{Modal_Header_Close_Button_Here}}
+            </div>
+                    <div class="{{Card_Class_Here}}">
+                        <div class="{{Card_Body_Here}}">
+                            <form class="{{Form_Class_Here}}" autocomplete="off">
+                                <div>
+                                    <div class="row align-items-center mb-4">
+                                        <div class="col-xl-12">
+
+                                            {{Filter_Form_Group_Here}}
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+
+                            <div class="row align-items-center">
+                                <div class="nz-datatable-container"
+                                     [busyIf]="nzTableHelper.isLoading()">
+                                    <nz-table #dataTable
+                                                  [nzData]="nzTableHelper.records()"
+                                                  [nzFrontPagination]="false"
+                                                  [nzShowPagination]="true"
+                                                  [nzTotal]="nzTableHelper.totalRecordsCount()"
+                                                  [nzPageIndex]="nzTableHelper.pageIndex()"
+                                                  [nzPageSize]="nzTableHelper.pageSize()"
+                                                  [nzShowSizeChanger]="false"
+                                                  [nzShowTotal]="rangeTemplate"
+                                                  (nzQueryParams)="getAll($event)"
+                                                  [nzScroll]="{ x: '25rem' }">
+                                        <thead>
+                                            <tr>
+                                                <th nzWidth="130px" >{{l('Actions')}}</th>
+                                                <th nzWidth="150px" nzColumnKey="displayName" [nzSortFn]="true">
+                                                    {{l('{{NP_Display_Property_Name_Here}}')}}
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @for (record of nzTableHelper.records(); track $index; let i = $index) {
+                                            <tr>
+                                                <td style="width: 130px">
+                                                    <div class="btn-group dropdown" normalizePosition>
+                                                        <button class="btn btn-sm btn-primary" type="button" (click)="setAndSave(record)">
+                                                            {{l("Select")}}
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                                <td style="width:150px">
+
+                                                    {{record.displayName}}
+                                                </td>
+                                            </tr>
+                                            }
+                                        </tbody>
+                                        <ng-template #rangeTemplate let-total>{{'TotalRecordsCount' | localize:total}}</ng-template>
+                                    </nz-table>
+                                </div>
+                            </div>
+                        </div>
+            </div>
+
+            <div class="modal-footer">
+                <button [disabled]="saving" type="button" class="btn btn-primary blue" (click)="close()">{{l("Close")}}</button>
+            </div>
+        </div>
+    </div>
+</div>

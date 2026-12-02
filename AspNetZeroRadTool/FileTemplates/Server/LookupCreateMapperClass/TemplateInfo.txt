@@ -1,0 +1,7 @@
+{
+	"path" : "{{Namespace_Here}}.Application\\Mappers\\Create{{NP_Foreign_Entity_Name_Here}}ForLookupInputMappers.cs",
+	"condition": "{{Is_Master_Detail_Page_Child_Here}} == false && {{Project_Version_Here}} >= 150200",
+	"foreach": "navigationProperty",
+	"viewType": "LookupTable",
+	"useForeignEntityAsContext": true
+}

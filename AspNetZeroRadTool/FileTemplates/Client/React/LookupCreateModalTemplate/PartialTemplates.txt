@@ -1,0 +1,96 @@
+{
+"propertyTemplates":[
+		{
+			"placeholder" : "{{Property_Form_Items_Here}}",
+			"condition" : "{{Property_CreateOrEdit_Here}} == true",
+			"templates" : [
+					{
+					"type" : "enum",
+					"content" : "
+        <Form.Item name=\"{{property_Name_Here}}\" label={L(\"{{Property_Name_Here}}\")} rules={[{{Required_Rule_Item}}]}>
+          <select className=\"form-select\">
+            {{Enum_Option_Looped_Template_Here}}
+          </select>
+        </Form.Item>
+"
+					},
+					{
+					"type" : "numeric",
+					"content" : "
+        <Form.Item name=\"{{property_Name_Here}}\" label={L(\"{{Property_Name_Here}}\")} rules={[{{Required_Rule_Item}}{{Range_Rule_Item}}]}>
+          <InputNumber className=\"w-100\" changeOnBlur={false} />
+        </Form.Item>
+"
+					},
+					{
+					"type" : "bool",
+					"content" : "
+        <Form.Item name=\"{{property_Name_Here}}\" label={L(\"{{Property_Name_Here}}\")} valuePropName=\"checked\">
+          <Switch />
+        </Form.Item>
+"
+					},
+					{
+					"type" : "DateTime",
+					"content" : "
+        <Form.Item name=\"{{property_Name_Here}}\" label={L(\"{{Property_Name_Here}}\")} rules={[{{Required_Rule_Item}}]}>
+          <DatePicker className=\"w-100\" />
+        </Form.Item>
+"
+					},
+					{
+					"type" : "file",
+					"content" : ""
+					},
+					{
+					"type" : "default",
+					"content" : "
+        <Form.Item name=\"{{property_Name_Here}}\" label={L(\"{{Property_Name_Here}}\")} rules={[{{Required_Rule_Item}}{{MaxLength_Rule_Item}}{{Regex_Rule_Item}}]}>
+          <Input />
+        </Form.Item>
+"
+					}
+				]
+		}
+	],
+"enumTemplates":[
+		{
+			"placeholder" : "{{Enum_Type_Import_Here}}",
+			"preventDuplicate":true,
+			"content" : "import { {{Enum_Name_Here}} } from \"@api/generated/service-proxies\";
+"
+		},
+		{
+			"placeholder" : "{{Enum_Option_Looped_Template_Here}}",
+			"content" : "            <option value={{{Enum_Property_Value_Here}}}>{L(\"{{Enum_Property_Name_Here}}\")}</option>
+"
+		}
+	],
+"conditionalTemplates":[
+		{
+			"placeholder": "{{Required_Rule_Item}}",
+			"condition": "{{Property_Required_Here}} == true",
+			"content": "{ required: true, message: L('ThisFieldIsRequired') }, "
+		},
+		{
+			"placeholder": "{{MaxLength_Rule_Item}}",
+			"condition": "{{Property_MaxLength_Here}} > -1",
+			"content": "{ max: {{Property_MaxLength_Here}}, message: L('MaxLength') }, "
+		},
+		{
+			"placeholder": "{{Regex_Rule_Item}}",
+			"condition": "{{Property_Regex_Here}} != ''",
+			"content": "{ pattern: new RegExp('{{Property_Regex_Here}}'), message: L('RegexError') }, "
+		},
+		{
+			"placeholder": "{{Range_Rule_Item}}",
+			"condition": "{{Property_Is_Range_Set_Here}} == true",
+			"content": "{ type: 'number', min: {{Property_RangeMin_Here}}, max: {{Property_RangeMax_Here}}, message: L('RangeError') }, "
+		},
+		{
+			"placeholder": "{{Set_DateTime_Value_For_Lookup_Here}}",
+			"condition": "",
+			"content": ""
+		}
+	]
+}

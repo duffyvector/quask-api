@@ -1,0 +1,21 @@
+{
+"propertyTemplates":[
+		{
+			"placeholder" : "{{MultiLingual_Property_Copy_Here}}",
+			"condition" : "{{Is_Multi_Lingual_Property}} == true && {{Property_Listed_Here}} == true",
+			"templates" : [
+					{
+					"type" : "default",
+					"content" : "        destination.{{Property_Name_Here}} = translation.{{Property_Name_Here}};
+"
+					}
+				]
+		}
+	],
+"navigationPropertyTemplates":[
+	],
+"enumTemplates":[
+	],
+"conditionalTemplates":[
+	]
+}

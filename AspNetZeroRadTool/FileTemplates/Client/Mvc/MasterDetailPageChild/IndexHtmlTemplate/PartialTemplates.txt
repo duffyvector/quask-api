@@ -1,0 +1,216 @@
+{
+"propertyTemplates":[
+		{
+			"placeholder" : "{{Property_Filter_Template_Here}}",
+			"condition" : "{{Property_Advanced_Filter_Here}} == true",
+			"templates" : [
+					{
+					"type" : "enum",
+					"content" : "
+							<div class=\"col-md-3\">
+								<label for=\"{{Master_Detail_Child_Pascal_Case_Prefix_Here}}{{Property_Name_Here}}FilterId\">@L(\"{{Property_Name_Here}}\")</label>
+								<select class=\"form-select\" name=\"{{Property_Name_Here}}Filter\" id=\"{{Master_Detail_Child_Pascal_Case_Prefix_Here}}{{Property_Name_Here}}FilterId\">
+								<option value=\"-1\">@L(\"All\")</option>
+									{{Enum_Option_Looped_Template_Here}}
+								</select>
+                            </div>"
+					},
+					{
+					"type" : "bool",
+					"content" : "
+							<div class=\"col-md-3\">
+								<label for=\"{{Master_Detail_Child_Pascal_Case_Prefix_Here}}{{Property_Name_Here}}FilterId\">@L(\"{{Property_Name_Here}}\")</label>
+								<select class=\"form-select\" name=\"{{Property_Name_Here}}Filter\" id=\"{{Master_Detail_Child_Pascal_Case_Prefix_Here}}{{Property_Name_Here}}FilterId\">
+									<option value=\"-1\">@L(\"All\")</option>
+									<option value=\"0\">@L(\"False\")</option>
+									<option value=\"1\">@L(\"True\")</option>
+								</select>
+                            </div>"
+					},
+					{
+					"type" : "DateTime",
+					"content" : "
+                            <div class=\"col-md-3\">
+                                    <div class=\"form-group\">
+										<label for=\"{{Master_Detail_Child_Pascal_Case_Prefix_Here}}Min{{Property_Name_Here}}FilterId\">@L(\"{{Property_Name_Here}}Range\")</label>
+										<div class=\"input-group\">
+											<input class=\"form-control m-input date-picker\" type=\"text\" placeholder=\"@L(\"MinValue\")\"  id=\"{{Master_Detail_Child_Pascal_Case_Prefix_Here}}Min{{Property_Name_Here}}FilterId\">
+											<span style=\"line-height: 40px;padding: 0 15px 0 15px;\"> &mdash; </span>
+											<input class=\"form-control m-input date-picker\" type=\"text\" placeholder=\"@L(\"MaxValue\")\"  id=\"{{Master_Detail_Child_Pascal_Case_Prefix_Here}}Max{{Property_Name_Here}}FilterId\">
+										</div>
+									</div>
+                            </div>"
+					},
+					{
+					"type" : "numeric",
+					"content" : "
+                            <div class=\"col-md-3\">
+                                 <div class=\"form-group\">
+									<label  for=\"{{Master_Detail_Child_Pascal_Case_Prefix_Here}}Min{{Property_Name_Here}}FilterId\">@L(\"MinMax\") @L(\"{{Property_Name_Here}}\")</label>
+									<div class=\"input-group\">
+										<input type=\"number\" class=\"form-control m-input\" placeholder=\"@L(\"MinValue\")\" name=\"min{{Property_Name_Here}}Filter\" id=\"{{Master_Detail_Child_Pascal_Case_Prefix_Here}}Min{{Property_Name_Here}}FilterId\"/>
+                                        <input type=\"number\" class=\"form-control m-input\" placeholder=\"@L(\"MaxValue\")\" name=\"max{{Property_Name_Here}}Filter\"  id=\"{{Master_Detail_Child_Pascal_Case_Prefix_Here}}Max{{Property_Name_Here}}FilterId\"/>
+									</div>
+                                </div>
+                            </div>"
+					},
+					{
+					"type" : "default",
+					"content" : "
+							<div class=\"col-md-3\">
+								<div class=\"form-group\">
+									<label for=\"{{Master_Detail_Child_Pascal_Case_Prefix_Here}}{{Property_Name_Here}}FilterId\">@L(\"{{Property_Name_Here}}\")</label>
+									<input type=\"text\" class=\"form-control\" name=\"{{property_Name_Here}}Filter\" id=\"{{Master_Detail_Child_Pascal_Case_Prefix_Here}}{{Property_Name_Here}}FilterId\">
+								</div>
+                            </div>"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Property_Looped_Template_Here}}",
+			"condition" : "{{Property_Listed_Here}} == true",
+			"templates" : [
+					{
+					"type" : "default",
+					"content" : "
+								<th>@L(\"{{Property_Name_Here}}\")</th>"
+					}
+				]
+		}
+	],
+"navigationPropertyTemplates":[
+		{
+			"placeholder" : "{{NP_Looped_Template_Here}}",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : "
+								<th>@L(\"{{NP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}\")</th>"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{NP_Filter_Template_Here}}",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : "
+							<div class=\"col-md-3\">
+								<div class=\"form-group\">
+									<label for=\"{{Master_Detail_Child_Pascal_Case_Prefix_Here}}{{NP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}FilterId\">(@L(\"{{NP_Foreign_Entity_Name_Here}}\")) @L(\"{{NP_Display_Property_Name_Here}}\")</label>
+									<input type=\"text\" class=\"form-control\" name=\"{{nP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}Filter\" id=\"{{Master_Detail_Child_Pascal_Case_Prefix_Here}}{{NP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}FilterId\">
+								</div>
+                            </div>"
+					}
+				]
+		}
+	],
+"enumTemplates":[
+		{
+			"placeholder" : "{{Enum_Option_Looped_Template_Here}}",
+			"content" : "										<option value=\"{{Enum_Property_Value_Here}}\">@L(\"Enum_{{Enum_Name_Here}}_{{Enum_Property_Value_Here}}\")</option>
+"
+		}
+	],
+"conditionalTemplates":[
+		{
+			"placeholder": "{{Get_Excel_Button_Here}}",
+			"condition": "{{Create_Excel_Export_Here}} == true",
+			"content": "<button id=\"MasterDetail{{Master_Detail_Child_Foreign_Property_Name_Here}}ExportToExcelButton\" class=\"btn btn-outline btn-outline-success btn-active-light-success me-1\"><i class=\"fa fa-file-excel\"></i> @L(\"ExportToExcel\")</button>
+            "
+		},
+		{
+			"placeholder": "{{Create_Button_Here}}",
+			"condition": "{{Is_Non_Modal_CRUD_Page}} == false",
+			"content": "<button id=\"CreateNew{{Entity_Name_Here}}Button\" class=\"btn btn-primary blue\"><i class=\"fa fa-plus\"></i> @L(\"CreateNew{{Entity_Name_Here}}\")</button>"
+		},
+		{
+			"placeholder": "{{Create_Button_Here}}",
+			"condition": "{{Is_Non_Modal_CRUD_Page}} == true",
+			"content": "<a href=\"\\{{App_Area_Name_Here}}\\{{Entity_Name_Plural_Here}}\\CreateOrEdit\" class=\"btn btn-primary blue\"><i class=\"fa fa-plus\"></i> @L(\"CreateNew{{Entity_Name_Here}}\")</a>"
+		},
+        {
+            "placeholder": "{{Card_Title_Here}}",
+            "condition": "",
+            "content": "
+                <div class=\"card-header border-0 py-5\">
+                   <h3 class=\"card-title align-items-start flex-column\">
+                       <span class=\"card-label font-weight-bolder text-dark\">@L(\"{{Entity_Name_Plural_Here}}\")</span>
+                       <span class=\"text-muted mt-3 font-weight-bold font-size-sm\">@L(\"{{Entity_Name_Plural_Here}}HeaderInfo\")</span>
+                   </h3>
+                   <div class=\"card-toolbar\">
+                       {{Get_Excel_Button_Here}}
+
+                      @if (IsGranted(AppPermissions.{{Permission_Name_Here}}_Create))
+                      {
+                          {{Create_Button_Here}}
+                      }
+                   </div>
+               </div>
+            "
+        },
+        {
+            "placeholder": "{{Card_Class_Here}}",
+            "condition": "",
+            "content": "card card-custom gutter-b"
+        },
+        {
+            "placeholder": "{{Card_Body_Class_Here}}",
+            "condition": "",
+            "content": "card-body"
+        },
+        {
+            "placeholder": "{{Form_Class_Here}}",
+            "condition": "",
+            "content": "form"
+        },
+        {
+            "placeholder": "{{Filter_Form_Group_After_V110000_Here}}",
+            "condition": "",
+            "content": "
+                <div class=\"my-3\">
+                    <div class=\"input-group\">
+                        <input type=\"text\" id=\"{{Master_Detail_Child_Pascal_Case_Prefix_Here}}{{Entity_Name_Plural_Here}}TableFilter\" class=\"form-control m-input\" placeholder='@L(\"SearchWithThreeDot\")' value=\"@Model.FilterText\">
+                        <button id=\"Get{{Entity_Name_Plural_Here}}Button\" class=\"btn btn-primary\" type=\"submit\"><i class=\"flaticon-search-1\"></i></button>
+                    </div>
+                </div>
+            "
+        },
+        {
+            "placeholder": "{{Table_Class_Here}}",
+            "condition": "",
+            "content": "table align-middle table-row-dashed fs-6 gy-5 dataTable no-footer"
+        },
+        {
+            "placeholder": "{{Table_Width_100_Here}}",
+            "condition": "",
+            "content": "width=\"100%\""
+        }
+	],
+"jsonClassTemplates": [
+    {
+      "placeholder": "{{Json_Detail_Modal_Here}}",
+      "preventDuplicate": true,
+      "content": "
+<div class=\"modal fade\" id=\"jsonDetailModal\" tabindex=\"-1\" role=\"dialog\">
+    <div class=\"modal-dialog modal-lg\">
+        <div class=\"modal-content\">
+            <div class=\"modal-header\">
+                <h5 class=\"modal-title\"></h5>
+                <button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"modal\"></button>
+            </div>
+            <div class=\"modal-body\"></div>
+        </div>
+    </div>
+</div>
+"
+    }
+  ],
+"navigationPropertyOneToManyTableTemplates": [
+        {
+            "placeholder": "{{NP_OneToMany_Looped_Table_Header_Here}}",
+            "content": "
+            <th style= \"width:50px\"></th>"
+        }
+    ]
+}

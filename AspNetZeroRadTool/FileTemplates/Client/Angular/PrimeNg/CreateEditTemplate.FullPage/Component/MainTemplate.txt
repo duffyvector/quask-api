@@ -1,0 +1,126 @@
+﻿import { Component, ViewChild, {{Injector_Component_Import_Here}} Output, EventEmitter, OnInit, ElementRef{{Modal_Signal_Import_Here}}} from '@angular/core';
+import { finalize } from 'rxjs/operators';
+import { {{Entity_Name_Plural_Here}}ServiceProxy, CreateOrEdit{{Entity_Name_Here}}Dto {{NP_Looped_Import_Dropdown_LookupTableDto_Here}}{{Json_Class_Import_Here}}} from '@shared/service-proxies/service-proxies';
+import { AppComponentBase } from '@shared/common/app-component-base';
+{{Import_Datetime_Here}}{{NP_Looped_Lookup_Component_Import_Here}}
+import { ActivatedRoute, Router } from '@angular/router';
+import { appModuleAnimation } from '@shared/animations/routerTransition';
+import {Observable} from "@node_modules/rxjs";
+{{Import_Breadcrumb_Here}}
+{{Import_DateTime_Service_Here}}
+{{Import_File_Uploader_Here}}
+{{Import_HttpClient}}
+{{NP_Import_PrimeNG_AutoComplete}}
+{{Import_Standalone_Imports_Here}}
+
+@Component({
+    templateUrl: './{{master_Detail_Child_Prefix_Here}}create-or-edit-{{entity_Name_Dash_Case_Here}}.component.html',
+    animations: [appModuleAnimation()],
+    {{Components_For_Standalone_Here}}
+})
+export class {{Master_Detail_Child_Pascal_Case_Prefix_Here}}CreateOrEdit{{Entity_Name_Here}}Component extends AppComponentBase implements OnInit {
+    {{Service_Inject_Set_Here}}
+
+    {{NP_Looped_ViewChild_Here}}
+    {{Active_Def_Here}}
+    {{Saving_Def_Here}}
+    {{NP_TYPEAHEAD_PROPERTIES_HERE}}
+
+    {{entity_Name_Here}}: CreateOrEdit{{Entity_Name_Here}}Dto = new CreateOrEdit{{Entity_Name_Here}}Dto();
+
+{{NP_Looped_Display_Declaration_Here}}
+{{NP_Looped_Dropdown_Property_Here}}
+{{Breadcrumb_Definitions_Here}}
+{{File_Property_Looped_Definition_Here}}
+
+    constructor(
+
+    ) {
+        super();
+    }
+
+    ngOnInit(): void {
+        this.show(this._activatedRoute.snapshot.queryParams['id']);
+        {{Get_File_Prop_Accepted_Types_On_Init}}
+        {{NP_Implement_Looped_Typeahead_Get_Method_Here}}
+    }
+
+    show({{entity_Name_Here}}Id?: {{Primary_Key_Type_Here}}): void {
+
+        if (!{{entity_Name_Here}}Id) {
+            this.{{entity_Name_Here}} = new CreateOrEdit{{Entity_Name_Here}}Dto();
+            this.{{entity_Name_Here}}.id = {{entity_Name_Here}}Id;{{Property_Datetime_Init_Looped_Template_Here_After_070200}}
+{{NP_Looped_Display_Init_Here}}
+{{NP_Looped_Typeahead_Init_Selected_Item_Here}}
+{{Set_File_Property_Null_Here}}
+            {{Active_Set_True_Here}}
+        } else {
+            this._{{entity_Name_Plural_Here}}ServiceProxy.get{{Entity_Name_Here}}ForEdit({{entity_Name_Here}}Id).subscribe(result => {
+                this.{{entity_Name_Here}} = result.{{entity_Name_Here}};
+{{Property_Nullable_Object_Init_Looped_Template_Here}}
+{{NP_Looped_Edit_Bind_Here}}
+{{Set_File_Property_Here}}
+                {{Active_Set_True_Here}}
+            });
+        }
+        {{NP_Looped_Dropdown_GetAll_Here}}
+
+    }
+
+    save(): void {
+        {{Saving_Set_True_Here}}
+        {{NP_Looped_Save_Foreign_Id_Set_Here}}
+        {{Save_Set_File_Prop_Here}}
+
+        this._{{entity_Name_Plural_Here}}ServiceProxy.createOrEdit(this.{{entity_Name_Here}})
+            .pipe(finalize(() => {
+                {{Saving_Set_False_Here}}
+            }))
+            .subscribe(x => {
+                 {{Saving_Set_False_Here}}
+                 this.notify.info(this.l('SavedSuccessfully'));
+                 this._router.navigate( ['/app/{{menu_Position_Here}}/{{namespace_Relative_Dash_Case_Here}}/{{entity_Name_Plural_Dash_Case_Here}}']);
+            })
+    }
+
+    saveAndNew(): void {
+        {{Saving_Set_True_Here}}
+        {{NP_Looped_Save_Foreign_Id_Set_Here}}
+        {{Save_Set_File_Prop_Here}}
+
+        this._{{entity_Name_Plural_Here}}ServiceProxy.createOrEdit(this.{{entity_Name_Here}})
+            .pipe(finalize(() => {
+                {{Saving_Set_False_Here}}
+            }))
+            .subscribe(x => {
+                {{Saving_Set_False_Here}}
+                this.notify.info(this.l('SavedSuccessfully'));
+                this.{{entity_Name_Here}} = new CreateOrEdit{{Entity_Name_Here}}Dto();
+                {{Set_File_Object_Null_Here}}
+                {{NP_Set_Typeahead_Selected_Item_Null_Here}}
+            });
+    }
+
+{{NP_Looped_OpenModal_Here}}
+
+{{NP_Typeahead_Filter_Here}}
+
+{{NP_Typeahead_Get_All_Here}}
+
+{{NP_Looped_SetNull_Here}}
+
+{{NP_Looped_GetNew_Here}}
+
+{{NP_Looped_Dropdown_Load_Method_Here}}
+
+    onNpChanged(changedPropertyName: string) {
+{{NP_Looped_On_Parent_Change_Handler_Here}}
+    }
+
+{{Init_File_Properties_Functions_Here}}
+
+
+
+{{Get_Download_Url_Here}}
+
+}

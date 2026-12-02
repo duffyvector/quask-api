@@ -1,0 +1,321 @@
+{
+  "id": "window-support-flow",
+  "name": "Window Support Guided Flow",
+  "description": "Interactive flow for window support: ask what product they need, route to appropriate path",
+  "version": "1.0",
+  "entryNodeId": "start-message",
+  "settings": {
+    "maxValidationRetries": 3,
+    "timeoutSeconds": 300,
+    "allowBacktrack": false,
+    "defaultErrorMessage": "Sorry, I didn't understand that. Please try again."
+  },
+  "nodes": {
+    "start-message": {
+      "id": "start-message",
+      "type": "message",
+      "name": "Welcome Message",
+      "description": "Greet the user and set expectations",
+      "message": "?? Welcome to Window Support! I'm here to help with your window needs.",
+      "nextNodeId": "product-type-question",
+      "format": "plain"
+    },
+    "product-type-question": {
+      "id": "product-type-question",
+      "type": "input",
+      "name": "Ask Product Type",
+      "description": "Ask the user what type of product they need help with",
+      "prompt": "What type of product are you interested in?",
+      "fieldType": "select",
+      "variableName": "productType",
+      "required": true,
+      "placeholder": "Please select one...",
+      "helpText": "Choose the product that best matches your needs",
+      "options": [
+        "Windows",
+        "Doors",
+        "Skylights",
+        "Get Quote"
+      ],
+      "errorMessage": "Please select a valid product type",
+      "nextNodeId": null,
+      "switchNodeId": "product-router"
+    },
+    "product-router": {
+      "id": "product-router",
+      "type": "switch",
+      "name": "Route by Product Type",
+      "description": "Decision point: send user to the right path based on their product selection",
+      "variableName": "productType",
+      "matchType": "exact",
+      "caseSensitive": false,
+      "routes": {
+        "Windows": "windows-path-message",
+        "Doors": "doors-path-message",
+        "Skylights": "skylights-path-message",
+        "Get Quote": "quote-path-message"
+      },
+      "defaultNodeId": "unknown-product-message"
+    },
+    "windows-path-message": {
+      "id": "windows-path-message",
+      "type": "message",
+      "name": "Windows Path",
+      "description": "Acknowledge windows selection and route appropriately",
+      "message": "Great! You're interested in Windows. ??\n\nLet me ask you about your specific window issue.",
+      "nextNodeId": "window-issue-question"
+    },
+    "window-issue-question": {
+      "id": "window-issue-question",
+      "type": "input",
+      "name": "Window Issue Type",
+      "description": "Ask what kind of issue they have with their windows",
+      "prompt": "What's your window issue?",
+      "fieldType": "select",
+      "variableName": "windowIssue",
+      "required": true,
+      "options": [
+        "Cracked Glass",
+        "Water Leak",
+        "Won't Open",
+        "Foggy/Condensation",
+        "Quote Request"
+      ],
+      "errorMessage": "Please select a valid issue type",
+      "nextNodeId": null,
+      "switchNodeId": "window-issue-router"
+    },
+    "window-issue-router": {
+      "id": "window-issue-router",
+      "type": "switch",
+      "name": "Route by Window Issue",
+      "description": "Branch based on the specific window issue",
+      "variableName": "windowIssue",
+      "matchType": "exact",
+      "caseSensitive": false,
+      "routes": {
+        "Cracked Glass": "urgency-question",
+        "Water Leak": "urgency-question",
+        "Won't Open": "urgency-question",
+        "Foggy/Condensation": "condensation-info",
+        "Quote Request": "quote-confirmation"
+      },
+      "defaultNodeId": "unknown-issue-message"
+    },
+    "urgency-question": {
+      "id": "urgency-question",
+      "type": "input",
+      "name": "Ask Urgency",
+      "description": "Determine how urgent the issue is",
+      "prompt": "How urgent is this issue?",
+      "fieldType": "select",
+      "variableName": "urgency",
+      "required": true,
+      "options": [
+        "Emergency (Today)",
+        "Urgent (This Week)",
+        "Standard (This Month)"
+      ],
+      "errorMessage": "Please select an urgency level",
+      "nextNodeId": null,
+      "switchNodeId": "urgency-router"
+    },
+    "urgency-router": {
+      "id": "urgency-router",
+      "type": "switch",
+      "name": "Route by Urgency",
+      "description": "Branch based on urgency level",
+      "variableName": "urgency",
+      "matchType": "exact",
+      "caseSensitive": false,
+      "routes": {
+        "Emergency (Today)": "emergency-confirmation",
+        "Urgent (This Week)": "urgent-info",
+        "Standard (This Month)": "contact-info"
+      },
+      "defaultNodeId": "unknown-urgency-message"
+    },
+    "emergency-confirmation": {
+      "id": "emergency-confirmation",
+      "type": "confirmation",
+      "name": "Emergency Confirmation",
+      "description": "Confirm the user wants emergency service (higher cost)",
+      "message": "?? Emergency service will be dispatched immediately.\n\nThis will incur emergency fees. Are you sure you want to proceed?",
+      "yesNodeId": "get-contact-info-emergency",
+      "noNodeId": "contact-info",
+      "resultVariableName": "emergencyConfirmed",
+      "yesButtonText": "Yes, Emergency",
+      "noButtonText": "Standard Service"
+    },
+    "get-contact-info-emergency": {
+      "id": "get-contact-info-emergency",
+      "type": "message",
+      "name": "Emergency Dispatch",
+      "description": "Emergency service message",
+      "message": "? Your emergency request has been prioritized.\n\nOur team will contact you within 30 minutes at the phone number you provide.",
+      "nextNodeId": "contact-info"
+    },
+    "urgent-info": {
+      "id": "urgent-info",
+      "type": "message",
+      "name": "Urgent Service Info",
+      "description": "Information about urgent service",
+      "message": "? Your urgent request will be handled this week.\n\nOur team typically responds within 24 business hours.",
+      "nextNodeId": "contact-info"
+    },
+    "contact-info": {
+      "id": "contact-info",
+      "type": "input",
+      "name": "Collect Contact Info",
+      "description": "Get the user's phone number",
+      "prompt": "What's the best phone number to reach you?",
+      "fieldType": "phone",
+      "variableName": "phoneNumber",
+      "required": true,
+      "placeholder": "(555) 123-4567",
+      "errorMessage": "Please enter a valid phone number",
+      "validation": "{\"pattern\": \"^[\\\\d\\\\s\\\\-\\\\(\\\\)\\\\+]+$\", \"minLength\": 10}",
+      "nextNodeId": "service-create-action"
+    },
+    "service-create-action": {
+      "id": "service-create-action",
+      "type": "action",
+      "name": "Create Service Request",
+      "description": "Submit the service request to the backend",
+      "actionType": "webhook",
+      "config": "{\"method\": \"POST\", \"url\": \"/api/service-requests\", \"headers\": {\"Content-Type\": \"application/json\"}, \"body\": {\"productType\": \"{productType}\", \"windowIssue\": \"{windowIssue}\", \"urgency\": \"{urgency}\", \"phoneNumber\": \"{phoneNumber}\"}}",
+      "resultVariableName": "serviceRequestId",
+      "successNodeId": "completion-message",
+      "errorNodeId": "error-message",
+      "executingMessage": "Creating your service request...",
+      "successMessage": "Service request created successfully!",
+      "waitForCompletion": true
+    },
+    "completion-message": {
+      "id": "completion-message",
+      "type": "end",
+      "name": "Success End",
+      "description": "Final message showing completion",
+      "message": "? Your service request has been submitted!\n\nProduct: {productType}\nIssue: {windowIssue}\nUrgency: {urgency}\n\nWe'll contact you at {phoneNumber} shortly.",
+      "exitStatus": "success",
+      "returnVariables": [
+        "productType",
+        "windowIssue",
+        "urgency",
+        "phoneNumber",
+        "serviceRequestId"
+      ]
+    },
+    "condensation-info": {
+      "id": "condensation-info",
+      "type": "message",
+      "name": "Condensation Info",
+      "description": "Self-service info about condensation",
+      "message": "??? **Condensation on Windows - Self-Service Tips:**\n\n? Ensure proper ventilation\n? Use exhaust fans in bathrooms\n? Reduce indoor humidity\n? Check window seals\n\nIf the issue persists, we recommend a professional inspection.",
+      "nextNodeId": "quote-or-done"
+    },
+    "quote-or-done": {
+      "id": "quote-or-done",
+      "type": "input",
+      "name": "Quote or Done",
+      "description": "Ask if they want a quote or are done",
+      "prompt": "Would you like a quote for inspection or repair?",
+      "fieldType": "select",
+      "variableName": "wantQuote",
+      "required": true,
+      "options": [
+        "Yes, Get Quote",
+        "No, I'm Done"
+      ],
+      "nextNodeId": null,
+      "switchNodeId": "quote-decision"
+    },
+    "quote-decision": {
+      "id": "quote-decision",
+      "type": "switch",
+      "name": "Quote Decision",
+      "variableName": "wantQuote",
+      "matchType": "contains",
+      "caseSensitive": false,
+      "routes": {
+        "Yes": "quote-confirmation",
+        "No": "done-message"
+      },
+      "defaultNodeId": "done-message"
+    },
+    "quote-confirmation": {
+      "id": "quote-confirmation",
+      "type": "confirmation",
+      "name": "Quote Confirmation",
+      "description": "Confirm they want a quote",
+      "message": "A quote specialist will contact you within 24 hours to schedule an inspection.\n\nReady to proceed?",
+      "yesNodeId": "contact-info",
+      "noNodeId": "done-message",
+      "resultVariableName": "wantQuoteConfirmed"
+    },
+    "done-message": {
+      "id": "done-message",
+      "type": "end",
+      "name": "Done",
+      "description": "User chose to end the flow",
+      "message": "Thank you for using Window Support. Have a great day! ??",
+      "exitStatus": "success"
+    },
+    "doors-path-message": {
+      "id": "doors-path-message",
+      "type": "message",
+      "name": "Doors Path",
+      "description": "Acknowledge doors selection",
+      "message": "Great! You're interested in Doors. ??\n\nOur door specialists are standing by to help.",
+      "nextNodeId": "contact-info"
+    },
+    "skylights-path-message": {
+      "id": "skylights-path-message",
+      "type": "message",
+      "name": "Skylights Path",
+      "description": "Acknowledge skylights selection",
+      "message": "Great! You're interested in Skylights. ??\n\nSkylight specialists will provide expert guidance.",
+      "nextNodeId": "contact-info"
+    },
+    "quote-path-message": {
+      "id": "quote-path-message",
+      "type": "message",
+      "name": "Quote Path",
+      "description": "Acknowledge quote request",
+      "message": "Perfect! We'll get you a quote. ??\n\nA specialist will contact you within 24 hours.",
+      "nextNodeId": "contact-info"
+    },
+    "unknown-product-message": {
+      "id": "unknown-product-message",
+      "type": "message",
+      "name": "Unknown Product",
+      "description": "Handle unknown product selection",
+      "message": "I didn't recognize that product type. Please try again.",
+      "nextNodeId": "product-type-question"
+    },
+    "unknown-issue-message": {
+      "id": "unknown-issue-message",
+      "type": "message",
+      "name": "Unknown Issue",
+      "description": "Handle unknown issue selection",
+      "message": "I didn't recognize that issue. Please try again.",
+      "nextNodeId": "window-issue-question"
+    },
+    "unknown-urgency-message": {
+      "id": "unknown-urgency-message",
+      "type": "message",
+      "name": "Unknown Urgency",
+      "description": "Handle unknown urgency selection",
+      "message": "I didn't recognize that urgency level. Please try again.",
+      "nextNodeId": "urgency-question"
+    },
+    "error-message": {
+      "id": "error-message",
+      "type": "end",
+      "name": "Error End",
+      "description": "Error occurred",
+      "message": "? Sorry, there was an error creating your request.\n\nPlease try again or contact us directly at 1-800-WINDOWS.",
+      "exitStatus": "error"
+    }
+  }
+}

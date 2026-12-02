@@ -1,0 +1,47 @@
+{
+  "conditionalTemplates": [
+    {
+      "placeholder": "{{Card_Class_Here}}",
+      "content": "card card-custom gutter-b"
+    },
+    {
+      "placeholder": "{{Card_Body_Here}}",
+      "content": "card-body"
+    },
+    {
+      "placeholder": "{{Form_Class_Here}}",
+      "content": "form"
+    },
+    {
+      "placeholder": "{{Filter_Form_Group_Here}}",
+      "content": "
+                   <div class=\"my-3\">
+                    <div class=\"input-group\">
+                        <input [(ngModel)]=\"filterText\" name=\"filterText\" autoFocus class=\"form-control m-input\" [placeholder]=\"l('SearchWithThreeDot')\" type=\"text\">
+                        <button (click)=\"getAll()\" class=\"btn btn-primary\" type=\"submit\"><i class=\"flaticon-search-1\"></i></button>
+                    </div>
+                </div>
+             "
+    },
+    {
+      "placeholder": "{{Modal_Header_Close_Button_Here}}",
+      "content": "
+                 <button type=\"button\" class=\"btn-close\" (click)=\"close()\" aria-label=\"Close\" [disabled]=\"saving\"></button>
+             "
+    },
+    {
+      "placeholder": "{{If_Syntax_Close}}",
+      "content": "}"
+    },
+    {
+      "placeholder": "{{Lookup_Create_Button_Here}}",
+      "condition": "{{NP_Has_Foreign_Entity_Config_Here}} == True && {{Is_Master_Detail_Page_Child_Here}} == false",
+      "content": "<button class=\"btn btn-sm btn-success ms-2\" type=\"button\" (click)=\"openCreateModal()\"><i class=\"fa fa-plus\"></i> {{l('CreateNew{{NP_Foreign_Entity_Name_Here}}')}}</button>"
+    },
+    {
+      "placeholder": "{{Lookup_Create_Modal_Component_Here}}",
+      "condition": "{{NP_Has_Foreign_Entity_Config_Here}} == True && {{Is_Master_Detail_Page_Child_Here}} == false",
+      "content": "<{{entity_Name_Dash_Case_Here}}-{{nP_Foreign_Entity_Name_Dash_Case_Here}}-lookup-create-modal #lookupCreateModal (modalSave)=\"onCreated($event)\"></{{entity_Name_Dash_Case_Here}}-{{nP_Foreign_Entity_Name_Dash_Case_Here}}-lookup-create-modal>"
+    }
+  ]
+}

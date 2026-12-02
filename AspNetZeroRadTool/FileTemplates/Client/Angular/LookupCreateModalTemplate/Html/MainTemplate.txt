@@ -1,0 +1,23 @@
+<div bsModal #lookupCreateModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="lookupCreateModal" aria-hidden="true" [config]="{backdrop: 'static'}">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            @if(active()){
+                <form #lookupCreateForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
+                    <div class="modal-header">
+                        <h4 class="modal-title">
+                            <span>{{l("CreateNew{{Entity_Name_Here}}")}}</span>
+                        </h4>
+                        <button type="button" class="btn-close" (click)="close()" aria-label="Close" [disabled]="saving()"></button>
+                    </div>
+                    <div class="modal-body">
+{{Property_Looped_Template_Here}}
+                    </div>
+                    <div class="modal-footer">
+                        <button [disabled]="saving()" type="button" class="btn btn-default" (click)="close()">{{l("Cancel")}}</button>
+                        <button type="submit" class="btn btn-primary" [disabled]="!lookupCreateForm.form.valid" [buttonBusy]="saving()" [busyText]="l('SavingWithThreeDot')"><i class="fa fa-save"></i> <span>{{l("Save")}}</span></button>
+                    </div>
+                </form>
+            }
+        </div>
+    </div>
+</div>

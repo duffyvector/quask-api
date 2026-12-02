@@ -1,0 +1,146 @@
+{
+"propertyTemplates":[
+		{
+			"placeholder" : "{{Enum_Type_Import_Here}}",
+			"templates" : [
+					{
+					"type" : "enum",
+					"preventDuplicate" : true,
+					"content" : "
+  {{Property_Type_Here}},"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Property_View_Items_Here}}",
+			"condition" : "{{Property_Listed_Here}} == true",
+			"templates" : [
+					{
+					"type" : "enum",
+					"content" : "              <Descriptions.Item label={L(\"{{Property_Name_Here}}\")}>
+                {L({{Property_Type_Here}}[data.{{entity_Name_Here}}?.{{property_Name_Here}} ?? 0])}
+              </Descriptions.Item>
+"
+					},
+					{
+					"type" : "bool",
+					"content" : "              <Descriptions.Item label={L(\"{{Property_Name_Here}}\")}>
+                {data.{{entity_Name_Here}}?.{{property_Name_Here}} ? (
+                  <i className=\"fa fa-check-circle text-success\" />
+                ) : (
+                  <i className=\"fa fa-times-circle text-muted\" />
+                )}
+              </Descriptions.Item>
+"
+					},
+					{
+					"type" : "DateTime",
+					"content" : "              <Descriptions.Item label={L(\"{{Property_Name_Here}}\")}>
+                {data.{{entity_Name_Here}}?.{{property_Name_Here}}
+                  ? data.{{entity_Name_Here}}.{{property_Name_Here}}.format(\"L LT\")
+                  : \"-\"}
+              </Descriptions.Item>
+"
+					},
+					{
+					"type" : "file",
+					"content" : "              <Descriptions.Item label={L(\"{{Property_Name_Here}}\")}>
+                <a
+                  href={getDownloadUrl(data.{{entity_Name_Here}}?.{{property_Name_Here}})}
+                  target=\"_blank\"
+                  rel=\"noreferrer\"
+                >
+                  {data.{{entity_Name_Here}}?.{{property_Name_Here}}FileName}
+                </a>
+              </Descriptions.Item>
+"
+					},
+					{
+					"type" : "jsonObject",
+					"content" : "              <Descriptions.Item label={L(\"{{Property_Name_Here}}\")}>\n                <pre style={{ maxHeight: '200px', overflow: 'auto', whiteSpace: 'pre-wrap' }}>\n                  {data?.{{entity_Name_Here}}?.{{property_Name_Here}} ?? \"-\"}\n                </pre>\n              </Descriptions.Item>\n"
+					},
+					{
+					"type" : "jsonClass",
+					"content" : "              <Descriptions.Item label={L(\"{{Property_Name_Here}}\")}>
+                {data?.{{entity_Name_Here}}?.{{property_Name_Here}} ? (
+                  <div>
+                    {Object.keys(data.{{entity_Name_Here}}.{{property_Name_Here}}).filter(k => !k.startsWith(\"_\")).map(key => (
+                      <div key={key} className=\"row mb-1\">
+                        <div className=\"col-4 fw-bold text-muted small\">{key}</div>
+                        <div className=\"col-8 small\">{data.{{entity_Name_Here}}.{{property_Name_Here}}[key] !== null && data.{{entity_Name_Here}}.{{property_Name_Here}}[key] !== undefined ? String(data.{{entity_Name_Here}}.{{property_Name_Here}}[key]) : \"-\"}</div>
+                      </div>
+                    ))}
+                  </div>
+                ) : \"-\"}
+              </Descriptions.Item>
+"
+					},
+					{
+					"type" : "listPrimitive",
+					"content" : "              <Descriptions.Item label={L(\"{{Property_Name_Here}}\")}>
+                {data?.{{entity_Name_Here}}?.{{property_Name_Here}}?.join(\", \") ?? \"-\"}
+              </Descriptions.Item>
+"
+					},
+					{
+					"type" : "default",
+					"content" : "              <Descriptions.Item label={L(\"{{Property_Name_Here}}\")}>
+                {data.{{entity_Name_Here}}?.{{property_Name_Here}}}
+              </Descriptions.Item>
+"
+					}
+				]
+		}
+	],
+"navigationPropertyTemplates":[
+		{
+			"placeholder" : "{{NP_View_Items_Here}}",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : "              <Descriptions.Item label={L(\"{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}\") + \" - \" + L(\"{{NP_Display_Property_Name_Here}}\")}>
+                {data.{{nP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}}
+              </Descriptions.Item>
+"
+					}
+				]
+		}
+	],
+"enumTemplates":[
+	],
+"conditionalTemplates":[
+		{
+			"placeholder": "{{DateTime_Import_Here}}",
+			"condition": "{{Has_DateTime_Type_Property}} == true",
+			"content": "
+import dayjs from \"dayjs\";"
+		},
+		{
+			"placeholder": "{{File_Prop_Import_Here}}",
+			"condition": "{{Has_File_Prop}} == true",
+			"content": "
+import AppConsts from \"@/lib/app-consts\";"
+		},
+		{
+			"placeholder": "{{Get_Download_Url_Here}}",
+			"condition": "{{Has_File_Prop}} == true",
+			"content": "
+const getDownloadUrl = (id: string | undefined): string => {
+  return AppConsts.remoteServiceBaseUrl + '/File/DownloadBinaryFile?id=' + id;
+};
+"
+		},
+		{
+			"placeholder": "{{Parse_Primary_Key_Here}}",
+			"condition": "{{Primary_Key_Type_Here}} == number",
+			"content": "parseInt(id, 10)"
+		},
+		{
+			"placeholder": "{{Parse_Primary_Key_Here}}",
+			"condition": "{{Primary_Key_Type_Here}} == string",
+			"content": "id"
+		}
+	],
+"navigationPropertyOneToManyTableTemplates":[
+	]
+}

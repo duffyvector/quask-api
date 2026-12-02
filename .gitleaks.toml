@@ -1,0 +1,4 @@
+[allowlist]
+paths = [
+  '''src/vectorapp.Web.Public/wwwroot/metronic/assets/plugins/global/plugins.bundle.js'''
+]

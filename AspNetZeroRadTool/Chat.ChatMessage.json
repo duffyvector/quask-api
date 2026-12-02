@@ -1,0 +1,195 @@
+{
+  "IsRegenerate": false,
+  "MenuPosition": "main",
+  "RelativeNamespace": "Chat",
+  "EntityName": "ChatMessage",
+  "EntityNamePlural": "ChatMessages",
+  "TableName": "ChatMessages",
+  "PrimaryKeyType": "Guid",
+  "BaseClass": "CreationAuditedEntity",
+  "EntityHistory": false,
+  "AutoMigration": true,
+  "UpdateDatabase": true,
+  "CreateUserInterface": true,
+  "CreateViewOnly": true,
+  "CreateExcelExport": true,
+  "CreateExcelImport": true,
+  "IsNonModalCRUDPage": false,
+  "IsMasterDetailPage": false,
+  "GenerateOverridableEntity": false,
+  "GenerateUnitTest": false,
+  "GenerateUiTest": false,
+  "GenerateMobile": false,
+  "CreateMauiView": false,
+  "PagePermission": {
+    "Host": true,
+    "Tenant": true
+  },
+  "Properties": [
+    {
+      "Name": "StateAtSend",
+      "Type": "ChatConversationState",
+      "MaxLength": 0,
+      "MinLength": 0,
+      "Range": {
+        "IsRangeSet": false,
+        "MinimumValue": 0.0,
+        "MaximumValue": 0.0
+      },
+      "Required": false,
+      "Nullable": false,
+      "Regex": "",
+      "IsMultiLingual": false,
+      "UserInterface": {
+        "AdvancedFilter": true,
+        "List": true,
+        "ListMaui": true,
+        "CreateOrUpdate": true
+      },
+      "ViewType": null,
+      "AdditionalData": {}
+    },
+    {
+      "Name": "Content",
+      "Type": "string",
+      "MaxLength": -1,
+      "MinLength": -1,
+      "Range": {
+        "IsRangeSet": false,
+        "MinimumValue": 0.0,
+        "MaximumValue": 0.0
+      },
+      "Required": false,
+      "Nullable": false,
+      "Regex": "",
+      "IsMultiLingual": false,
+      "UserInterface": {
+        "AdvancedFilter": true,
+        "List": true,
+        "ListMaui": true,
+        "CreateOrUpdate": true
+      },
+      "ViewType": null,
+      "AdditionalData": {}
+    },
+    {
+      "Name": "MessageRole",
+      "Type": "string",
+      "MaxLength": 20,
+      "MinLength": 1,
+      "Range": {
+        "IsRangeSet": false,
+        "MinimumValue": 0.0,
+        "MaximumValue": 0.0
+      },
+      "Required": true,
+      "Nullable": false,
+      "Regex": "",
+      "IsMultiLingual": false,
+      "UserInterface": {
+        "AdvancedFilter": true,
+        "List": true,
+        "ListMaui": true,
+        "CreateOrUpdate": true
+      },
+      "ViewType": null,
+      "AdditionalData": {}
+    }
+  ],
+  "NavigationProperties": [
+    {
+      "Namespace": "vectorapp.Chat",
+      "ForeignEntityName": "ChatSession",
+      "ForeignEntityNamePlural": "ChatSessions",
+      "IdType": "Guid",
+      "IsNullable": true,
+      "PropertyName": "ChatSessionId",
+      "DuplicationNumber": 0,
+      "RelationType": "single",
+      "ViewType": "LookupTable",
+      "DisplayPropertyNameInfos": {
+        "MergeFormat": "{0}",
+        "DisplayProperties": {
+          "Name": "string"
+        }
+      },
+      "IsMultiLingual": false
+    },
+    {
+      "Namespace": "vectorapp.Config",
+      "ForeignEntityName": "Dataset",
+      "ForeignEntityNamePlural": "Datasets",
+      "IdType": "Guid",
+      "IsNullable": true,
+      "PropertyName": "DatasetId",
+      "DuplicationNumber": 0,
+      "RelationType": "single",
+      "ViewType": "LookupTable",
+      "DisplayPropertyNameInfos": {
+        "MergeFormat": "{0}",
+        "DisplayProperties": {
+          "Name": "string"
+        }
+      },
+      "IsMultiLingual": false
+    }
+  ],
+  "NavigationPropertyOneToManyTables": [],
+  "EnumDefinitions": [
+    {
+      "Name": "ChatConversationState",
+      "Namespace": "vectorapp.Tenants.Enums",
+      "EnumProperties": [
+        {
+          "Name": "Greeting",
+          "Value": 0
+        },
+        {
+          "Name": "AnsweringQuestions",
+          "Value": 1
+        },
+        {
+          "Name": "CapturingName",
+          "Value": 2
+        },
+        {
+          "Name": "CapturingPhone",
+          "Value": 3
+        },
+        {
+          "Name": "CapturingEmail",
+          "Value": 4
+        },
+        {
+          "Name": "CapturingZip",
+          "Value": 5
+        },
+        {
+          "Name": "ValidatingServiceArea",
+          "Value": 6
+        },
+        {
+          "Name": "CapturingTimePreference",
+          "Value": 7
+        },
+        {
+          "Name": "ConfirmingLead",
+          "Value": 8
+        },
+        {
+          "Name": "OutOfServiceArea",
+          "Value": 9
+        },
+        {
+          "Name": "Completed",
+          "Value": 10
+        },
+        {
+          "Name": "Abandoned",
+          "Value": 11
+        }
+      ]
+    }
+  ],
+  "DbContext": null
+}

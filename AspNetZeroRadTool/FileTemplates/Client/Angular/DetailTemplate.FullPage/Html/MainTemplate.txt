@@ -1,0 +1,15 @@
+<div [@routerTransition]>
+
+
+  {{Page_Header_Here}}
+    <div {{Container_Attribute_Here}}>
+        <div class="{{Card_Class_Here}}">
+            <div class="{{Card_Body_Class_Here}}">
+                <div class="row align-items-center">
+                 {{Property_Looped_Template_Here}}
+                 {{NP_Looped_Template_Here}}
+                </div>
+            </div>
+        </div>
+    </div>
+  {{Container_Close_Here}}

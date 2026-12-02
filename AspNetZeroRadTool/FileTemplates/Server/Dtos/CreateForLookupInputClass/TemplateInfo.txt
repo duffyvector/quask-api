@@ -1,0 +1,7 @@
+{
+	"path" : "{{Namespace_Here}}.Application.Shared\\{{Namespace_Relative_Full_Reverse_Slash_Here}}\\Dtos\\Create{{NP_Foreign_Entity_Name_Here}}ForLookupInput.cs",
+	"condition": "{{Is_Master_Detail_Page_Child_Here}} == false",
+	"foreach": "navigationProperty",
+	"viewType": "LookupTable",
+	"useForeignEntityAsContext": true
+}

@@ -1,0 +1,1179 @@
+{
+"propertyTemplates":[
+		{
+			"placeholder" : "{{Property_Filter_State_Here}}",
+			"condition" : "{{Property_Advanced_Filter_Here}} == true",
+			"templates" : [
+					{
+					"type" : "enum",
+					"content" : "  const [{{property_Name_Here}}Filter, set{{Property_Name_Here}}Filter] = useState<number>(-1);
+"
+					},
+					{
+					"type" : "bool",
+					"content" : "  const [{{property_Name_Here}}Filter, set{{Property_Name_Here}}Filter] = useState<number>(-1);
+"
+					},
+					{
+					"type" : "DateTime",
+					"content" : "  const [min{{Property_Name_Here}}Filter, setMin{{Property_Name_Here}}Filter] = useState<dayjs.Dayjs | undefined>(undefined);
+  const [max{{Property_Name_Here}}Filter, setMax{{Property_Name_Here}}Filter] = useState<dayjs.Dayjs | undefined>(undefined);
+"
+					},
+					{
+					"type" : "numeric",
+					"content" : "  const [min{{Property_Name_Here}}Filter, setMin{{Property_Name_Here}}Filter] = useState<number | undefined>(undefined);
+  const [max{{Property_Name_Here}}Filter, setMax{{Property_Name_Here}}Filter] = useState<number | undefined>(undefined);
+"
+					},
+					{
+					"type" : "file",
+					"content" : ""
+					},
+					{
+					"type" : "jsonObject",
+					"content" : ""
+					},
+					{
+					"type" : "jsonClass",
+					"content" : ""
+					},
+					{
+					"type" : "listPrimitive",
+					"content" : ""
+					},
+					{
+					"type" : "default",
+					"content" : "  const [{{property_Name_Here}}Filter, set{{Property_Name_Here}}Filter] = useState(\"\");
+"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Property_Filter_Input_Here}}",
+			"condition" : "{{Property_Advanced_Filter_Here}} == true",
+			"templates" : [
+					{
+					"type" : "enum",
+					"content" : "        {{property_Name_Here}}Filter: {{property_Name_Here}}Filter === -1 ? undefined : {{property_Name_Here}}Filter,
+"
+					},
+					{
+					"type" : "bool",
+					"content" : "        {{property_Name_Here}}Filter: {{property_Name_Here}}Filter === -1 ? undefined : {{property_Name_Here}}Filter === 1,
+"
+					},
+					{
+					"type" : "DateTime",
+					"content" : "        min{{Property_Name_Here}}Filter: min{{Property_Name_Here}}Filter,
+        max{{Property_Name_Here}}Filter: max{{Property_Name_Here}}Filter,
+"
+					},
+					{
+					"type" : "numeric",
+					"content" : "        min{{Property_Name_Here}}Filter: min{{Property_Name_Here}}Filter,
+        max{{Property_Name_Here}}Filter: max{{Property_Name_Here}}Filter,
+"
+					},
+					{
+					"type" : "file",
+					"content" : ""
+					},
+					{
+					"type" : "jsonObject",
+					"content" : ""
+					},
+					{
+					"type" : "jsonClass",
+					"content" : ""
+					},
+					{
+					"type" : "listPrimitive",
+					"content" : ""
+					},
+					{
+					"type" : "default",
+					"content" : "        {{property_Name_Here}}Filter: {{property_Name_Here}}Filter,
+"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Property_Filter_Deps_Here}}",
+			"condition" : "{{Property_Advanced_Filter_Here}} == true",
+			"templates" : [
+					{
+					"type" : "DateTime",
+					"content" : "min{{Property_Name_Here}}Filter, max{{Property_Name_Here}}Filter, "
+					},
+					{
+					"type" : "numeric",
+					"content" : "min{{Property_Name_Here}}Filter, max{{Property_Name_Here}}Filter, "
+					},
+					{
+					"type" : "file",
+					"content" : ""
+					},
+					{
+					"type" : "jsonObject",
+					"content" : ""
+					},
+					{
+					"type" : "jsonClass",
+					"content" : ""
+					},
+					{
+					"type" : "listPrimitive",
+					"content" : ""
+					},
+					{
+					"type" : "default",
+					"content" : "{{property_Name_Here}}Filter, "
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Property_Filter_Param_Here}}",
+			"condition" : "{{Property_Advanced_Filter_Here}} == true",
+			"templates" : [
+					{
+					"type" : "DateTime",
+					"content" : "max{{Property_Name_Here}}Filter, min{{Property_Name_Here}}Filter, "
+					},
+					{
+					"type" : "numeric",
+					"content" : "max{{Property_Name_Here}}Filter, min{{Property_Name_Here}}Filter, "
+					},
+					{
+					"type" : "file",
+					"content" : ""
+					},
+					{
+					"type" : "jsonObject",
+					"content" : ""
+					},
+					{
+					"type" : "jsonClass",
+					"content" : ""
+					},
+					{
+					"type" : "listPrimitive",
+					"content" : ""
+					},
+					{
+					"type" : "default",
+					"content" : "{{property_Name_Here}}Filter, "
+					}
+				]
+		},
+		{
+			"placeholder": "{{Build_Filter_Property_Assignment_Here}}",
+			"condition": "{{Property_Advanced_Filter_Here}} == true",
+			"templates": [
+					{
+					"type": "numeric",
+					"content": "
+        filter.max{{Property_Name_Here}}Filter = max{{Property_Name_Here}}Filter;
+        filter.min{{Property_Name_Here}}Filter = min{{Property_Name_Here}}Filter;"
+					},
+					{
+					"type": "DateTime",
+					"content": "
+        filter.max{{Property_Name_Here}}Filter = max{{Property_Name_Here}}Filter;
+        filter.min{{Property_Name_Here}}Filter = min{{Property_Name_Here}}Filter;"
+					},
+					{
+					"type": "file",
+					"content": ""
+					},
+					{
+					"type": "jsonObject",
+					"content": ""
+					},
+					{
+					"type": "jsonClass",
+					"content": ""
+					},
+					{
+					"type": "listPrimitive",
+					"content": ""
+					},
+					{
+					"type": "default",
+					"content": "
+        filter.{{property_Name_Here}}Filter = {{property_Name_Here}}Filter;"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Enum_Type_Import_Here}}",
+			"templates" : [
+					{
+					"type" : "enum",
+					"preventDuplicate" : true,
+					"content" : "
+  {{Property_Type_Here}},"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Property_Column_Def_Here}}",
+			"condition" : "{{Property_Listed_Here}} == true",
+			"templates" : [
+					{
+					"type" : "enum",
+					"content" : "    {
+      title: L(\"{{Property_Name_Here}}\"),
+      dataIndex: \"{{property_Name_Here}}\",
+      key: \"{{property_Name_Here}}\",
+      sorter: true,
+      render: (_: unknown, record: Get{{Entity_Name_Here}}ForViewDto) =>
+        record.{{entity_Name_Here}}.{{property_Name_Here}} != null
+          ? L({{Property_Type_Here}}[record.{{entity_Name_Here}}.{{property_Name_Here}}])
+          : \"-\",
+    },
+"
+					},
+					{
+					"type" : "bool",
+					"content" : "    {
+      title: L(\"{{Property_Name_Here}}\"),
+      dataIndex: \"{{property_Name_Here}}\",
+      key: \"{{property_Name_Here}}\",
+      sorter: true,
+      render: (_: unknown, record: Get{{Entity_Name_Here}}ForViewDto) =>
+        record.{{entity_Name_Here}}.{{property_Name_Here}} ? (
+          <i className=\"fa fa-check-circle text-success\" />
+        ) : (
+          <i className=\"fa fa-times-circle text-muted\" />
+        ),
+    },
+"
+					},
+					{
+					"type" : "DateTime",
+					"content" : "    {
+      title: L(\"{{Property_Name_Here}}\"),
+      dataIndex: \"{{property_Name_Here}}\",
+      key: \"{{property_Name_Here}}\",
+      sorter: true,
+      render: (_: unknown, record: Get{{Entity_Name_Here}}ForViewDto) =>
+        record.{{entity_Name_Here}}.{{property_Name_Here}}
+          ? dayjs(record.{{entity_Name_Here}}.{{property_Name_Here}}).format(\"L LT\")
+          : \"-\",
+    },
+"
+					},
+					{
+					"type" : "file",
+					"content" : "    {
+      title: L(\"{{Property_Name_Here}}\"),
+      dataIndex: \"{{property_Name_Here}}\",
+      key: \"{{property_Name_Here}}\",
+      render: (_: any, record: Get{{Entity_Name_Here}}ForViewDto) => (
+        <a
+          href={getDownloadUrl(record.{{entity_Name_Here}}.{{property_Name_Here}})}
+          target=\"_blank\"
+          rel=\"noreferrer\"
+        >
+          {record.{{entity_Name_Here}}.{{property_Name_Here}}FileName}
+        </a>
+      ),
+    },
+"
+					},
+					{
+					"type" : "jsonObject",
+					"content" : "    {\n      title: L(\"{{Property_Name_Here}}\"),\n      dataIndex: \"{{property_Name_Here}}\",\n      key: \"{{property_Name_Here}}\",\n      render: (_: unknown, record: Get{{Entity_Name_Here}}ForViewDto) =>\n        record.{{entity_Name_Here}}?.{{property_Name_Here}} ? (\n          <a className=\"btn btn-sm btn-primary\" onClick={() => showJsonDetail(record.{{entity_Name_Here}}.{{property_Name_Here}}, \"{{Property_Name_Here}}\")}>{L(\"Details\")}</a>\n        ) : \"-\",\n    },\n"
+					},
+					{
+					"type" : "jsonClass",
+					"content" : "    {\n      title: L(\"{{Property_Name_Here}}\"),\n      dataIndex: \"{{property_Name_Here}}\",\n      key: \"{{property_Name_Here}}\",\n      render: (_: unknown, record: Get{{Entity_Name_Here}}ForViewDto) =>\n        record.{{entity_Name_Here}}?.{{property_Name_Here}} ? (\n          <a className=\"btn btn-sm btn-primary\" onClick={() => showJsonDetail(record.{{entity_Name_Here}}.{{property_Name_Here}}, \"{{Property_Name_Here}}\")}>\n            {L(\"Details\")}\n          </a>\n        ) : \"-\",\n    },\n"
+					},
+					{
+					"type" : "listPrimitive",
+					"content" : "    {\n      title: L(\"{{Property_Name_Here}}\"),\n      dataIndex: \"{{property_Name_Here}}\",\n      key: \"{{property_Name_Here}}\",\n      render: (_: unknown, record: Get{{Entity_Name_Here}}ForViewDto) =>\n        record.{{entity_Name_Here}}?.{{property_Name_Here}}?.join(\", \") ?? \"-\",\n    },\n"
+					},
+					{
+					"type" : "default",
+					"content" : "    {
+      title: L(\"{{Property_Name_Here}}\"),
+      dataIndex: \"{{property_Name_Here}}\",
+      key: \"{{property_Name_Here}}\",
+      sorter: true,
+      render: (_: unknown, record: Get{{Entity_Name_Here}}ForViewDto) =>
+        record.{{entity_Name_Here}}.{{property_Name_Here}},
+    },
+"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Advanced_Filter_Inputs_Here}}",
+			"condition" : "{{Property_Advanced_Filter_Here}} == true",
+			"templates" : [
+					{
+					"type" : "enum",
+					"content" : "                <div className=\"col-md-3 mb-3\">
+                  <label className=\"form-label\">{L(\"{{Property_Name_Here}}\")}</label>
+                  <select
+                    className=\"form-select\"
+                    value={{{property_Name_Here}}Filter}
+                    onChange={(e) => set{{Property_Name_Here}}Filter(Number(e.target.value))}
+                  >
+                    <option value={-1}>{L(\"All\")}</option>
+                    {{Enum_Option_Looped_Template_Here}}
+                  </select>
+                </div>
+"
+					},
+					{
+					"type" : "bool",
+					"content" : "                <div className=\"col-md-3 mb-3\">
+                  <label className=\"form-label\">{L(\"{{Property_Name_Here}}\")}</label>
+                  <select
+                    className=\"form-select\"
+                    value={{{property_Name_Here}}Filter}
+                    onChange={(e) => set{{Property_Name_Here}}Filter(Number(e.target.value))}
+                  >
+                    <option value={-1}>{L(\"All\")}</option>
+                    <option value={0}>{L(\"False\")}</option>
+                    <option value={1}>{L(\"True\")}</option>
+                  </select>
+                </div>
+"
+					},
+					{
+					"type" : "DateTime",
+					"content" : "                <div className=\"col-md-3 mb-3\">
+                  <label className=\"form-label\">{L(\"{{Property_Name_Here}}Range\")}</label>
+                  <div className=\"input-group\">
+                    <DatePicker
+                      showTime
+                      className=\"form-control\"
+                      value={min{{Property_Name_Here}}Filter}
+                      onChange={(date) => setMin{{Property_Name_Here}}Filter(date ?? undefined)}
+                      placeholder={L(\"MinValue\")}
+                    />
+                    <DatePicker
+                      showTime
+                      className=\"form-control\"
+                      value={max{{Property_Name_Here}}Filter}
+                      onChange={(date) => setMax{{Property_Name_Here}}Filter(date ?? undefined)}
+                      placeholder={L(\"MaxValue\")}
+                    />
+                  </div>
+                </div>
+"
+					},
+					{
+					"type" : "numeric",
+					"content" : "                <div className=\"col-md-3 mb-3\">
+                  <label className=\"form-label\">{L(\"MinMax\")} {L(\"{{Property_Name_Here}}\")}</label>
+                  <div className=\"input-group\">
+                    <input
+                      type=\"number\"
+                      className=\"form-control\"
+                      value={min{{Property_Name_Here}}Filter ?? \"\"}
+                      onChange={(e) => setMin{{Property_Name_Here}}Filter(e.target.value ? Number(e.target.value) : undefined)}
+                      placeholder={L(\"MinValue\")}
+                    />
+                    <input
+                      type=\"number\"
+                      className=\"form-control\"
+                      value={max{{Property_Name_Here}}Filter ?? \"\"}
+                      onChange={(e) => setMax{{Property_Name_Here}}Filter(e.target.value ? Number(e.target.value) : undefined)}
+                      placeholder={L(\"MaxValue\")}
+                    />
+                  </div>
+                </div>
+"
+					},
+					{
+					"type" : "file",
+					"content" : ""
+					},
+					{
+					"type" : "jsonObject",
+					"content" : ""
+					},
+					{
+					"type" : "jsonClass",
+					"content" : ""
+					},
+					{
+					"type" : "listPrimitive",
+					"content" : ""
+					},
+					{
+					"type" : "default",
+					"content" : "                <div className=\"col-md-3 mb-3\">
+                  <label className=\"form-label\">{L(\"{{Property_Name_Here}}\")}</label>
+                  <input
+                    type=\"text\"
+                    className=\"form-control\"
+                    value={{{property_Name_Here}}Filter}
+                    onChange={(e) => set{{Property_Name_Here}}Filter(e.target.value)}
+                    onKeyDown={(e) => e.key === \"Enter\" && fetchData()}
+                  />
+                </div>
+"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Bulk_Update_Boolean_Menu_Items_Here}}",
+			"condition" : "{{Create_Bulk_Update_Boolean_Here}} == true && {{Has_Bool_Type_Property}} == true",
+			"templates" : [
+					{
+					"type" : "bool",
+					"content" : "    items.push({
+      key: \"bulk-bool-{{property_Name_Here}}\",
+      label: (<span className=\"d-flex align-items-center gap-2\"><i className=\"fa fa-fw fa-check-square\" />{L(\"{{Property_Name_Here}}\")}</span>),
+      children: [
+        { key: \"bulk-bool-{{property_Name_Here}}-true\", label: L(\"True\"), onClick: () => bulkUpdateBoolean(\"{{Property_Name_Here}}\", true) },
+        { key: \"bulk-bool-{{property_Name_Here}}-false\", label: L(\"False\"), onClick: () => bulkUpdateBoolean(\"{{Property_Name_Here}}\", false) },
+      ],
+    });
+"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Bulk_Update_Enum_Menu_Items_Here}}",
+			"condition" : "{{Create_Bulk_Update_Enum_Here}} == true && {{Has_Enum_Type_Property}} == true",
+			"templates" : [
+					{
+					"type" : "enum",
+					"content" : "    items.push({
+      key: \"bulk-enum-{{property_Name_Here}}\",
+      label: (<span className=\"d-flex align-items-center gap-2\"><i className=\"fa fa-fw fa-list\" />{L(\"{{Property_Name_Here}}\")}</span>),
+      children: [
+        {{Bulk_Enum_Value_Menu_Items_Here}}
+      ],
+    });
+"
+					}
+				]
+		}
+	],
+"navigationPropertyTemplates":[
+		{
+			"placeholder" : "{{NP_Filter_State_Here}}",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : "  const [{{nP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}Filter, set{{NP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}Filter] = useState(\"\");
+"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{NP_Filter_Input_Here}}",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : "        {{nP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}Filter: {{nP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}Filter,
+"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{NP_Filter_Deps_Here}}",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : "{{nP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}Filter, "
+					}
+				]
+		},
+		{
+			"placeholder" : "{{NP_Filter_Param_Here}}",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : "{{nP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}Filter, "
+					}
+				]
+		},
+		{
+			"placeholder" : "{{NP_Filter_Param_Excel_Here}}",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : "{{nP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}Filter, undefined, "
+					}
+				]
+		},
+		{
+			"placeholder" : "{{NP_Column_Def_Here}}",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : "    {
+      title: L(\"{{NP_Display_Property_Name_Here}}\") + \" (\" + L(\"{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}\") + \")\",
+      dataIndex: \"{{nP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}\",
+      key: \"{{nP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}\",
+      sorter: true,
+    },
+"
+					}
+				]
+		},
+		{
+			"placeholder": "{{Build_Filter_NP_Assignment_Here}}",
+			"templates": [
+					{
+					"relation": "single",
+					"content": "
+        filter.{{nP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}Filter = {{nP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}Filter;"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{NP_Advanced_Filter_Inputs_Here}}",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : "                <div className=\"col-md-3 mb-3\">
+                  <label className=\"form-label\">
+                    ({L(\"{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}\")}) {L(\"{{NP_Display_Property_Name_Here}}\")}
+                  </label>
+                  <input
+                    type=\"text\"
+                    className=\"form-control\"
+                    value={{{nP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}Filter}
+                    onChange={(e) => set{{NP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}Filter(e.target.value)}
+                    onKeyDown={(e) => e.key === \"Enter\" && fetchData()}
+                  />
+                </div>
+"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Bulk_Assign_Lookup_Import_Here}}",
+			"condition" : "{{Create_Bulk_Assign_Lookup_Here}} == true && {{Has_Lookup_Table_Navigation_Property}} == true",
+			"templates" : [
+					{
+					"relation" : "single",
+					"viewType" : "LookupTable",
+					"preventDuplicate" : true,
+					"content" : "
+import {{NP_Foreign_Entity_Name_Here}}LookupTableModal from \"./components/{{NP_Foreign_Entity_Name_Here}}LookupTableModal\";"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Bulk_Assign_Lookup_State_Here}}",
+			"condition" : "{{Create_Bulk_Assign_Lookup_Here}} == true && {{Has_Lookup_Table_Navigation_Property}} == true",
+			"templates" : [
+					{
+					"relation" : "single",
+					"viewType" : "LookupTable",
+					"content" : "  const [bulkAssign{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}LookupVisible, setBulkAssign{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}LookupVisible] = useState(false);
+"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Bulk_Assign_Lookup_Open_And_Pick_Here}}",
+			"condition" : "{{Create_Bulk_Assign_Lookup_Here}} == true && {{Has_Lookup_Table_Navigation_Property}} == true",
+			"templates" : [
+					{
+					"relation" : "single",
+					"viewType" : "LookupTable",
+					"content" : "  const openBulkAssign{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}Modal = () => {
+    if (!hasSelection()) return;
+    setBulkAssign{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}LookupVisible(true);
+  };
+
+  const onBulkAssign{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}Picked = async (id: {{NP_Id_Type_TS_Here}}, displayValue: string) => {
+    const input = new BulkAssign{{Entity_Name_Plural_Here}}LookupInput();
+    applyBulkSelection(input);
+    input.propertyName = \"{{NP_Name_Here}}\";
+    input.value = String(id);
+    await {{entity_Name_Plural_Here}}Service.bulkAssignLookup(input);
+    setBulkAssign{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}LookupVisible(false);
+    clearSelection();
+    fetchData();
+  };
+"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Bulk_Assign_Lookup_Menu_Items_Here}}",
+			"condition" : "{{Create_Bulk_Assign_Lookup_Here}} == true && {{Has_Lookup_Table_Navigation_Property}} == true",
+			"templates" : [
+					{
+					"relation" : "single",
+					"viewType" : "LookupTable",
+					"content" : "    items.push({
+      key: \"bulk-assign-{{nP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}\",
+      label: (<span className=\"d-flex align-items-center gap-2\"><i className=\"fa fa-fw fa-link\" />{L(\"{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}\")}</span>),
+      onClick: () => openBulkAssign{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}Modal(),
+    });
+"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Bulk_Assign_Lookup_Modal_Here}}",
+			"condition" : "{{Create_Bulk_Assign_Lookup_Here}} == true && {{Has_Lookup_Table_Navigation_Property}} == true",
+			"templates" : [
+					{
+					"relation" : "single",
+					"viewType" : "LookupTable",
+					"content" : "
+      <{{NP_Foreign_Entity_Name_Here}}LookupTableModal
+        visible={bulkAssign{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}LookupVisible}
+        onClose={() => setBulkAssign{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}LookupVisible(false)}
+        onSelect={onBulkAssign{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}Picked}
+      />"
+					}
+				]
+		}
+	],
+"enumTemplates":[
+		{
+			"placeholder" : "{{Enum_Option_Looped_Template_Here}}",
+			"content" : "                    <option value={{{Enum_Property_Value_Here}}}>{L(\"{{Enum_Property_Name_Here}}\")}</option>
+"
+		},
+		{
+			"placeholder" : "{{Bulk_Enum_Value_Menu_Items_Here}}",
+			"content" : "        { key: \"bulk-enum-{{property_Name_Here}}-{{Enum_Property_Value_Here}}\", label: L(\"{{Enum_Property_Name_Here}}\"), onClick: () => bulkUpdateEnum(\"{{Property_Name_Here}}\", {{Enum_Property_Value_Here}}) },
+"
+		}
+	],
+"conditionalTemplates":[
+		{
+			"placeholder": "{{View_Menu_Item_Here}}",
+			"condition": "{{Create_View_Only_Here}} == true",
+			"content": "    items.push({
+      key: \"view\",
+      label: L(\"View\")!,
+      onClick: () => {
+        navigate(`view/${record.{{entity_Name_Here}}.id}`);
+      },
+    });
+"
+		},
+		{
+			"placeholder": "{{Excel_Export_Function_Here}}",
+			"condition": "{{Create_Excel_Export_Here}} == true",
+			"content": "  const exportToExcel = async () => {
+    const columns = await {{entity_Name_Plural_Here}}Service.get{{Entity_Name_Here}}ExcelColumnsToExcel();
+    const result = await {{entity_Name_Plural_Here}}Service.get{{Entity_Name_Plural_Here}}ToExcel(
+      filterText,
+      columns,
+      {{Property_Filter_Param_Here}}{{NP_Filter_Param_Excel_Here}}
+    );
+    downloadTempFile(result);
+  };
+"
+		},
+		{
+			"placeholder": "{{Excel_Export_Button_Here}}",
+			"condition": "{{Create_Excel_Export_Here}} == true",
+			"content": "<button
+                  type=\"button\"
+                  className=\"btn btn-outline btn-outline-success btn-active-light-success\"
+                  onClick={() => exportToExcel()}
+                >
+                  <i className=\"far fa-file-excel btn-md-icon\"></i>
+                  <span className=\"d-none d-md-inline-block ms-2\">
+                    {L(\"ExportToExcel\")}
+                  </span>
+                </button>"
+		},
+		{
+			"placeholder": "{{File_Dto_Import_Here}}",
+			"condition": "{{Create_Excel_Export_Here}} == true",
+			"content": "
+  FileDto,"
+		},
+		{
+			"placeholder": "{{Entity_History_Menu_Item_Here}}",
+			"condition": "{{Entity_History_Here}} == true",
+			"content": "    if (isGranted(\"Pages.Administration.AuditLogs\")) {
+      items.push({
+        key: \"history\",
+        label: L(\"History\")!,
+        onClick: () => {
+          navigate(`/app/admin/entity-changes/${encodeURIComponent(\"{{Namespace_Here}}.{{Namespace_Relative_Full_Here}}.{{Entity_Name_Here}}\")}/${record.{{entity_Name_Here}}.id}`);
+        },
+      });
+    }
+"
+		},
+		{
+			"placeholder": "{{DateTime_Import_Here}}",
+			"condition": "{{Has_DateTime_Type_Property}} == true",
+			"content": "
+import { DatePicker } from \"antd\";
+import dayjs from \"dayjs\";"
+		},
+		{
+			"placeholder": "{{File_Prop_Import_Here}}",
+			"condition": "{{Has_File_Prop}} == true && {{Create_Excel_Import_Here}} == false",
+			"content": "
+import AppConsts from \"@/lib/app-consts\";"
+		},
+		{
+			"placeholder": "{{File_Prop_Import_Here}}",
+			"condition": "{{Has_File_Prop}} == true && {{Create_Excel_Import_Here}} == true",
+			"content": ""
+		},
+		{
+			"placeholder": "{{Get_Download_Url_Here}}",
+			"condition": "{{Has_File_Prop}} == true",
+			"content": "
+const getDownloadUrl = (id: string | undefined): string => {
+  return AppConsts.remoteServiceBaseUrl + '/File/DownloadBinaryFile?id=' + id;
+};
+"
+		},
+		{
+			"placeholder": "{{Excel_Import_Hook_Here}}",
+			"condition": "{{Create_Excel_Import_Here}} == true",
+			"content": ", useRef"
+		},
+		{
+			"placeholder": "{{Excel_Import_Imports_Here}}",
+			"condition": "{{Create_Excel_Import_Here}} == true",
+			"content": "
+import AppConsts from \"@/lib/app-consts\";
+import { apiHttp } from \"@api/http-client\";"
+		},
+		{
+			"placeholder": "{{Excel_Import_Function_Here}}",
+			"condition": "{{Create_Excel_Import_Here}} == true",
+			"content": "const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const importFromExcel = () => {
+    fileInputRef.current?.click();
+  };
+
+  const handleImportFromExcelFileChange = async (
+    e: React.ChangeEvent<HTMLInputElement>,
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const formData = new FormData();
+    formData.append(\"file\", file);
+
+    try {
+      await apiHttp().post(
+        `${AppConsts.remoteServiceBaseUrl}/{{Entity_Name_Plural_Here}}/ImportFromExcel`,
+        formData,
+        { headers: { Accept: \"application/json\", \"Content-Type\": \"multipart/form-data\" } },
+      );
+      abp.notify.success(L(\"Import{{Entity_Name_Plural_Here}}ProcessStart\"));
+    } catch {
+      abp.notify.error(L(\"Import{{Entity_Name_Plural_Here}}UploadFailed\"));
+    } finally {
+      e.target.value = \"\";
+    }
+  };"
+		},
+		{
+			"placeholder": "{{Excel_Operations_Menu_Here}}",
+			"condition": "{{Create_Excel_Export_Here}} == true",
+			"content": "<div className=\"btn-group\">
+              <button
+                type=\"button\"
+                className=\"btn btn-outline btn-outline-success btn-active-light-success dropdown-toggle me-1\"
+                data-kt-menu-trigger=\"click\"
+                data-kt-menu-attach=\"parent\"
+                data-kt-menu-placement=\"bottom-end\"
+              >
+                <i className=\"far fa-file-excel btn-md-icon\"></i>
+                <span className=\"d-none d-md-inline-block ms-2\">
+                  {L(\"ExcelOperations\")}
+                </span>
+              </button>
+              <div
+                className=\"menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-800 menu-state-bg menu-state-primary fw-bold fs-7 w-200px py-4\"
+                data-kt-menu=\"true\"
+                role=\"menu\"
+              >
+                <div className=\"menu-item px-3\" role=\"menuitem\">
+                  <a
+                    href=\"#\"
+                    className=\"menu-link px-3 text-gray-900\"
+                    data-kt-menu-dismiss=\"true\"
+                    onClick={(e) => { e.preventDefault(); exportToExcel(); }}
+                  >
+                    <i className=\"fa fa-fw fa-download me-2 mt-1 text-gray-900\"></i>
+                    {L(\"ExportToExcel\")}
+                  </a>
+                </div>
+                {{Excel_Operations_Import_Item_Here}}
+              </div>
+            </div>"
+		},
+		{
+			"placeholder": "{{Excel_Operations_Menu_Here}}",
+			"condition": "{{Create_Excel_Import_Here}} == true",
+			"content": "<div className=\"btn-group\">
+              <button
+                type=\"button\"
+                className=\"btn btn-outline btn-outline-success btn-active-light-success dropdown-toggle me-1\"
+                data-kt-menu-trigger=\"click\"
+                data-kt-menu-attach=\"parent\"
+                data-kt-menu-placement=\"bottom-end\"
+              >
+                <i className=\"far fa-file-excel btn-md-icon\"></i>
+                <span className=\"d-none d-md-inline-block ms-2\">
+                  {L(\"ExcelOperations\")}
+                </span>
+              </button>
+              <div
+                className=\"menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-800 menu-state-bg menu-state-primary fw-bold fs-7 w-200px py-4\"
+                data-kt-menu=\"true\"
+                role=\"menu\"
+              >
+                {{Excel_Operations_Import_Item_Here}}
+              </div>
+            </div>"
+		},
+		{
+			"placeholder": "{{Excel_Operations_Import_Item_Here}}",
+			"condition": "{{Create_Excel_Import_Here}} == true",
+			"content": "{isGranted(\"{{Permission_Value_Here}}.Create\") && (
+                  <>
+                    <div className=\"menu-item px-3\" role=\"menuitem\">
+                      <a
+                        href=\"#\"
+                        className=\"menu-link px-3 text-gray-900\"
+                        data-kt-menu-dismiss=\"true\"
+                        onClick={(e) => { e.preventDefault(); importFromExcel(); }}
+                      >
+                        <i className=\"fa fa-fw fa-upload me-2 mt-1 text-gray-900\"></i>
+                        {L(\"ImportFromExcel\")}
+                      </a>
+                    </div>
+                    <input
+                      type=\"file\"
+                      accept=\".xlsx,.xls\"
+                      ref={fileInputRef}
+                      style={{ display: \"none\" }}
+                      onChange={handleImportFromExcelFileChange}
+                    />
+                  </>
+                )}"
+		},
+		{
+			"placeholder": "{{Bulk_Delete_Input_Import_Here}}",
+			"condition": "{{Create_Bulk_Delete_Here}} == true",
+			"content": "
+  BulkDelete{{Entity_Name_Plural_Here}}Input,"
+		},
+		{
+			"placeholder": "{{Bulk_Export_Input_Import_Here}}",
+			"condition": "{{Create_Bulk_Excel_Export_Here}} == true && {{Create_Excel_Export_Here}} == true",
+			"content": "
+  BulkExport{{Entity_Name_Plural_Here}}Input,"
+		},
+		{
+			"placeholder": "{{Bulk_Update_Boolean_Input_Import_Here}}",
+			"condition": "{{Create_Bulk_Update_Boolean_Here}} == true && {{Has_Bool_Type_Property}} == true",
+			"content": "
+  BulkUpdate{{Entity_Name_Plural_Here}}BooleanInput,"
+		},
+		{
+			"placeholder": "{{Bulk_Update_Enum_Input_Import_Here}}",
+			"condition": "{{Create_Bulk_Update_Enum_Here}} == true && {{Has_Enum_Type_Property}} == true",
+			"content": "
+  BulkUpdate{{Entity_Name_Plural_Here}}EnumInput,"
+		},
+		{
+			"placeholder": "{{Bulk_Assign_Lookup_Input_Import_Here}}",
+			"condition": "{{Create_Bulk_Assign_Lookup_Here}} == true && {{Has_Lookup_Table_Navigation_Property}} == true",
+			"content": "
+  BulkAssign{{Entity_Name_Plural_Here}}LookupInput,"
+		},
+		{
+			"placeholder": "{{Bulk_Custom_Action_Input_Import_Here}}",
+			"condition": "{{Create_Bulk_Custom_Action_Here}} == true",
+			"content": "
+  BulkCustomAction{{Entity_Name_Plural_Here}}Input,"
+		},
+		{
+			"placeholder": "{{Bulk_Filter_Input_Import_Here}}",
+			"condition": "{{Has_Bulk_Actions_Here}} == true",
+			"content": "
+  GetAll{{Entity_Name_Plural_Here}}Input,"
+		},
+		{
+			"placeholder": "{{Bulk_Selected_State_Here}}",
+			"condition": "{{Has_Bulk_Actions_Here}} == true",
+			"content": "const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
+  const [selectedRows, setSelectedRows] = useState<Get{{Entity_Name_Here}}ForViewDto[]>([]);
+  const [selectAllFiltered, setSelectAllFiltered] = useState<boolean>(false);
+"
+		},
+		{
+			"placeholder": "{{Bulk_Row_Selection_Here}}",
+			"condition": "{{Has_Bulk_Actions_Here}} == true",
+			"content": "rowSelection={{
+                selectedRowKeys,
+                onChange: (keys: React.Key[], rows: Get{{Entity_Name_Here}}ForViewDto[]) => {
+                  setSelectedRowKeys(keys);
+                  setSelectedRows(rows as Get{{Entity_Name_Here}}ForViewDto[]);
+                  setSelectAllFiltered(false);
+                },
+              }}"
+		},
+		{
+			"placeholder": "{{Bulk_Delete_Method_Here}}",
+			"condition": "{{Create_Bulk_Delete_Here}} == true",
+			"content": "  const deleteSelected{{Entity_Name_Plural_Here}} = () => {
+    if (!hasSelection()) return;
+
+    modal.confirm({
+      title: L(\"AreYouSure\"),
+      onOk: async () => {
+        const input = new BulkDelete{{Entity_Name_Plural_Here}}Input();
+        applyBulkSelection(input);
+        await {{entity_Name_Plural_Here}}Service.deleteBulk(input);
+        clearSelection();
+        fetchData();
+      },
+    });
+  };
+"
+		},
+		{
+			"placeholder": "{{Bulk_Export_Method_Here}}",
+			"condition": "{{Create_Bulk_Excel_Export_Here}} == true && {{Create_Excel_Export_Here}} == true",
+			"content": "  const exportSelected{{Entity_Name_Plural_Here}} = async () => {
+    if (!hasSelection()) return;
+
+    const columns = await {{entity_Name_Plural_Here}}Service.get{{Entity_Name_Here}}ExcelColumnsToExcel();
+    const input = new BulkExport{{Entity_Name_Plural_Here}}Input();
+    applyBulkSelection(input);
+    input.selectedColumns = columns;
+    const result = await {{entity_Name_Plural_Here}}Service.getSelected{{Entity_Name_Plural_Here}}ToExcel(input);
+    downloadTempFile(result);
+  };
+"
+		},
+		{
+			"placeholder": "{{Bulk_Update_Boolean_Method_Here}}",
+			"condition": "{{Create_Bulk_Update_Boolean_Here}} == true && {{Has_Bool_Type_Property}} == true",
+			"content": "  const bulkUpdateBoolean = (propertyName: string, value: boolean) => {
+    if (!hasSelection()) return;
+
+    modal.confirm({
+      title: L(\"AreYouSure\"),
+      onOk: async () => {
+        const input = new BulkUpdate{{Entity_Name_Plural_Here}}BooleanInput();
+        applyBulkSelection(input);
+        input.propertyName = propertyName;
+        input.value = value;
+        await {{entity_Name_Plural_Here}}Service.bulkUpdateBoolean(input);
+        clearSelection();
+        fetchData();
+      },
+    });
+  };
+"
+		},
+		{
+			"placeholder": "{{Bulk_Update_Enum_Method_Here}}",
+			"condition": "{{Create_Bulk_Update_Enum_Here}} == true && {{Has_Enum_Type_Property}} == true",
+			"content": "  const bulkUpdateEnum = (propertyName: string, value: number) => {
+    if (!hasSelection()) return;
+
+    modal.confirm({
+      title: L(\"AreYouSure\"),
+      onOk: async () => {
+        const input = new BulkUpdate{{Entity_Name_Plural_Here}}EnumInput();
+        applyBulkSelection(input);
+        input.propertyName = propertyName;
+        input.value = value;
+        await {{entity_Name_Plural_Here}}Service.bulkUpdateEnum(input);
+        clearSelection();
+        fetchData();
+      },
+    });
+  };
+"
+		},
+		{
+			"placeholder": "{{Bulk_Custom_Action_Method_Here}}",
+			"condition": "{{Create_Bulk_Custom_Action_Here}} == true",
+			"content": "  const customBulkAction{{Entity_Name_Plural_Here}} = () => {
+    if (!hasSelection()) return;
+
+    modal.confirm({
+      title: L(\"AreYouSure\"),
+      onOk: async () => {
+        const input = new BulkCustomAction{{Entity_Name_Plural_Here}}Input();
+        applyBulkSelection(input);
+        await {{entity_Name_Plural_Here}}Service.customBulkAction(input);
+        clearSelection();
+        fetchData();
+      },
+    });
+  };
+"
+		},
+		{
+			"placeholder": "{{Bulk_Action_Menu_Method_Here}}",
+			"condition": "{{Has_Non_Delete_Bulk_Actions_Here}} == true",
+			"content": "  const getBulkActionMenuItems = (): any[] => {
+    const items: any[] = [];
+
+    {{Bulk_Export_Menu_Item_Here}}
+
+    if (isGranted(\"{{Permission_Value_Here}}.Edit\")) {
+      {{Bulk_Update_Boolean_Menu_Items_Here}}
+      {{Bulk_Update_Enum_Menu_Items_Here}}
+      {{Bulk_Assign_Lookup_Menu_Items_Here}}
+      {{Bulk_Custom_Action_Menu_Item_Here}}
+    }
+
+    return items;
+  };
+"
+		},
+		{
+			"placeholder": "{{Bulk_Export_Menu_Item_Here}}",
+			"condition": "{{Create_Bulk_Excel_Export_Here}} == true && {{Create_Excel_Export_Here}} == true",
+			"content": "    items.push({
+      key: \"exportSelected\",
+      label: (<span className=\"d-flex align-items-center gap-2\"><i className=\"fa fa-fw fa-download\" />{L(\"ExportSelected\")}</span>),
+      onClick: () => exportSelected{{Entity_Name_Plural_Here}}(),
+    });
+"
+		},
+		{
+			"placeholder": "{{Bulk_Custom_Action_Menu_Item_Here}}",
+			"condition": "{{Create_Bulk_Custom_Action_Here}} == true",
+			"content": "    items.push({
+      key: \"bulkCustomAction\",
+      label: (<span className=\"d-flex align-items-center gap-2\"><i className=\"fa fa-fw fa-bolt\" />{L(\"BulkCustomAction\")}</span>),
+      onClick: () => customBulkAction{{Entity_Name_Plural_Here}}(),
+    });
+"
+		},
+		{
+			"placeholder": "{{Bulk_Delete_Button_Here}}",
+			"condition": "{{Create_Bulk_Delete_Here}} == true",
+			"content": "{(selectAllFiltered || selectedRowKeys.length > 1) && isGranted(\"{{Permission_Value_Here}}.Delete\") && (
+              <button
+                type=\"button\"
+                className=\"btn btn-danger\"
+                onClick={() => deleteSelected{{Entity_Name_Plural_Here}}()}
+              >
+                <i className=\"fa fa-trash btn-md-icon\"></i>
+                <span className=\"d-none d-md-inline-block ms-2\">
+                  {L(\"DeleteSelected\")}
+                </span>
+              </button>
+            )}"
+		},
+		{
+			"placeholder": "{{Bulk_Actions_Menu_Here}}",
+			"condition": "{{Has_Non_Delete_Bulk_Actions_Here}} == true",
+			"content": "{selectedRowKeys.length > 0 && (
+              <Dropdown
+                menu={{ items: getBulkActionMenuItems() }}
+                trigger={[\"click\"]}
+                placement=\"bottomLeft\"
+              >
+                <button
+                  type=\"button\"
+                  className=\"btn btn-outline btn-outline-primary btn-active-light-primary dropdown-toggle d-flex align-items-center\"
+                >
+                  <i className=\"fa fa-layer-group btn-md-icon\"></i>
+                  <span className=\"d-none d-md-inline-block ms-2\">
+                    {L(\"BulkActions\")}
+                  </span>
+                  <span className=\"caret ms-1\"></span>
+                </button>
+              </Dropdown>
+            )}"
+		},
+		{
+			"placeholder": "{{Bulk_Filtered_Ids_Helper_Here}}",
+			"condition": "{{Has_Bulk_Actions_Here}} == true",
+			"content": "const selectAllFilteredRecords = () => {
+    setSelectAllFiltered(true);
+    setSelectedRowKeys(records.map((r) => r.{{entity_Name_Here}}.id));
+    setSelectedRows([...records]);
+  };
+
+  const buildCurrentFilter = (): GetAll{{Entity_Name_Plural_Here}}Input => {
+    const filter = new GetAll{{Entity_Name_Plural_Here}}Input();
+    filter.filter = filterText;
+    {{Build_Filter_Property_Assignment_Here}}{{Build_Filter_NP_Assignment_Here}}
+    return filter;
+  };
+
+  const applyBulkSelection = (input: any) => {
+    if (selectAllFiltered) {
+      input.selectAllFiltered = true;
+      input.filter = buildCurrentFilter();
+    } else {
+      input.ids = selectedRows.map((r) => r.{{entity_Name_Here}}.id).filter((id): id is {{Primary_Key_Type_Here}} => id !== undefined && id !== null);
+    }
+  };
+
+  const hasSelection = (): boolean => {
+    return selectAllFiltered || selectedRowKeys.length > 0;
+  };
+
+  const clearSelection = () => {
+    setSelectedRowKeys([]);
+    setSelectedRows([]);
+    setSelectAllFiltered(false);
+  };
+"
+		},
+		{
+			"placeholder": "{{Bulk_Filtered_Banner_Here}}",
+			"condition": "{{Has_Bulk_Actions_Here}} == true",
+			"content": "{selectedRowKeys.length > 0 && pagination.total && pagination.total > selectedRowKeys.length && !selectAllFiltered && (
+              <div className=\"alert alert-info d-flex align-items-center justify-content-between py-2 mb-3\">
+                <span>{L(\"ApplyToSelectedRecords\").replace(\"{0}\", String(selectedRowKeys.length))}</span>
+                <a role=\"button\" className=\"ms-2 fw-bold text-primary\" style={{ cursor: \"pointer\" }} onClick={() => selectAllFilteredRecords()}>
+                  {L(\"ApplyToAllFilteredRecords\").replace(\"{0}\", String(pagination.total))}
+                </a>
+              </div>
+            )}
+            {selectAllFiltered && (
+              <div className=\"alert alert-success d-flex align-items-center justify-content-between py-2 mb-3\">
+                <span>{L(\"ApplyToAllFilteredRecords\").replace(\"{0}\", String(pagination.total))}</span>
+                <a role=\"button\" className=\"ms-2 fw-bold\" style={{ cursor: \"pointer\" }} onClick={() => { setSelectAllFiltered(false); setSelectedRowKeys([]); setSelectedRows([]); }}>
+                  <i className=\"fa fa-times\"></i>
+                </a>
+              </div>
+            )}"
+		}
+	],
+"navigationPropertyOneToManyTableTemplates":[
+	],
+"jsonClassTemplates": [
+		{
+			"placeholder": "{{Json_Detail_State_Here}}",
+			"preventDuplicate": true,
+			"content": "\n  const [jsonDetailVisible, setJsonDetailVisible] = useState(false);\n  const [jsonDetailData, setJsonDetailData] = useState<Record<string, any> | null>(null);\n  const [jsonDetailTitle, setJsonDetailTitle] = useState(\"\");\n\n  const showJsonDetail = (data: any, title: string) => {\n    let normalized = data;\n\n    if (typeof normalized === \"string\") {\n      try {\n        normalized = JSON.parse(normalized);\n      } catch {\n        normalized = { value: normalized };\n      }\n    }\n\n    if (normalized === null || typeof normalized !== \"object\") {\n      normalized = { value: normalized };\n    }\n\n    if (Array.isArray(normalized)) {\n      normalized = { values: normalized };\n    }\n\n    setJsonDetailData(normalized);\n    setJsonDetailTitle(L(title) || title);\n    setJsonDetailVisible(true);\n  };\n"
+		},
+		{
+			"placeholder": "{{Json_Detail_Modal_Here}}",
+			"preventDuplicate": true,
+			"content": "\n      <Modal title={jsonDetailTitle} open={jsonDetailVisible} onCancel={() => setJsonDetailVisible(false)} footer={null} destroyOnHidden>\n        {jsonDetailData && Object.keys(jsonDetailData).filter(k => !k.startsWith(\"_\")).map(key => {\n          const value = jsonDetailData[key];\n          const displayValue = value !== null && value !== undefined ? (typeof value === \"object\" ? JSON.stringify(value) : String(value)) : \"-\";\n\n          return (\n            <div key={key} className=\"row mb-2\">\n              <div className=\"col-4 fw-bold text-muted\">{key}</div>\n              <div className=\"col-8 text-break\">{displayValue}</div>\n            </div>\n          );\n        })}\n      </Modal>\n"
+		},
+		{
+			"placeholder": "{{Json_Detail_Import_Here}}",
+			"preventDuplicate": true,
+			"content": ", Modal"
+		}
+	]
+}

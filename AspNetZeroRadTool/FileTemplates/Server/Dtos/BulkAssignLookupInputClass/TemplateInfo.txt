@@ -1,0 +1,4 @@
+{
+	"path" : "{{Namespace_Here}}.Application.Shared\\{{Namespace_Relative_Full_Reverse_Slash_Here}}\\Dtos\\BulkAssign{{Entity_Name_Plural_Here}}LookupInput.cs",
+	"condition": "{{Create_Bulk_Assign_Lookup_Here}} == true && {{Has_Lookup_Table_Navigation_Property}} == true"
+}

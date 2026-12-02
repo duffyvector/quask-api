@@ -1,0 +1,666 @@
+﻿{
+  "propertyTemplates": [
+    {
+      "placeholder": "{{Property_Looped_Header_Template_Here}}",
+      "condition": "{{Property_Listed_Here}} == true",
+      "templates": [
+        {
+          "type": "jsonObject",
+          "content": "                                    <th nzWidth=\"150px\">
+                                        {{l('{{Property_Name_Here}}')}}
+                                    </th>
+"
+        },
+        {
+          "type": "jsonClass",
+          "content": "                                    <th nzWidth=\"150px\">
+                                        {{l('{{Property_Name_Here}}')}}
+                                    </th>
+"
+        },
+        {
+          "type": "listPrimitive",
+          "content": "                                    <th nzWidth=\"150px\">
+                                        {{l('{{Property_Name_Here}}')}}
+                                    </th>
+"
+        },
+        {
+          "type": "default",
+          "content": "                                    <th nzWidth=\"150px\" nzColumnKey=\"{{property_Name_Here}}\" [nzSortFn]=\"true\">
+                                        {{l('{{Property_Name_Here}}')}}
+                                    </th>
+"
+        }
+      ]
+    },
+    {
+      "placeholder": "{{Property_Looped_Template_Here}}",
+      "condition": "{{Property_Listed_Here}} == true",
+      "templates": [
+        {
+          "type": "enum",
+          "content": "                                    <td style=\"width:150px\">
+                                        
+                                        {{l( {{property_Type_Here}}[record.{{entity_Name_Here}}.{{property_Name_Here}}])}}
+                                    </td>
+"
+        },
+        {
+          "type": "jsonObject",
+          "content": "                                    <td style=\"width:150px\">
+                                            <a class=\"btn btn-sm btn-primary\" (click)=\"showJsonDetail(record.{{entity_Name_Here}}.{{property_Name_Here}}, '{{Property_Name_Here}}')\"><i class=\"fa fa-eye me-1\"></i>{{l(\"Details\")}}</a>
+                                        </td>
+"
+        },
+        {
+          "type": "bool",
+          "content": "
+                        <td style=\"width:150px\">
+                            
+                            {{NgIf_Check_Icon_Condition_IfSyntax}}
+                                <div  class=\"text-center\"><i class=\"fa fa-check-circle {{Font_Success_Class_Here}}\" title=\"True\"></i></div>
+                            {{If_Syntax_Close}}
+                            {{NgIf_Times_Icon_Condition_IfSyntax}}
+                                <div  class=\"text-center\"><i class=\"fa fa-times-circle\" title=\"False\"></i></div>
+                            {{If_Syntax_Close}}
+                        </td>
+                    "
+        },
+        {
+          "type": "DateTime",
+          "content": "
+                        <td style=\"width:150px\">
+                            
+
+                            {{NgIf_Check_Icon_Condition_IfSyntax}}
+                                <span >
+                                    {{record.{{entity_Name_Here}}.{{property_Name_Here}} | {{Datetime_Format_Pipe_Here}} }}
+                                </span>
+                            {{If_Syntax_Close}}
+
+                            {{NgIf_Times_Icon_Condition_IfSyntax}}
+                                <span >-</span>
+                            {{If_Syntax_Close}}
+                        </td>
+                    "
+        },
+        {
+          "type": "file",
+          "content": "                                    <td style=\"width:150px\">
+                                            
+                                            <a href=\"{{getDownloadUrl(record.{{entity_Name_Here}}.{{property_Name_Here}})}}\" target=\"_blank\">{{record.{{entity_Name_Here}}.{{property_Name_Here}}FileName}}</a>
+                                        </td>
+"
+        },
+        {
+          "type": "jsonClass",
+          "content": "                                    <td style=\"width:150px\">
+                                            <a class=\"btn btn-sm btn-primary\" (click)=\"showJsonDetail(record.{{entity_Name_Here}}.{{property_Name_Here}}, '{{Property_Name_Here}}')\"><i class=\"fa fa-eye me-1\"></i>{{l(\"Details\")}}</a>
+                                        </td>
+"
+        },
+        {
+          "type": "listPrimitive",
+          "content": "                                    <td style=\"width:150px\">
+                                            {{ record.{{entity_Name_Here}}.{{property_Name_Here}}?.join(', ') }}
+                                        </td>
+"
+        },
+        {
+          "type": "default",
+          "content": "                                    <td style=\"width:150px\">
+
+                                            {{record.{{entity_Name_Here}}.{{property_Name_Here}}}}
+                                        </td>
+"
+        }
+      ]
+    },
+    {
+      "placeholder": "{{Property_Filter_Template_Here}}",
+      "condition": "{{Property_Advanced_Filter_Here}} == true",
+      "templates": [
+        {
+          "type": "enum",
+          "content": "
+                            <div class=\"col-md-3\">
+                                <label for=\"{{Property_Name_Here}}FilterSelect\">{{l(\"{{Property_Name_Here}}\")}}</label>
+                                <select class=\"form-select\" name=\"{{Property_Name_Here}}Filter\" id=\"{{Property_Name_Here}}FilterSelect\" [(ngModel)]=\"{{property_Name_Here}}Filter\">
+                                <option value=\"-1\">{{l(\"All\")}}</option>
+                                    {{Enum_Option_Looped_Template_Here}}
+                                </select>
+                            </div>"
+        },
+        {
+          "type": "bool",
+          "content": "    
+                            <div class=\"col-md-3\">
+                                <label for=\"{{Property_Name_Here}}FilterSelect\">{{l(\"{{Property_Name_Here}}\")}}</label>
+                                <select class=\"form-select\" name=\"{{Property_Name_Here}}Filter\" id=\"{{Property_Name_Here}}FilterSelect\" [(ngModel)]=\"{{property_Name_Here}}Filter\">
+                                <option value=\"-1\">{{l(\"All\")}}</option>
+                                <option value=\"0\">{{l(\"False\")}}</option>
+                                <option value=\"1\">{{l(\"True\")}}</option>
+                                </select>
+                            </div>"
+        },
+        {
+          "type": "DateTime",
+          "content": "
+                            <div class=\"col-md-3\">
+                                <div class=\"my-3\">
+                                    <label  for=\"Min{{Property_Name_Here}}Filter\">{{l(\"{{Property_Name_Here}}Range\")}}</label>
+                                    <div class=\"input-group\">
+                                        {{AbpDateTimePicker_Here}}
+                                    </div>
+                                </div>
+                            </div>"
+        },
+        {
+          "type": "numeric",
+          "content": "
+                            <div class=\"col-md-3\">
+                                <div class=\"my-3\">
+                                    <label for=\"Min{{Property_Name_Here}}Filter\">{{l(\"MinMax\")}} {{l(\"{{Property_Name_Here}}\")}}</label>
+                                    <div class=\"input-group\">
+                                        <input type=\"number\" class=\"form-control\" id=\"Min{{Property_Name_Here}}Filter\" [(ngModel)]=\"min{{Property_Name_Here}}Filter\" placeholder=\"{{l('MinValue')}}\" name=\"min{{Property_Name_Here}}Filter\" />
+                                        <input type=\"number\" class=\"form-control\" [(ngModel)]=\"max{{Property_Name_Here}}Filter\" placeholder=\"{{l('MaxValue')}}\" name=\"max{{Property_Name_Here}}Filter\" />
+                                    </div>
+                                </div>
+                            </div>"
+        },
+        {
+          "type": "file",
+          "content": ""
+        },
+        {
+          "type": "jsonObject",
+          "content": ""
+        },
+        {
+          "type": "jsonClass",
+          "content": ""
+        },
+        {
+          "type": "listPrimitive",
+          "content": ""
+        },
+        {
+          "type": "default",
+          "content": "
+                            <div class=\"col-md-3\">
+                                <div class=\"my-3\">
+                                    <label for=\"{{Property_Name_Here}}Filter\">{{l(\"{{Property_Name_Here}}\")}}</label>
+                                    <input type=\"text\" class=\"form-control\" id=\"{{Property_Name_Here}}Filter\" name=\"{{property_Name_Here}}Filter\" [(ngModel)]=\"{{property_Name_Here}}Filter\">
+                                </div>
+                            </div>"
+        }
+      ]
+    }
+  ],
+  "navigationPropertyTemplates": [
+    {
+      "placeholder": "{{NP_Looped_Header_Template_Here}}",
+      "templates": [
+        {
+          "relation": "single",
+          "content": "                                    <th nzWidth=\"150px\" nzColumnKey=\"{{nP_Object_Name_Here}}Fk.{{nP_Display_Property_Name_Here}}\" [nzSortFn]=\"true\">
+                                        {{l('{{NP_Display_Property_Name_Here}}')}}
+                                    </th>
+"
+        }
+      ]
+    },
+    {
+      "placeholder": "{{NP_Looped_Template_Here}}",
+      "templates": [
+        {
+          "relation": "single",
+          "content": "                                    <td style=\"width:150px\">
+                                                
+                                                {{record.{{nP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}}}
+                                            </td>
+"
+        }
+      ]
+    },
+    {
+      "placeholder": "{{NP_Filter_Template_Here}}",
+      "templates": [
+        {
+          "relation": "single",
+          "content": "
+                            <div class=\"col-md-3\">
+                                <div class=\"my-3\">
+                                    <label for=\"{{NP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}Filter\">({{l(\"{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}\")}}) {{l(\"{{NP_Display_Property_Name_Here}}\")}}</label>
+                                    <input type=\"text\" class=\"form-control\" id=\"{{NP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}Filter\" name=\"{{nP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}Filter\" [(ngModel)]=\"{{nP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}Filter\">
+                                </div>
+                            </div>"
+        }
+      ]
+    }
+  ],
+  "enumTemplates": [
+    {
+      "placeholder": "{{Enum_Option_Looped_Template_Here}}",
+      "content": "                                        <option value=\"{{Enum_Property_Value_Here}}\">{{l('{{Enum_Property_Name_Here}}')}}</option>
+"
+    }
+  ],
+  "conditionalTemplates": [
+    {
+      "placeholder": "{{EntityHistoryModal_Action_Here}}",
+      "condition": "{{Entity_History_Here}} == true",
+      "content": "
+                <li>
+                    {{NgIf_Entity_History_Enabled_Condition_IfSyntax}}
+                        <a href=\"javascript:;\" 
+                            
+                            {{Metronic7_Dropdown_Item_Class_Here}}
+                            (click)=\"showHistory(record.{{entity_Name_Here}})\">
+                                {{l('History')}}
+                        </a>
+                    {{If_Syntax_Close}}
+                </li>
+            "
+    },
+    {
+      "placeholder": "{{View_Button_Here}}",
+      "condition": "{{Create_View_Only_Here}} == true && {{Is_Non_Modal_CRUD_Page}} == false",
+      "content": "                                                <li>
+                                                    <a {{Dropdown_Href_Attr_Here}} {{Metronic7_Dropdown_Item_Class_Here}}
+                                                        (click)=\"view{{Entity_Name_Here}}Modal()!.show(record)\">{{l('View')}}</a>
+                                                </li>"
+    },
+    {
+      "placeholder": "{{View_Button_Here}}",
+      "condition": "{{Create_View_Only_Here}} == true && {{Is_Non_Modal_CRUD_Page}} == true",
+      "content": "
+                <li>
+                    {{NgIf_Permission_Edit_Condition_IfSyntax}}
+                        <a  {{Metronic7_Dropdown_Item_Class_Here}}
+                            [routerLink]=\"['/app/{{menu_Position_Here}}/{{namespace_Relative_Dash_Case_Here}}/{{entity_Name_Plural_Dash_Case_Here}}/view']\" [queryParams]=\"{id: record.{{entity_Name_Here}}.id}\">
+                                {{l('View')}}    
+                        </a>
+                    {{If_Syntax_Close}}
+               </li>
+            "
+    },
+    {
+      "placeholder": "{{View_Modal_Tag_Here}}",
+      "condition": "{{Create_View_Only_Here}} == true && {{Is_Non_Modal_CRUD_Page}} == false",
+      "content": "<{{master_Detail_Child_Prefix_Here}}view-{{entity_Name_Dash_Case_Here}}-modal #view{{Entity_Name_Here}}Modal></{{master_Detail_Child_Prefix_Here}}view-{{entity_Name_Dash_Case_Here}}-modal>"
+    },
+    {
+      "placeholder": "{{Get_Excel_Button_Here}}",
+      "condition": "{{Create_Excel_Export_Here}} == true",
+      "content": "<button (click)=\"exportToExcel()\" class=\"btn btn-outline btn-outline-success btn-active-light-success me-1\"><i class=\"fa fa-file-excel\"></i> {{l(\"ExportToExcel\")}}</button>
+                "
+    },
+    {
+      "placeholder": "{{AbpDateTimePicker_Here}}",
+      "content": "                    
+                         <abp-datetime-picker
+                             [(ngModel)]=\"min{{Property_Name_Here}}Filter\" 
+                             (ngModelChange)=\"get{{Entity_Name_Plural_Here}}()\"
+                             id=\"Min{{Property_Name_Here}}Filter\" 
+                             name=\"Min{{Property_Name_Here}}Filter\"
+                         ></abp-datetime-picker>
+                         <span style=\"line-height: 40px;padding: 0 15px 0 15px;\"> &mdash; </span>
+                          <abp-datetime-picker
+                              [(ngModel)]=\"max{{Property_Name_Here}}Filter\" 
+                              (ngModelChange)=\"get{{Entity_Name_Plural_Here}}()\"
+                              id=\"Max{{Property_Name_Here}}Filter\" 
+                              name=\"Max{{Property_Name_Here}}Filter\"
+                          ></abp-datetime-picker>
+                        "
+    },
+    {
+      "placeholder": "{{Action_Menu_Shared_Here}}",
+      "content": "<nz-dropdown-menu #actionsMenu=\"nzDropdownMenu\">
+                      <ul nz-menu>
+                          @for (item of activeActionMenuItems(); track item.label) {
+                              <li nz-menu-item [nzDisabled]=\"!!item.disabled\" (click)=\"item.command?.()\">
+                                  @if (item.icon) {
+                                      <i [class]=\"item.icon + ' me-2'\"></i>
+                                  }
+                                  {{ item.label }}
+                              </li>
+                          }
+                      </ul>
+                  </nz-dropdown-menu>"
+    },
+    {
+      "placeholder": "{{Action_Column_Here}}",
+      "content": "<button type=\"button\" class=\"btn btn-primary btn-sm dropdown-toggle\" nz-dropdown nzTrigger=\"click\" [nzDropdownMenu]=\"actionsMenu\" (click)=\"showActionMenu(record)\"><i class=\"fa fa-cog\"></i> {{l('Actions')}}</button>"
+    },
+    {
+      "placeholder": "{{Dropdown_Href_Attr_Here}}",
+      "content": "href=\"javascript:;\""
+    },
+    {
+      "placeholder": "{{Dropdown_Menu_Attribute_Here}}",
+      "content": " *dropdownMenu"
+    },
+    {
+      "placeholder": "{{Dropdown_Start_Here}}",
+      "content": "<div class=\"btn-group dropdown\" dropdown container=\"body\">
+                                            <button class=\"dropdown-toggle btn btn-sm btn-primary\" dropdownToggle>"
+    },
+    {
+      "placeholder": "{{Container_Attribute_Here}}",
+      "content": "[class]=\"containerClass\""
+    },
+    {
+      "placeholder": "{{Container_Close_Here}}",
+      "content": "</div>"
+    },
+    {
+      "placeholder": "{{Content_Wrapper_Here}}",
+      "content": "<div class=\"content d-flex flex-column flex-column-fluid\">"
+    },
+    {
+      "placeholder": "{{Container_Open_Here}}",
+      "content": "<div [class]=\"containerClass\">"
+    },
+    {
+      "placeholder": "{{Edit_Button_Here}}",
+      "condition": "{{Is_Non_Modal_CRUD_Page}} == false",
+      "content": "
+                {{NgIf_Permission_Edit_Condition_IfSyntax}}
+                    <a {{Dropdown_Href_Attr_Here}} 
+                        
+                        {{Metronic7_Dropdown_Item_Class_Here}}
+                        (click)=\"createOrEdit{{Entity_Name_Here}}Modal()!.show({{master_Detail_Child_Base_Entity_Name_Here}}Id,record.{{entity_Name_Here}}.id)\">
+                        {{l('Edit')}}
+                    </a>
+                {{If_Syntax_Close}}
+            "
+    },
+    {
+      "placeholder": "{{Edit_Button_Here}}",
+      "condition": "{{Is_Non_Modal_CRUD_Page}} == true",
+      "content": "
+                {{NgIf_Permission_Edit_Condition_IfSyntax}}
+                    <a  
+                        {{Metronic7_Dropdown_Item_Class_Here}}
+                        [routerLink]=\"['/app/{{menu_Position_Here}}/{{namespace_Relative_Dash_Case_Here}}/{{entity_Name_Plural_Dash_Case_Here}}/createOrEdit']\" 
+                        [queryParams]=\"{id: record.{{entity_Name_Here}}.id}\">
+                            {{l('Edit')}}    
+                    </a>
+                {{If_Syntax_Close}}
+            "
+    },
+    {
+      "placeholder": "{{Create_Or_Edit_Modal_Tag_Here}}",
+      "condition": "{{Is_Non_Modal_CRUD_Page}} == false",
+      "content": "<{{master_Detail_Child_Prefix_Here}}create-or-edit-{{entity_Name_Dash_Case_Here}}-modal #createOrEdit{{Entity_Name_Here}}Modal (modalSave)=\"get{{Entity_Name_Plural_Here}}()\"></{{master_Detail_Child_Prefix_Here}}create-or-edit-{{entity_Name_Dash_Case_Here}}-modal>"
+    },
+    {
+      "placeholder": "{{Card_Header_Here}}",
+      "content": "
+                <div class=\"card-header align-items-center border-0 mt-4\">
+                    <h3 class=\"card-title align-items-start flex-column\">
+                        <span class=\"font-weight-bolder text-dark\">  {{\"{{Entity_Name_Plural_Here}}\" | localize}}</span>
+                    </h3>
+                    <div class=\"card-toolbar\">
+                                {{NgIf_Permission_Create_Condition_IfSyntax}}
+                                    <button
+                                            (click)=\"create{{Entity_Name_Here}}()\"
+                                            class=\"btn btn-primary blue\"><i class=\"fa fa-plus\"></i> {{l(\"CreateNew{{Entity_Name_Here}}\")}}
+                                    </button>
+                                {{If_Syntax_Close}}
+                    </div>
+                </div>
+            "
+    },
+    {
+      "placeholder": "{{Excel_Column_Selection_Modal_Tag_Here}}",
+      "condition": "{{Create_Excel_Export_Here}} == true",
+      "content": "<excel-column-selection-modal (modalSave)=\"exportToExcel($event)\" #excelColumnSelectionModal></excel-column-selection-modal>"
+    },
+    {
+      "placeholder": "{{Get_Excel_Operations_Here}}",
+      "condition": "{{Create_Excel_Export_Here}} == true && {{Create_Excel_Import_Here}} == true",
+      "content": "<div class=\"btn-group\" dropdown placement=\"button right\">
+                            <button
+                                id=\"dropdownButtonExcelOperations\"
+                                dropdownToggle
+                                type=\"button\"
+                                class=\"btn btn-outline btn-outline-success btn-active-light-success dropdown-toggle me-1\"
+                                data-toggle=\"dropdown\"
+                                aria-haspopup=\"true\"
+                                aria-expanded=\"false\"
+                                aria-controls=\"dropdownMenuExcelOperations\"
+                            >
+                                <i class=\"far fa-file-excel btn-md-icon\"></i>
+                                <span class=\"d-none d-md-inline-block\">
+                                    {{ 'ExcelOperations' | localize }}
+                                </span>
+                            </button>
+                            <ul
+                                id=\"dropdownMenuExcelOperations\"
+                                class=\"dropdown-menu dropdown-menu-right dropdown-excel-operations\"
+                                role=\"menu\"
+                                {{Dropdown_Menu_Attribute_Here}}
+                                aria-labelledby=\"dropdownButtonExcelOperations\"
+                            >
+                                <li role=\"menuitem\">
+                                    <a
+                                        class=\"dropdown-item text-gray-900\"
+                                        id=\"Export{{Entity_Name_Plural_Here}}ToExcelButton\"
+                                        (click)=\"this.showExcelColumnSelectionModal()\"
+                                        href=\"javascript:;\"
+                                    >
+                                        <i class=\"fa fa-download me-2 mt-1 text-gray-900\" style=\"font-size: 1rem\"></i>
+                                        {{ 'ExportToExcel' | localize }}
+                                    </a>
+                                </li>
+                                {{NgIf_File_Permission_Create_Condition_IfSyntax}}
+                                    <li  role=\"menuitem\">
+                                        <a href=\"javascript:;\" class=\"dropdown-item text-gray-900\" (click)=\"excelFileUpload()?.nativeElement.click()\">
+                                            <i class=\"fa fa-upload me-2 mt-1 text-gray-900\" style=\"font-size: 1rem\"></i>
+                                            {{ 'ImportFromExcel' | localize }}
+                                        </a>
+                                        <input type=\"file\" #ExcelFileUpload accept=\".csv,.xls,.xlsx\" (change)=\"onFileSelected($event)\" style=\"display: none\" />
+                                    </li>
+                                {{If_Syntax_Close}}
+                            </ul>
+                        </div>
+            "
+    },
+    {
+      "placeholder": "{{Get_Excel_Operations_Here}}",
+      "condition": "{{Create_Excel_Export_Here}} == true",
+      "content": "<div class=\"btn-group\" dropdown placement=\"button right\">
+                            <button
+                                id=\"dropdownButtonExcelOperations\"
+                                dropdownToggle
+                                type=\"button\"
+                                class=\"btn btn-outline btn-outline-success btn-active-light-success dropdown-toggle me-1\"
+                                data-toggle=\"dropdown\"
+                                aria-haspopup=\"true\"
+                                aria-expanded=\"false\"
+                                aria-controls=\"dropdownMenuExcelOperations\"
+                            >
+                                <i class=\"far fa-file-excel btn-md-icon\"></i>
+                                <span class=\"d-none d-md-inline-block\">
+                                    {{ 'ExcelOperations' | localize }}
+                                </span>
+                            </button>
+                            <ul
+                                id=\"dropdownMenuExcelOperations\"
+                                class=\"dropdown-menu dropdown-menu-right dropdown-excel-operations\"
+                                role=\"menu\"
+                                {{Dropdown_Menu_Attribute_Here}}
+                                aria-labelledby=\"dropdownButtonExcelOperations\"
+                            >
+                                <li role=\"menuitem\">
+                                    <a
+                                        class=\"dropdown-item text-gray-900\"
+                                        id=\"Export{{Entity_Name_Plural_Here}}ToExcelButton\"
+                                        (click)=\"this.showExcelColumnSelectionModal()\"
+                                        href=\"javascript:;\"
+                                    >
+                                        <i class=\"fa fa-download me-2 mt-1 text-gray-900\" style=\"font-size: 1rem\"></i>
+                                        {{ 'ExportToExcel' | localize }}
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+            "
+    },
+    {
+      "placeholder": "{{Get_Excel_Operations_Here}}",
+      "condition": "{{Create_Excel_Import_Here}} == true",
+      "content": "
+                    {{NgIf_File_Permission_Create_Condition_IfSyntax}}
+                        <div  class=\"btn-group\" dropdown placement=\"button right\">
+                            <button
+                                id=\"dropdownButtonExcelOperations\"
+                                dropdownToggle
+                                type=\"button\"
+                                class=\"btn btn-outline btn-outline-success btn-active-light-success dropdown-toggle me-1\"
+                                data-toggle=\"dropdown\"
+                                aria-haspopup=\"true\"
+                                aria-expanded=\"false\"
+                                aria-controls=\"dropdownMenuExcelOperations\"
+                            >
+                                <i class=\"far fa-file-excel btn-md-icon\"></i>
+                                <span class=\"d-none d-md-inline-block\">
+                                    {{ 'ExcelOperations' | localize }}
+                                </span>
+                            </button>
+                            <ul
+                                id=\"dropdownMenuExcelOperations\"
+                                class=\"dropdown-menu dropdown-menu-right dropdown-excel-operations\"
+                                role=\"menu\"
+                                {{Dropdown_Menu_Attribute_Here}}
+                                aria-labelledby=\"dropdownButtonExcelOperations\"
+                            >
+                                <li role=\"menuitem\">
+                                    <a href=\"javascript:;\" class=\"dropdown-item text-gray-900\" (click)=\"excelFileUpload()?.nativeElement.click()\">
+                                        <i class=\"fa fa-upload me-2 mt-1 text-gray-900\" style=\"font-size: 1rem\"></i>
+                                        {{ 'ImportFromExcel' | localize }}
+                                    </a>
+                                    <input type=\"file\" #ExcelFileUpload accept=\".csv,.xls,.xlsx\" (change)=\"onFileSelected($event)\" style=\"display: none\" />
+                                </li>
+                            </ul>
+                        </div>
+                 {{If_Syntax_Close}}
+
+            "
+    },
+    {
+      "placeholder": "{{Card_Class_Here}}",
+      "content": "card card-custom gutter-b"
+    },
+    {
+      "placeholder": "{{Card_Body_Here}}",
+      "content": "card-body"
+    },
+    {
+      "placeholder": "{{Form_Class_Here}}",
+      "content": "form"
+    },
+    {
+      "placeholder": "{{Metronic7_Dropdown_Item_Class_Here}}",
+      "content": "class=\"dropdown-item\""
+    },
+    {
+      "placeholder": "{{Font_Success_Class_Here}}",
+      "content": "text-success"
+    },
+    {
+      "placeholder": "{{Datetime_Format_Pipe_Here}}",
+      "content": " luxonFormat:'F'"
+    },
+    {
+      "placeholder": "{{Filter_Form_Group_Here}}",
+      "content": "
+                    <div class=\"my-3\">
+                        <div class=\"input-group\">
+                            <input [(ngModel)]=\"filterText\" name=\"filterText\" autoFocus class=\"form-control m-input\" [placeholder]=\"l('SearchWithThreeDot')\" type=\"text\">
+                            <button (click)=\"get{{Entity_Name_Plural_Here}}()\" class=\"btn btn-primary\" type=\"submit\"><i class=\"flaticon-search-1\"></i></button>                            
+                        </div>
+                    </div>
+            "
+    },
+    {
+      "placeholder": "{{If_Syntax_Close}}",
+      "content": "}"
+    },
+    {
+      "placeholder": "{{NgIf_Show_Advanced_Filters_Condition_IfSyntax}}",
+      "content": "
+            @if(!advancedFiltersAreShown){
+          "
+    },
+    {
+      "placeholder": "{{NgIf_Hide_Advanced_Filters_Condition_IfSyntax}}",
+      "content": "
+            @if(advancedFiltersAreShown){
+          "
+    },
+    {
+      "placeholder": "{{NgIf_Permission_Delete_Condition_IfSyntax}}",
+      "content": "
+            @if(permission.isGranted('{{Permission_Value_Here}}.Delete')){
+          "
+    },
+    {
+      "placeholder": "{{NgIf_Check_Icon_Condition_IfSyntax}}",
+      "content": "
+            @if(record.{{entity_Name_Here}}.{{property_Name_Here}}){
+          "
+    },
+    {
+      "placeholder": "{{NgIf_Times_Icon_Condition_IfSyntax}}",
+      "content": "
+            @if(!record.{{entity_Name_Here}}.{{property_Name_Here}}){
+          "
+    },
+    {
+      "placeholder": "{{NgIf_Entity_History_Enabled_Condition_IfSyntax}}",
+      "content": "
+            @if(entityHistoryEnabled){
+          "
+    },
+    {
+      "placeholder": "{{NgIf_Permission_Edit_Condition_IfSyntax}}",
+      "content": "
+            @if(permission.isGranted('{{Permission_Value_Here}}.Edit')){
+          "
+    },
+    {
+      "placeholder": "{{NgIf_Permission_Create_Condition_IfSyntax}}",
+      "content": "
+            @if(isGranted('{{Permission_Value_Here}}.Create')){
+          "
+    },
+    {
+      "placeholder": "{{NgIf_File_Permission_Create_Condition_IfSyntax}}",
+      "content": "
+            @if(isGranted('{{Permission_Value_Here}}.Create')){
+          "
+    }
+  ],
+  "jsonClassTemplates": [
+    {
+      "placeholder": "{{Json_Detail_Modal_Here}}",
+      "preventDuplicate": true,
+      "content": "
+<nz-modal [nzTitle]=\"jsonDetailTitle\" [(nzVisible)]=\"jsonDetailVisible\" [nzFooter]=\"null\" nzWidth=\"500px\" (nzOnCancel)=\"jsonDetailVisible = false\">
+    <ng-container *nzModalContent>
+        @for (key of jsonDetailKeys; track key) {
+            <div class=\"row mb-2\">
+                <div class=\"col-4 fw-bold text-muted\">{{key}}</div>
+                <div class=\"col-8 text-break\">{{getJsonDetailValue(key)}}</div>
+            </div>
+        }
+    </ng-container>
+</nz-modal>
+"
+    }
+  ]
+}

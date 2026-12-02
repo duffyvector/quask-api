@@ -1,0 +1,953 @@
+{
+"propertyTemplates":[
+		{
+			"placeholder" : "{{Property_Looped_Template_Here}}",
+			"condition" : "{{Property_Listed_Here}} == true",
+			"templates" : [
+					{
+                        "type" : "file",
+                        "content" : ",
+                        {
+                            targets: {{Combined_Loop_Index}},
+                            data: \"{{entity_Name_Here}}\",
+                            render: function ({{entity_Name_Here}}) {
+                                if (!{{entity_Name_Here}}.{{property_Name_Here}}){
+                                    return '';
+                                }
+                                return `<a href=\"/File/DownloadBinaryFile?id=${{{entity_Name_Here}}.{{property_Name_Here}}}\" target=\"_blank\">${{{entity_Name_Here}}.{{property_Name_Here}}FileName}</a>`;
+                            }
+                        }"
+					},
+					{
+					"type" : "jsonClass",
+					"content" : ",
+{
+    targets: {{Combined_Loop_Index}},
+    data: \"{{entity_Name_Here}}.{{property_Name_Here}}\",
+    name: \"{{property_Name_Here}}\",
+    orderable: false,
+    width: \"120px\",
+    render: function(data) {
+        if (!data) return '-';
+        var encoded = encodeURIComponent(JSON.stringify(data));
+        return '<a class=\"btn btn-sm btn-primary\" href=\"javascript:;\" onclick=\"showJsonDetail(\\'' + encoded + '\\', \\'' + app.localize('{{Property_Name_Here}}') + '\\')\"><i class=\"fa fa-eye me-1\"></i>' + app.localize('Details') + '</a>';
+    }
+}"
+					},
+					{
+					"type" : "jsonObject",
+					"content" : ",
+{
+    targets: {{Combined_Loop_Index}},
+    data: \"{{entity_Name_Here}}.{{property_Name_Here}}\",
+    name: \"{{property_Name_Here}}\",
+    orderable: false,
+    render: function(data) {
+        if (!data) return '-';
+        var encoded = encodeURIComponent(JSON.stringify(data));
+        return '<a class=\"btn btn-sm btn-primary\" href=\"javascript:;\" onclick=\"showJsonDetail(\\'' + encoded + '\\', \\'' + app.localize('{{Property_Name_Here}}') + '\\')\"><i class=\"fa fa-eye me-1\"></i>' + app.localize('Details') + '</a>';
+    }
+}"
+					},
+					{
+					"type" : "listPrimitive",
+					"content" : ",
+{
+    targets: {{Combined_Loop_Index}},
+    data: \"{{entity_Name_Here}}.{{property_Name_Here}}\",
+    name: \"{{property_Name_Here}}\",
+    orderable: false,
+    render: function(data) {
+        return data ? data.join(', ') : '-';
+    }
+}"
+					},
+					{
+					"type" : "listPrimitiveNumeric",
+					"content" : ",
+{
+    targets: {{Combined_Loop_Index}},
+    data: \"{{entity_Name_Here}}.{{property_Name_Here}}\",
+    name: \"{{property_Name_Here}}\",
+    orderable: false,
+    render: function(data) { return data ? data.join(', ') : '-'; }
+}"
+					},
+					{
+					"type" : "List<DateTime>",
+					"content" : ",
+{
+    targets: {{Combined_Loop_Index}},
+    data: \"{{entity_Name_Here}}.{{property_Name_Here}}\",
+    name: \"{{property_Name_Here}}\",
+    orderable: false,
+    render: function(data) { return data ? data.map(function(value) { return value ? moment(value).format('L') : '-'; }).join(', ') : '-'; }
+}"
+					},
+					{
+					"type" : "default",
+					"content" : ",
+					{
+						targets: {{Combined_Loop_Index}},
+						 data: \"{{entity_Name_Here}}.{{property_Name_Here}}\",
+						 name: \"{{property_Name_Here}}\" {{Datetime_Formatter}} {{Bool_Formatter}} {{Enum_Formatter}}
+					}"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Property_Filter_Param_Here}}",
+			"condition" : "{{Property_Advanced_Filter_Here}} == true",
+			"templates" : [
+					{
+					"type" : "numeric",
+					"content" : ",
+					min{{Property_Name_Here}}Filter: $('#{{Master_Detail_Child_Pascal_Case_Prefix_Here}}Min{{Property_Name_Here}}FilterId').val(),
+					max{{Property_Name_Here}}Filter: $('#{{Master_Detail_Child_Pascal_Case_Prefix_Here}}Max{{Property_Name_Here}}FilterId').val()"
+					},
+					{
+					"type" : "DateTime",
+					"content" : ",
+					min{{Property_Name_Here}}Filter:  getDateFilter($('#{{Master_Detail_Child_Pascal_Case_Prefix_Here}}Min{{Property_Name_Here}}FilterId')),
+					max{{Property_Name_Here}}Filter:  getMaxDateFilter($('#{{Master_Detail_Child_Pascal_Case_Prefix_Here}}Max{{Property_Name_Here}}FilterId'))"
+					},
+					{
+					"type" : "default",
+					"content" : ",
+					{{Dp_Property_Name_Here}}Filter: $('#{{Master_Detail_Child_Pascal_Case_Prefix_Here}}{{Property_Name_Here}}FilterId').val()"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Excel_Import_Filtre_Set_Here}}",
+			"condition" : "{{Create_Excel_Export_Here}} == true",
+			"templates" : [
+					{
+					"type" : "default",
+					"content" : "{{property_Name_Here}}Filter : $('#{{Property_Name_Here}}FilterId').val(),"
+					},
+				]
+		},
+	],
+"navigationPropertyTemplates":[
+		{
+			"placeholder" : "{{NP_Looped_Template_Here}}",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : ",
+					{
+						targets: {{Combined_Loop_Index}},
+						 data: \"{{nP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}\" ,
+						 name: \"{{nP_Object_Name_Here}}Fk.{{nP_Display_Property_Name_Here}}\",
+						 orderable: false
+					}"}
+				]
+		},
+		{
+			"placeholder" : "{{NP_Filter_Param_Here}}",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : ",
+					{{nP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}Filter: $('#{{Master_Detail_Child_Pascal_Case_Prefix_Here}}{{NP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}FilterId').val()"
+					}
+				]
+		},
+		{
+			"placeholder": "{{Bulk_Lookup_Modal_Dec_Here}}",
+			"condition": "{{Create_Bulk_Assign_Lookup_Here}} == true",
+			"viewType": "LookupTable",
+			"templates": [
+				{
+					"relation": "single",
+					"content": "var _bulk{{NP_Foreign_Entity_Name_Here}}LookupTableModal{{NP_Duplication_Number_Here}} = new app.ModalManager({
+            viewUrl: abp.appPath + '{{App_Area_Name_Here}}/{{Master_Detail_Child_Pascal_Case_Prefix_Here}}{{Entity_Name_Plural_Here}}/{{NP_Foreign_Entity_Name_Here}}LookupTableModal',
+            scriptUrl: abp.appPath + 'view-resources/Areas/{{App_Area_Name_Here}}/Views/{{Master_Detail_Child_Pascal_Case_Prefix_Here}}{{Entity_Name_Plural_Here}}/_{{Entity_Name_Here}}{{NP_Foreign_Entity_Name_Here}}LookupTableModal.js',
+            modalClass: '{{Master_Detail_Child_Pascal_Case_Prefix_Here}}{{NP_Foreign_Entity_Name_Here}}LookupTableModal'
+        });
+        "
+				}
+			]
+		},
+		{
+			"placeholder": "{{Bulk_Assign_Lookup_Open_Here}}",
+			"condition": "{{Create_Bulk_Assign_Lookup_Here}} == true",
+			"viewType": "LookupTable",
+			"templates": [
+				{
+					"relation": "single",
+					"content": "if (_bulkAssignPropertyName === '{{NP_Name_Here}}') {
+                _bulk{{NP_Foreign_Entity_Name_Here}}LookupTableModal{{NP_Duplication_Number_Here}}.open({ id: null, displayName: '' }, function (data) {
+                    if (!data.id || !hasSelection()) return;
+                    var input = { propertyName: _bulkAssignPropertyName, value: String(data.id) };
+                    applyBulkSelection(input);
+                    _{{entity_Name_Plural_Here}}Service.bulkAssignLookup(input).done(function () {
+                        clearSelection();
+                        get{{Entity_Name_Plural_Here}}();
+                        abp.notify.success(app.localize('SavedSuccessfully'));
+                    });
+                });
+            }
+            "
+				}
+			]
+		}
+	],
+"conditionalTemplates":[
+        {
+            "placeholder": "{{Json_Detail_Function_Here}}",
+            "condition": "{{Has_Json_Object_Type_Property}} == true",
+            "content": "
+        window.showJsonDetail = function(encodedData, title) {
+            var data = JSON.parse(decodeURIComponent(encodedData));
+            if (typeof data === 'string') {
+                try {
+                    data = JSON.parse(data);
+                } catch (error) {
+                    data = { value: data };
+                }
+            }
+            if (data === null || typeof data !== 'object') {
+                data = { value: data };
+            }
+            if (Array.isArray(data)) {
+                data = { values: data };
+            }
+            var $modal = $('#jsonDetailModal');
+            $modal.find('.modal-title').text(title);
+            var html = '';
+            Object.keys(data).forEach(function(key) {
+                if (key.indexOf('_') !== 0) {
+                    var value = data[key];
+                    var val = (value !== null && value !== undefined) ? (typeof value === 'object' ? JSON.stringify(value) : String(value)) : '-';
+                    var valueHtml = $('<span>').text(val).html();
+                    html += '<div class=\"row mb-2\"><div class=\"col-4 fw-bold text-muted\">' + $('<span>').text(key).html() + '</div><div class=\"col-8 text-break\">' + valueHtml + '</div></div>';
+                }
+            });
+            $modal.find('.modal-body').html(html);
+            $modal.modal('show');
+        };
+"
+        },
+        {
+            "placeholder": "{{Json_Detail_Function_Here}}",
+            "condition": "{{Has_Json_Class_Type_Property}} == true",
+            "content": "
+        window.showJsonDetail = function(encodedData, title) {
+            var data = JSON.parse(decodeURIComponent(encodedData));
+            if (typeof data === 'string') {
+                try {
+                    data = JSON.parse(data);
+                } catch (error) {
+                    data = { value: data };
+                }
+            }
+            if (data === null || typeof data !== 'object') {
+                data = { value: data };
+            }
+            if (Array.isArray(data)) {
+                data = { values: data };
+            }
+            var $modal = $('#jsonDetailModal');
+            $modal.find('.modal-title').text(title);
+            var html = '';
+            Object.keys(data).forEach(function(key) {
+                if (key.indexOf('_') !== 0) {
+                    var value = data[key];
+                    var val = (value !== null && value !== undefined) ? (typeof value === 'object' ? JSON.stringify(value) : String(value)) : '-';
+                    var valueHtml = $('<span>').text(val).html();
+                    html += '<div class=\"row mb-2\"><div class=\"col-4 fw-bold text-muted\">' + $('<span>').text(key).html() + '</div><div class=\"col-8 text-break\">' + valueHtml + '</div></div>';
+                }
+            });
+            $modal.find('.modal-body').html(html);
+            $modal.modal('show');
+        };
+"
+        },
+		{
+			"placeholder": "{{Excel_Column_Selection_Modal_Init_Here}}",
+			"condition": "{{Create_Excel_Export_Here}} == true",
+			"content": "  var _excelColumnSelectionModal = new app.ModalManager({
+                      viewUrl: abp.appPath + '{{App_Area_Name_Here}}/{{Entity_Name_Plural_Here}}/ExcelColumnSelectionModal',
+                      scriptUrl: abp.appPath + 'view-resources/Areas/{{App_Area_Name_Here}}/Views/{{Entity_Name_Plural_Here}}/_ExcelColumnSelectionModal.js',
+                      modalClass: '{{Entity_Name_Here}}ExcelColumnSelectionModal'
+                  });
+            "
+		},
+		{
+			"placeholder": "{{Datetime_Formatter}}",
+			"condition": "{{Property_Type_Here}} == 'DateTime'",
+			"content": ",
+					render: function ({{property_Name_Here}}) {
+						if ({{property_Name_Here}}) {
+							return moment({{property_Name_Here}}).format(\'L\');
+						}
+						return \"\";
+					}
+			"
+		},
+		{
+			"placeholder": "{{Bool_Formatter}}",
+			"condition": "{{Property_Type_Here}} == 'bool'",
+			"content": ",
+						render: function ({{property_Name_Here}}) {
+							if ({{property_Name_Here}}) {
+								return '<div class=\"text-center\"><i class=\"fa fa-check {{Font_Success_Class_Here}}\" title=\"True\"></i></div>';
+							}
+							return '<div class=\"text-center\"><i class=\"fa fa-times-circle\" title=\"False\"></i></div>';
+					}
+			"
+		},
+		{
+			"placeholder": "{{Enum_Formatter}}",
+			"condition": "{{Is_That_Property_Enum}} == true",
+			"content": ",
+						render: function ({{property_Name_Here}}) {
+							return app.localize('Enum_{{Property_Type_Here}}_' + {{property_Name_Here}});
+						}
+			"
+		},
+		{
+			"placeholder": "{{View_Modal_Manager_Here}}",
+			"condition": "{{Create_View_Only_Here}} == true && {{Detail_Template_Variant_Here}} != 'FullPage'",
+			"content": "
+		 var _view{{Entity_Name_Here}}Modal = new app.ModalManager({
+            viewUrl: abp.appPath + '{{App_Area_Name_Here}}/{{Master_Detail_Child_Pascal_Case_Prefix_Here}}{{Entity_Name_Plural_Here}}/View{{entity_Name_Here}}Modal',
+            modalClass: '{{Master_Detail_Child_Pascal_Case_Prefix_Here}}View{{Entity_Name_Here}}Modal'
+        });"
+		},
+		{
+			"placeholder": "{{View_Button_Here}}",
+			"condition": "{{Create_View_Only_Here}} == true && {{Detail_Template_Variant_Here}} != 'FullPage'",
+			"content": "
+						{
+                                text: app.localize('View'),
+                                action: function (data) {
+                                    _view{{Entity_Name_Here}}Modal.open({ id: data.record.{{entity_Name_Here}}.id });
+                                }
+                        },"
+		},
+		{
+			"placeholder": "{{View_Button_Here}}",
+			"condition": "{{Create_View_Only_Here}} == true && {{Detail_Template_Variant_Here}} == 'FullPage'",
+			"content": "
+						{
+                                text: app.localize('View'),
+                                action: function (data) {
+                                    window.location=\"/{{App_Area_Name_Here}}/{{Entity_Name_Plural_Here}}/View{{Entity_Name_Here}}/\" + data.record.{{entity_Name_Here}}.id;
+                                }
+                        },"
+		},
+		{
+			"placeholder": "{{Get_Excel_Button_Name_Here}}",
+			"condition": "{{Create_Excel_Export_Here}} == true && {{Is_Master_Detail_Page_Child_Here}} == false",
+			"content": "ExportToExcelButton"
+		},
+		{
+			"placeholder": "{{Get_Excel_Button_Name_Here}}",
+			"condition": "{{Create_Excel_Export_Here}} == true && {{Is_Master_Detail_Page_Child_Here}} == true",
+			"content": "MasterDetail{{Master_Detail_Child_Foreign_Property_Name_Here}}ExportToExcelButton"
+		},
+        {
+            "placeholder": "{{Get_Excel_Export_Method_Here}}",
+            "condition": "{{Create_Excel_Export_Here}} == true",
+            "content": "$('#{{Get_Excel_Button_Name_Here}}').click(function () {
+					_excelColumnSelectionModal.open({
+							filter : $('#{{Entity_Name_Plural_Here}}TableFilter').val(),
+							{{Excel_Import_Filtre_Set_Here}}
+						});
+				});
+			"
+        },
+		{
+			"placeholder": "{{Get_Excel_Import_Method_Here}}",
+			"condition": "{{Create_Excel_Import_Here}} == true && {{Is_Master_Detail_Page}} == false",
+			"content": 
+				"    
+					var url = abp.appPath + '{{App_Area_Name_Here}}/{{Entity_Name_Plural_Here}}/ImportFromExcel';
+					const id = \"#ImportToExcelButton\";
+					let dropZone;
+
+					dropZone = new Dropzone(id, {
+						url: url,
+						method: 'post',
+						acceptedFiles: '.xlsx, .xls, .csv',
+						paramName: 'file',
+						maxFilesize: 1048576 * 100,
+						maxFiles: 1,
+						clickable: id + \" .dropzone-select\"
+					})
+
+					  dropZone.on('sending', function (file, xhr, formData) {
+						var token = abp.security.antiForgery.getToken();
+						formData.append('__RequestVerificationToken', token);
+					});
+
+					 dropZone.on('success', function () {
+						abp.notify.info(app.localize('Import{{Entity_Name_Plural_Here}}ProcessStart'));
+
+						$(id).prop('disabled', !$.support.fileInput)
+							.parent()
+							.addClass($.support.fileInput ? undefined : 'disabled');
+					});
+
+					  dropZone.on('error', function () {
+						abp.notify.warn(app.localize('Import{{Entity_Name_Plural_Here}}UploadFailed'));
+					});
+
+					dropZone.on('complete', function (file) {
+						dropZone.removeFile(file);
+					});
+	  		   "
+		},
+		{
+			"placeholder": "{{EntityTypeFullName_Dec_Here}}",
+			"condition": "{{Entity_History_Here}} == true",
+			"content": "var _entityTypeFullName = '{{Namespace_Here}}.{{Namespace_Relative_Full_Here}}.{{Entity_Name_Here}}';
+        "
+		},
+		{
+			"placeholder": "{{EntityHistoryIsEnabled_Dec_Here}}",
+			"condition": "{{Entity_History_Here}} == true",
+			"content": "        function entityHistoryIsEnabled() {
+            return abp.auth.hasPermission('Pages.Administration.AuditLogs') &&
+                abp.custom.EntityHistory &&
+                abp.custom.EntityHistory.IsEnabled &&
+                _.filter(abp.custom.EntityHistory.EnabledEntities, entityType => entityType === _entityTypeFullName).length === 1;
+        }"
+		},
+		{
+			"placeholder": "{{EntityHistory_Action_Here}}",
+			"condition": "{{Entity_History_Here}} == true",
+			"content": "
+                        {
+                            text: app.localize('History'),
+                            visible: function () {
+                                return entityHistoryIsEnabled();
+                            },
+                            action: function (data) {
+								{{Entity_History_Show_Method_Set_Value_Here}}
+                            }
+						},"
+		},
+		{
+			"placeholder": "{{Create_Button_Here}}",
+			"condition": "{{Is_Non_Modal_CRUD_Page}} == true",
+			"content": ""
+		},
+		{
+			"placeholder": "{{Create_Button_Here}}",
+			"condition": "{{Is_Non_Modal_CRUD_Page}} == false",
+			"content": "$('#CreateNew{{Entity_Name_Here}}Button').click(function () {
+            _createOrEditModal.open();
+        });"
+		},
+		{
+			"placeholder": "{{Create_Or_Edit_Modal_Dec_Here}}",
+			"condition": "{{Is_Non_Modal_CRUD_Page}} == true",
+			"content": ""
+		},
+		{
+			"placeholder": "{{Create_Or_Edit_Modal_Dec_Here}}",
+			"condition": "{{Is_Non_Modal_CRUD_Page}} == false",
+			"content": " var _createOrEditModal = new app.ModalManager({
+                    viewUrl: abp.appPath + '{{App_Area_Name_Here}}/{{Master_Detail_Child_Pascal_Case_Prefix_Here}}{{Entity_Name_Plural_Here}}/CreateOrEditModal',
+                    scriptUrl: abp.appPath + 'view-resources/Areas/{{App_Area_Name_Here}}/Views/{{Master_Detail_Child_Pascal_Case_Prefix_Here}}{{Entity_Name_Plural_Here}}/_CreateOrEditModal.js',
+                    modalClass: '{{Master_Detail_Child_Pascal_Case_Prefix_Here}}CreateOrEdit{{Entity_Name_Here}}Modal'
+                });
+            "
+		},
+		{
+			"placeholder": "{{Edit_Button_OnClick_Here}}",
+			"condition": "{{Is_Non_Modal_CRUD_Page}} == true",
+			"content": "window.location=\"/{{App_Area_Name_Here}}/{{Entity_Name_Plural_Here}}/CreateOrEdit/\" + data.record.{{entity_Name_Here}}.id;"
+		},
+		{
+			"placeholder": "{{Edit_Button_OnClick_Here}}",
+			"condition": "{{Is_Non_Modal_CRUD_Page}} == false",
+			"content": "_createOrEditModal.open({ id: data.record.{{entity_Name_Here}}.id });"
+		},
+        {
+            "placeholder": "{{Font_Success_Class_Here}}",
+            "condition": "",
+            "content": "text-success"
+        },
+        {
+            "placeholder": "{{NP_Looped_One_To_Many_Table_Open_Detail_Row}}",
+            "condition": "{{Is_Master_Detail_Page}} == true",
+            "content": "
+                var _childTables = [];
+
+                _${{entity_Name_Plural_Here}}Table.on('click', 'td.details-control', function () {
+                    var tr = $(this).closest('tr');
+                    var row = dataTable.row(tr);
+                    var $toggle = $(this).find('i');
+
+                    if (row.child.isShown()) {
+                        row.child.hide();
+                        tr.removeClass('shown');
+                        $toggle.removeClass('fa-chevron-down').addClass('fa-chevron-right');
+                        return;
+                    }
+
+                    var entityId = row.data().{{entity_Name_Here}}.id;
+                    var visibleChildTables = _childTables.filter(function(ct) {
+                        return !ct.permission || abp.auth.hasPermission(ct.permission);
+                    });
+
+                    if (visibleChildTables.length === 0) return;
+
+                    $toggle.removeClass('fa-chevron-right').addClass('fa-spinner fa-spin');
+
+                    if (visibleChildTables.length === 1) {
+                        $.get(visibleChildTables[0].url + entityId).then(function(data) {
+                            row.child(data).show();
+                            tr.addClass('shown');
+                            $toggle.removeClass('fa-spinner fa-spin').addClass('fa-chevron-down');
+                        });
+                    } else {
+                        var tabsHtml = '<div class=\"p-3\"><ul class=\"nav nav-tabs\" role=\"tablist\">';
+                        var contentHtml = '<div class=\"tab-content\">';
+
+                        visibleChildTables.forEach(function(ct, index) {
+                            var tabId = 'child-tab-' + entityId + '-' + index;
+                            var active = index === 0 ? ' active' : '';
+                            var show = index === 0 ? ' show' : '';
+                            tabsHtml += '<li class=\"nav-item\"><a class=\"nav-link' + active + '\" data-bs-toggle=\"tab\" href=\"#' + tabId + '\" data-child-url=\"' + ct.url + entityId + '\">' + ct.name + '</a></li>';
+                            contentHtml += '<div class=\"tab-pane fade' + show + active + '\" id=\"' + tabId + '\"><div class=\"text-center p-5\"><div class=\"spinner-border spinner-border-sm\" role=\"status\"></div></div></div>';
+                        });
+
+                        tabsHtml += '</ul>';
+                        contentHtml += '</div></div>';
+
+                        row.child(tabsHtml + contentHtml).show();
+                        tr.addClass('shown');
+                        $toggle.removeClass('fa-spinner fa-spin').addClass('fa-chevron-down');
+
+                        var firstTabId = '#child-tab-' + entityId + '-0';
+                        $.get(visibleChildTables[0].url + entityId).then(function(data) {
+                            $(firstTabId).html(data);
+                            $(firstTabId).data('loaded', true);
+                        });
+
+                        $(row.child()).on('shown.bs.tab', 'a[data-bs-toggle=\"tab\"]', function(e) {
+                            var $pane = $($(e.target).attr('href'));
+                            if (!$pane.data('loaded')) {
+                                $.get($(e.target).data('child-url')).then(function(data) {
+                                    $pane.html(data);
+                                    $pane.data('loaded', true);
+                                });
+                            }
+                        });
+                    }
+                });
+            "
+        },
+        {
+            "placeholder" : "{{Master_Detail_Child_Base_Entity_Filter_Here}}",
+            "condition" : "{{Is_Master_Detail_Page_Child_Here}} == true",
+            "content" : ",
+            {{master_Detail_Child_Foreign_Property_Name_Here}}Filter: $('#{{Master_Detail_Child_Pascal_Case_Prefix_Here}}{{Entity_Name_Plural_Here}}Id').val()"
+        },
+		{
+			"placeholder": "{{Entity_History_Show_Method_Set_Value_Here}}",
+			"condition": "{{Entity_History_Here}} == true",
+			"content": "window.location.href = abp.appPath + `App/EntityChanges/${data.record.{{entity_Name_Here}}.id}/${_entityTypeFullName}`;"
+		},
+		{
+			"placeholder": "{{DateTime_Property_Date_Picker_Init_Here}}",
+			"condition": "{{Has_DateTime_Type_Property}} == true",
+			"content": "var $selectedDate = {
+            startDate: null,
+            endDate: null,
+        }
+
+        $('.date-picker').on('apply.daterangepicker', function (ev, picker) {
+            $(this).val(picker.startDate.format('MM/DD/YYYY'));
+        });
+
+        $('.startDate').daterangepicker({{Date_Time_Picker_Options_Here}})
+        .on(\"apply.daterangepicker\", (ev, picker) => {
+            $selectedDate.startDate = picker.startDate;
+            get{{Entity_Name_Plural_Here}}();
+        })
+        .on('cancel.daterangepicker', function (ev, picker) {
+            $(this).val(\"\");
+            $selectedDate.startDate = null;
+            get{{Entity_Name_Plural_Here}}();
+        });
+
+        $('.endDate').daterangepicker({{Date_Time_Picker_Options_Here}})
+        .on(\"apply.daterangepicker\", (ev, picker) => {
+            $selectedDate.endDate = picker.startDate;
+            get{{Entity_Name_Plural_Here}}();
+        })
+        .on('cancel.daterangepicker', function (ev, picker) {
+            $(this).val(\"\");
+            $selectedDate.endDate = null;
+            get{{Entity_Name_Plural_Here}}();
+        });"
+		},
+		{
+			"placeholder" : "{{Date_Time_Picker_Options_Here}}",
+			"condition": "",
+			"content" : "app.createDateTimePickerOptions()"
+		},
+		{
+			"placeholder": "{{DateTime_Property_Date_Filter_Functions_Here}}",
+			"condition": "{{Has_DateTime_Type_Property}} == true",
+			"content": "var getDateFilter = function (element) {
+            if ($selectedDate.startDate == null) {
+                return null;
+            }
+            return $selectedDate.startDate.format(\"YYYY-MM-DDT00:00:00Z\");
+        }
+
+        var getMaxDateFilter = function (element) {
+            if ($selectedDate.endDate == null) {
+                return null;
+            }
+            return $selectedDate.endDate.format(\"YYYY-MM-DDT23:59:59Z\");
+        }"
+		},
+		{
+			"placeholder": "{{Responsive_Setting_Here}}",
+			"condition": "{{Is_Master_Detail_Page_Child_Here}} == true",
+			"content": "responsive: false,"
+		},
+		{
+			"placeholder": "{{Responsive_Control_Column_Here}}",
+			"condition": "{{Is_Master_Detail_Page_Child_Here}} == false && {{Is_Master_Detail_Page}} == false",
+			"content": "{
+                    className: 'dtr-control',
+                    orderable: false,
+                    defaultContent: '',
+                    targets: 0,
+                    responsivePriority: 1
+                },"
+		},
+		{
+			"placeholder": "{{Responsive_Control_Column_Here}}",
+			"condition": "{{Is_Master_Detail_Page}} == true",
+			"content": "{
+                    className: 'details-control',
+                    orderable: false,
+                    defaultContent: '<i class=\"fa fa-chevron-right\" style=\"cursor:pointer\"></i>',
+                    targets: 0,
+                    width: 30,
+                    createdCell: function (td) { $(td).css('cursor', 'pointer'); }
+                },"
+		},
+		{
+			"placeholder": "{{Actions_Column_Target_Here}}",
+			"condition": "{{Has_Bulk_Actions_Here}} == true && {{Is_Master_Detail_Page_Child_Here}} == true",
+			"content": "1"
+		},
+		{
+			"placeholder": "{{Actions_Column_Target_Here}}",
+			"condition": "{{Has_Bulk_Actions_Here}} == true && {{Is_Master_Detail_Page_Child_Here}} == false",
+			"content": "2"
+		},
+		{
+			"placeholder": "{{Actions_Column_Target_Here}}",
+			"condition": "{{Is_Master_Detail_Page_Child_Here}} == true",
+			"content": "0"
+		},
+		{
+			"placeholder": "{{Actions_Column_Target_Here}}",
+			"condition": "{{Is_Master_Detail_Page_Child_Here}} == false",
+			"content": "1"
+		},
+		{
+			"placeholder": "{{Bulk_Selected_Dec_Here}}",
+			"condition": "{{Has_Bulk_Actions_Here}} == true",
+			"content": "var _selectedIds = [];
+        var _selectAllFiltered = false;
+
+        function buildCurrentFilter() {
+            return {
+                filter: $('#{{Master_Detail_Child_Pascal_Case_Prefix_Here}}{{Entity_Name_Plural_Here}}TableFilter').val(){{Property_Filter_Param_Here}}{{NP_Filter_Param_Here}}
+            };
+        }
+
+        function applyBulkSelection(input) {
+            if (_selectAllFiltered) {
+                input.selectAllFiltered = true;
+                input.filter = buildCurrentFilter();
+            } else {
+                input.ids = _selectedIds;
+            }
+        }
+
+        function hasSelection() {
+            return _selectAllFiltered || _selectedIds.length > 0;
+        }
+
+        function clearSelection() {
+            _selectedIds = [];
+            _selectAllFiltered = false;
+            _${{entity_Name_Plural_Here}}Table.find('.bulk-select-checkbox').prop('checked', false);
+            $('#bulkSelectAll').prop('checked', false);
+            updateBulkActionButtons();
+        }
+
+        function selectAllFilteredRecords() {
+            _selectAllFiltered = true;
+            _${{entity_Name_Plural_Here}}Table.find('.bulk-select-checkbox').prop('checked', true);
+            $('#bulkSelectAll').prop('checked', true);
+            updateBulkActionButtons();
+        }
+
+        function updateFilteredBanner() {
+            var json = dataTable && dataTable.ajax && dataTable.ajax.json ? dataTable.ajax.json() : null;
+            var totalCount = json ? json.recordsTotal || 0 : 0;
+            if (_selectedIds.length > 0 && totalCount > _selectedIds.length && !_selectAllFiltered) {
+                $('#filteredBannerText').text(app.localize('ApplyToSelectedRecords').replace('{0}', _selectedIds.length));
+                $('#selectAllFilteredBtn').text(app.localize('ApplyToAllFilteredRecords').replace('{0}', totalCount));
+                $('#filteredBanner').show();
+            } else {
+                $('#filteredBanner').hide();
+            }
+            if (_selectAllFiltered) {
+                $('#filteredBannerAllText').text(app.localize('ApplyToAllFilteredRecords').replace('{0}', totalCount));
+                $('#filteredBannerAll').show();
+            } else {
+                $('#filteredBannerAll').hide();
+            }
+        }
+
+        function updateBulkActionButtons() {
+            if (_permissions.delete && (_selectAllFiltered || _selectedIds.length > 1)) {
+                $('#bulkDeleteButton').show();
+            } else {
+                $('#bulkDeleteButton').hide();
+            }
+            if (_selectAllFiltered || _selectedIds.length > 0) {
+                $('#bulkActionsButtonGroup').show();
+            } else {
+                $('#bulkActionsButtonGroup').hide();
+            }
+            updateFilteredBanner();
+        }
+        "
+		},
+		{
+			"placeholder": "{{Bulk_Checkbox_Column_Here}}",
+			"condition": "{{Has_Bulk_Actions_Here}} == true",
+			"content": "{
+                    targets: {{Bulk_Checkbox_Target_Here}},
+                    data: null,
+                    orderable: false,
+                    width: 38,
+                    render: function(data) {
+                        var id = data.{{entity_Name_Here}}.id;
+                        var checked = _selectedIds.indexOf(id) > -1 ? 'checked' : '';
+                        return '<div class=\"form-check\"><input type=\"checkbox\" class=\"form-check-input bulk-select-checkbox\" data-id=\"' + id + '\" ' + checked + '></div>';
+                    }
+                },"
+		},
+		{
+			"placeholder": "{{Bulk_Checkbox_Target_Here}}",
+			"condition": "{{Is_Master_Detail_Page_Child_Here}} == true",
+			"content": "0"
+		},
+		{
+			"placeholder": "{{Bulk_Checkbox_Target_Here}}",
+			"condition": "{{Is_Master_Detail_Page_Child_Here}} == false",
+			"content": "1"
+		},
+		{
+			"placeholder": "{{Bulk_Update_Buttons_Here}}",
+			"condition": "{{Has_Bulk_Actions_Here}} == true",
+			"content": "dataTable.on('draw', function() {
+            $('#bulkSelectAll').prop('checked', false);
+            updateBulkActionButtons();
+        });
+
+        $('.dropdown-submenu > a').on('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var $sub = $(this).next('.dropdown-menu');
+            $(this).closest('.dropdown-menu').find('.dropdown-submenu > .dropdown-menu').not($sub).hide();
+            $sub.toggle();
+        });
+        "
+		},
+		{
+			"placeholder": "{{Bulk_Select_All_Handler_Here}}",
+			"condition": "{{Has_Bulk_Actions_Here}} == true",
+			"content": "$('#bulkSelectAll').on('change', function () {
+            var checked = $(this).prop('checked');
+            _${{entity_Name_Plural_Here}}Table.find('.bulk-select-checkbox').each(function () {
+                var id = $(this).data('id');
+                $(this).prop('checked', checked);
+                if (checked && _selectedIds.indexOf(id) === -1) {
+                    _selectedIds.push(id);
+                }
+            });
+            if (!checked) {
+                _selectedIds = [];
+            }
+            _selectAllFiltered = false;
+            updateBulkActionButtons();
+        });
+        "
+		},
+		{
+			"placeholder": "{{Bulk_Checkbox_Handler_Here}}",
+			"condition": "{{Has_Bulk_Actions_Here}} == true",
+			"content": "_${{entity_Name_Plural_Here}}Table.on('change', '.bulk-select-checkbox', function () {
+            var id = $(this).data('id');
+            if ($(this).prop('checked')) {
+                if (_selectedIds.indexOf(id) === -1) _selectedIds.push(id);
+            } else {
+                _selectedIds = _selectedIds.filter(function (x) { return x !== id; });
+                $('#bulkSelectAll').prop('checked', false);
+            }
+            _selectAllFiltered = false;
+            updateBulkActionButtons();
+        });
+        "
+		},
+		{
+			"placeholder": "{{Bulk_Delete_Method_Here}}",
+			"condition": "{{Create_Bulk_Delete_Here}} == true",
+			"content": "$('#bulkDeleteButton').click(function () {
+            if (!hasSelection()) return;
+            abp.message.confirm('', app.localize('AreYouSure'), function (isConfirmed) {
+                if (isConfirmed) {
+                    var input = {};
+                    applyBulkSelection(input);
+                    _{{entity_Name_Plural_Here}}Service.deleteBulk(input).done(function () {
+                        clearSelection();
+                        get{{Entity_Name_Plural_Here}}();
+                        abp.notify.success(app.localize('SuccessfullyDeleted'));
+                    });
+                }
+            });
+        });
+        "
+		},
+		{
+			"placeholder": "{{Bulk_Export_Method_Here}}",
+			"condition": "{{Create_Bulk_Excel_Export_Here}} == true && {{Create_Excel_Export_Here}} == true",
+			"content": "$(document).on('click', '.bulk-export-selected', function (e) {
+            e.preventDefault();
+            if (!hasSelection()) return;
+            var input = {};
+            applyBulkSelection(input);
+            _{{entity_Name_Plural_Here}}Service.getSelected{{Entity_Name_Plural_Here}}ToExcel(input).done(function (result) {
+                app.downloadTempFile(result);
+            });
+        });
+        "
+		},
+		{
+			"placeholder": "{{Bulk_Update_Boolean_Method_Here}}",
+			"condition": "{{Create_Bulk_Update_Boolean_Here}} == true && {{Has_Bool_Type_Property}} == true",
+			"content": "$(document).on('click', '.bulk-update-boolean', function (e) {
+            e.preventDefault();
+            if (!hasSelection()) return;
+            var propertyName = $(this).data('property');
+            var value = $(this).data('value') === 'true' || $(this).data('value') === true;
+            abp.message.confirm('', app.localize('AreYouSure'), function (isConfirmed) {
+                if (isConfirmed) {
+                    var input = { propertyName: propertyName, value: value };
+                    applyBulkSelection(input);
+                    _{{entity_Name_Plural_Here}}Service.bulkUpdateBoolean(input).done(function () {
+                        clearSelection();
+                        get{{Entity_Name_Plural_Here}}();
+                        abp.notify.success(app.localize('SavedSuccessfully'));
+                    });
+                }
+            });
+        });
+        "
+		},
+		{
+			"placeholder": "{{Bulk_Update_Enum_Method_Here}}",
+			"condition": "{{Create_Bulk_Update_Enum_Here}} == true && {{Has_Enum_Type_Property}} == true",
+			"content": "$(document).on('click', '.bulk-update-enum', function (e) {
+            e.preventDefault();
+            if (!hasSelection()) return;
+            var propertyName = $(this).data('property');
+            var value = parseInt($(this).data('value'));
+            abp.message.confirm('', app.localize('AreYouSure'), function (isConfirmed) {
+                if (isConfirmed) {
+                    var input = { propertyName: propertyName, value: value };
+                    applyBulkSelection(input);
+                    _{{entity_Name_Plural_Here}}Service.bulkUpdateEnum(input).done(function () {
+                        clearSelection();
+                        get{{Entity_Name_Plural_Here}}();
+                        abp.notify.success(app.localize('SavedSuccessfully'));
+                    });
+                }
+            });
+        });
+        "
+		},
+		{
+			"placeholder": "{{Bulk_Assign_Lookup_Method_Here}}",
+			"condition": "{{Create_Bulk_Assign_Lookup_Here}} == true && {{Has_Lookup_Table_Navigation_Property}} == true",
+			"content": "var _bulkAssignPropertyName = '';
+
+        $(document).on('click', '.bulk-assign-lookup', function (e) {
+            e.preventDefault();
+            if (!hasSelection()) return;
+            _bulkAssignPropertyName = $(this).data('property');
+            {{Bulk_Assign_Lookup_Open_Here}}
+        });
+        "
+		},
+		{
+			"placeholder": "{{Bulk_Custom_Action_Method_Here}}",
+			"condition": "{{Create_Bulk_Custom_Action_Here}} == true",
+			"content": "$(document).on('click', '.bulk-custom-action', function (e) {
+            e.preventDefault();
+            if (!hasSelection()) return;
+            abp.message.confirm('', app.localize('AreYouSure'), function (isConfirmed) {
+                if (isConfirmed) {
+                    var input = {};
+                    applyBulkSelection(input);
+                    _{{entity_Name_Plural_Here}}Service.customBulkAction(input).done(function () {
+                        clearSelection();
+                        get{{Entity_Name_Plural_Here}}();
+                        abp.notify.success(app.localize('SavedSuccessfully'));
+                    });
+                }
+            });
+        });
+        "
+		},
+		{
+			"placeholder": "{{Bulk_Filtered_Banner_Handler_Here}}",
+			"condition": "{{Has_Bulk_Actions_Here}} == true",
+			"content": "$('#selectAllFilteredBtn').click(function (e) {
+            e.preventDefault();
+            selectAllFilteredRecords();
+        });
+        $('#clearFilteredSelectionBtn').click(function (e) {
+            e.preventDefault();
+            clearSelection();
+        });
+        "
+		}
+	],
+"navigationPropertyOneToManyTableTemplates": [
+         {
+             "placeholder": "{{NP_Looped_One_To_Many_Table_Column_Def_Here}}",
+             "content": ""
+         },
+         {
+             "placeholder": "{{NP_Looped_One_To_Many_Table_Details_Control_On_Click_Here}}",
+             "content": "
+                _childTables.push({
+                    name: app.localize('{{NP_OneTwoMany_EntityName_Here}}'),
+                    url: '/{{App_Area_Name_Here}}/MasterDetailChild{{Entity_Name_Here}}{{NP_OneTwoMany_EntityNamePlural_Here}}?{{NP_OneTwoMany_ForeignPropertyName_Here}}=',
+                    permission: '{{NP_OneToMany_Permission_Value_Here}}'
+                });
+             "
+         }
+     ]
+}

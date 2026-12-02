@@ -1,0 +1,37 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using Abp.Runtime.Validation;
+
+namespace {{Namespace_Here}}.{{Namespace_Relative_Full_Here}}.Dtos;
+
+public class BulkCustomAction{{Entity_Name_Plural_Here}}Input : ICustomValidate
+{
+    public List<{{Primary_Key_Here}}> Ids { get; set; }
+
+    public bool SelectAllFiltered { get; set; }
+
+    public GetAll{{Entity_Name_Plural_Here}}Input Filter { get; set; }
+
+    public void AddValidationErrors(CustomValidationContext context)
+    {
+        if (SelectAllFiltered)
+        {
+            if (Filter == null)
+            {
+                context.Results.Add(new ValidationResult(
+                    "Filter is required when SelectAllFiltered is true.",
+                    new[] { nameof(Filter) }));
+            }
+
+            return;
+        }
+
+        if (Ids == null || Ids.Count == 0)
+        {
+            context.Results.Add(new ValidationResult(
+                "Ids is required when SelectAllFiltered is false.",
+                new[] { nameof(Ids) }));
+        }
+    }
+}

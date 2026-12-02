@@ -1,0 +1,6 @@
+namespace {{Namespace_Here}}.{{Namespace_Relative_Full_Here}};
+
+public class {{Entity_Name_Here}}Translation : {{Entity_Name_Here}}TranslationBase
+{
+    //Add any additional properties or methods here. They will not be overwritten by the code generator and will be preserved on re-generation.
+}

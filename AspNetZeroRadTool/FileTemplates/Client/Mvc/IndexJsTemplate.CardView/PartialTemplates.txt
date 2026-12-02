@@ -1,0 +1,665 @@
+{
+"propertyTemplates":[
+		{
+			"placeholder" : "{{Card_Property_Looped_Template_Here}}",
+			"condition" : "{{Property_Listed_Here}} == true",
+			"templates" : [
+					{
+                        "type" : "file",
+                        "content" : "
+            if (record.{{property_Name_Here}}) {
+                bodyHtml += '<div class=\"d-flex justify-content-between gap-3\"><span class=\"text-muted\">'+app.localize('{{Property_Name_Here}}')+'</span><span class=\"fw-semibold text-end text-truncate\"><a href=\"/File/DownloadBinaryFile?id='+record.{{property_Name_Here}}+'\" target=\"_blank\">'+(record.{{property_Name_Here}}FileName||app.localize('Download'))+'</a></span></div>';
+            }"
+					},
+					{
+					"type" : "bool",
+					"content" : "
+            bodyHtml += '<div class=\"d-flex justify-content-between gap-3\"><span class=\"text-muted\">'+app.localize('{{Property_Name_Here}}')+'</span><span class=\"fw-semibold text-end\">'+(record.{{property_Name_Here}} ? '<i class=\"fa fa-check-circle text-success\"></i>' : '<i class=\"fa fa-times-circle\"></i>')+'</span></div>';"
+					},
+					{
+					"type" : "DateTime",
+					"content" : "
+            bodyHtml += '<div class=\"d-flex justify-content-between gap-3\"><span class=\"text-muted\">'+app.localize('{{Property_Name_Here}}')+'</span><span class=\"fw-semibold text-end\">'+(record.{{property_Name_Here}} ? moment(record.{{property_Name_Here}}).format('L') : '-')+'</span></div>';"
+					},
+					{
+					"type" : "enum",
+					"content" : "
+            bodyHtml += '<div class=\"d-flex justify-content-between gap-3\"><span class=\"text-muted\">'+app.localize('{{Property_Name_Here}}')+'</span><span class=\"fw-semibold text-end\">'+app.localize('Enum_{{Property_Type_Here}}_'+record.{{property_Name_Here}})+'</span></div>';"
+					},
+					{
+					"type" : "jsonClass",
+					"content" : "
+            if (record.{{property_Name_Here}}) {
+                var encoded = encodeURIComponent(JSON.stringify(record.{{property_Name_Here}}));
+                bodyHtml += '<p class=\"mb-1\"><small class=\"text-muted\">' + app.localize('{{Property_Name_Here}}') + '</small><br/><a class=\"btn btn-sm btn-primary\" href=\"javascript:;\" onclick=\"showJsonDetail(\\'' + encoded + '\\', \\'' + app.localize('{{Property_Name_Here}}') + '\\')\"><i class=\"fa fa-eye me-1\"></i>' + app.localize('Details') + '</a></p>';
+            }"
+					},
+					{
+					"type" : "jsonObject",
+					"content" : "
+            if (record.{{property_Name_Here}}) {
+                var encoded = encodeURIComponent(JSON.stringify(record.{{property_Name_Here}}));
+                bodyHtml += '<p class=\"mb-1\"><small class=\"text-muted\">' + app.localize('{{Property_Name_Here}}') + '</small><br/><a class=\"btn btn-sm btn-primary\" href=\"javascript:;\" onclick=\"showJsonDetail(\\'' + encoded + '\\', \\'' + app.localize('{{Property_Name_Here}}') + '\\')\"><i class=\"fa fa-eye me-1\"></i>' + app.localize('Details') + '</a></p>';
+            }"
+					},
+					{
+					"type" : "listPrimitive",
+					"content" : "
+            bodyHtml += '<p class=\"mb-1\"><small class=\"text-muted\">' + app.localize('{{Property_Name_Here}}') + '</small><br/>' + (record.{{property_Name_Here}} ? record.{{property_Name_Here}}.join(', ') : '-') + '</p>';"
+					},
+                    {
+                    "type" : "listPrimitiveNumeric",
+                    "content" : "
+            bodyHtml += '<p class=\"mb-1\"><small class=\"text-muted\">' + app.localize('{{Property_Name_Here}}') + '</small><br/>' + (record.{{property_Name_Here}} ? record.{{property_Name_Here}}.join(', ') : '-') + '</p>';"
+                    },
+                    {
+                    "type" : "List<DateTime>",
+                    "content" : "
+            bodyHtml += '<p class=\"mb-1\"><small class=\"text-muted\">' + app.localize('{{Property_Name_Here}}') + '</small><br/>' + (record.{{property_Name_Here}} ? record.{{property_Name_Here}}.map(function(value) { return value ? moment(value).format('L') : '-'; }).join(', ') : '-') + '</p>';"
+                    },
+					{
+					"type" : "default",
+					"content" : "
+            bodyHtml += '<div class=\"d-flex justify-content-between gap-3\"><span class=\"text-muted\">'+app.localize('{{Property_Name_Here}}')+'</span><span class=\"fw-semibold text-end text-break\">'+(record.{{property_Name_Here}}||'')+'</span></div>';"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Property_Filter_Param_Here}}",
+			"condition" : "{{Property_Advanced_Filter_Here}} == true",
+			"templates" : [
+					{
+					"type" : "numeric",
+					"content" : ",
+					min{{Property_Name_Here}}Filter: $('#Min{{Property_Name_Here}}FilterId').val(),
+					max{{Property_Name_Here}}Filter: $('#Max{{Property_Name_Here}}FilterId').val()"
+					},
+					{
+					"type" : "DateTime",
+					"content" : ",
+					min{{Property_Name_Here}}Filter:  getDateFilter($('#Min{{Property_Name_Here}}FilterId')),
+					max{{Property_Name_Here}}Filter:  getMaxDateFilter($('#Max{{Property_Name_Here}}FilterId'))"
+					},
+					{
+					"type" : "default",
+					"content" : ",
+					{{Dp_Property_Name_Here}}Filter: $('#{{Property_Name_Here}}FilterId').val()"
+					}
+				]
+		}
+	],
+"navigationPropertyTemplates":[
+		{
+			"placeholder" : "{{Card_NP_Looped_Template_Here}}",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : "
+            bodyHtml += '<div class=\"d-flex justify-content-between gap-3\"><span class=\"text-muted\">'+app.localize('{{NP_Foreign_Entity_Name_Here}}')+'</span><span class=\"fw-semibold text-end text-break\">'+(item.{{nP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}||'')+'</span></div>';"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{NP_Filter_Param_Here}}",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : ",
+					{{nP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}Filter: $('#{{NP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}FilterId').val()"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Bulk_Lookup_Modal_Dec_Here}}",
+			"condition" : "{{Create_Bulk_Assign_Lookup_Here}} == true",
+			"viewType" : "LookupTable",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : "var _bulk{{NP_Foreign_Entity_Name_Here}}LookupTableModal{{NP_Duplication_Number_Here}} = new app.ModalManager({
+            viewUrl: abp.appPath + '{{App_Area_Name_Here}}/{{Entity_Name_Plural_Here}}/{{NP_Foreign_Entity_Name_Here}}LookupTableModal',
+            scriptUrl: abp.appPath + 'view-resources/Areas/{{App_Area_Name_Here}}/Views/{{Entity_Name_Plural_Here}}/_{{Entity_Name_Here}}{{NP_Foreign_Entity_Name_Here}}LookupTableModal.js',
+            modalClass: '{{NP_Foreign_Entity_Name_Here}}LookupTableModal'
+        });
+        "
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Bulk_Assign_Lookup_Open_Here}}",
+			"condition" : "{{Create_Bulk_Assign_Lookup_Here}} == true",
+			"viewType" : "LookupTable",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : "if (_bulkAssignPropertyName === '{{NP_Name_Here}}') {
+                _bulk{{NP_Foreign_Entity_Name_Here}}LookupTableModal{{NP_Duplication_Number_Here}}.open({ id: null, displayName: '' }, function (data) {
+                    if (!data.id || !hasSelection()) return;
+                    var input = { propertyName: _bulkAssignPropertyName, value: String(data.id) };
+                    applyBulkSelection(input);
+                    _{{entity_Name_Plural_Here}}Service.bulkAssignLookup(input).done(function () {
+                        clearSelection();
+                        get{{Entity_Name_Plural_Here}}();
+                        abp.notify.success(app.localize('SavedSuccessfully'));
+                    });
+                });
+            }
+            "
+					}
+				]
+		}
+	],
+"conditionalTemplates":[
+        {
+            "placeholder": "{{Json_Detail_Function_Here}}",
+            "condition": "{{Has_Json_Object_Type_Property}} == true",
+            "content": "
+        window.showJsonDetail = function(encodedData, title) {
+            var data = JSON.parse(decodeURIComponent(encodedData));
+            if (typeof data === 'string') {
+                try {
+                    data = JSON.parse(data);
+                } catch (error) {
+                    data = { value: data };
+                }
+            }
+            if (data === null || typeof data !== 'object') {
+                data = { value: data };
+            }
+            if (Array.isArray(data)) {
+                data = { values: data };
+            }
+            var $modal = $('#jsonDetailModal');
+            $modal.find('.modal-title').text(title);
+            var html = '';
+            Object.keys(data).forEach(function(key) {
+                if (key.indexOf('_') !== 0) {
+                    var value = data[key];
+                    var val = (value !== null && value !== undefined) ? (typeof value === 'object' ? JSON.stringify(value) : String(value)) : '-';
+                    var valueHtml = $('<span>').text(val).html();
+                    html += '<div class=\"row mb-2\"><div class=\"col-4 fw-bold text-muted\">' + $('<span>').text(key).html() + '</div><div class=\"col-8 text-break\">' + valueHtml + '</div></div>';
+                }
+            });
+            $modal.find('.modal-body').html(html);
+            $modal.modal('show');
+        };
+"
+        },
+        {
+            "placeholder": "{{Json_Detail_Function_Here}}",
+            "condition": "{{Has_Json_Class_Type_Property}} == true",
+            "content": "
+        window.showJsonDetail = function(encodedData, title) {
+            var data = JSON.parse(decodeURIComponent(encodedData));
+            if (typeof data === 'string') {
+                try {
+                    data = JSON.parse(data);
+                } catch (error) {
+                    data = { value: data };
+                }
+            }
+            if (data === null || typeof data !== 'object') {
+                data = { value: data };
+            }
+            if (Array.isArray(data)) {
+                data = { values: data };
+            }
+            var $modal = $('#jsonDetailModal');
+            $modal.find('.modal-title').text(title);
+            var html = '';
+            Object.keys(data).forEach(function(key) {
+                if (key.indexOf('_') !== 0) {
+                    var value = data[key];
+                    var val = (value !== null && value !== undefined) ? (typeof value === 'object' ? JSON.stringify(value) : String(value)) : '-';
+                    var valueHtml = $('<span>').text(val).html();
+                    html += '<div class=\"row mb-2\"><div class=\"col-4 fw-bold text-muted\">' + $('<span>').text(key).html() + '</div><div class=\"col-8 text-break\">' + valueHtml + '</div></div>';
+                }
+            });
+            $modal.find('.modal-body').html(html);
+            $modal.modal('show');
+        };
+"
+        },
+		{
+			"placeholder": "{{Excel_Column_Selection_Modal_Init_Here}}",
+			"condition": "{{Create_Excel_Export_Here}} == true",
+			"content": "  var _excelColumnSelectionModal = new app.ModalManager({
+                      viewUrl: abp.appPath + '{{App_Area_Name_Here}}/{{Entity_Name_Plural_Here}}/ExcelColumnSelectionModal',
+                      scriptUrl: abp.appPath + 'view-resources/Areas/{{App_Area_Name_Here}}/Views/{{Entity_Name_Plural_Here}}/_ExcelColumnSelectionModal.js',
+                      modalClass: '{{Entity_Name_Here}}ExcelColumnSelectionModal'
+                  });
+            "
+		},
+		{
+			"placeholder": "{{View_Modal_Manager_Here}}",
+			"condition": "{{Create_View_Only_Here}} == true",
+			"content": "
+		 var _view{{Entity_Name_Here}}Modal = new app.ModalManager({
+            viewUrl: abp.appPath + '{{App_Area_Name_Here}}/{{Entity_Name_Plural_Here}}/View{{entity_Name_Here}}Modal',
+            modalClass: 'View{{Entity_Name_Here}}Modal'
+        });"
+		},
+		{
+			"placeholder": "{{Card_View_Button_Here}}",
+			"condition": "{{Create_View_Only_Here}} == true && {{Is_Non_Modal_CRUD_Page}} == false",
+			"content": "
+            actionsHtml += '<a class=\"dropdown-item view-btn\" href=\"#\" data-id=\"' + record.id + '\"><i class=\"fa fa-eye me-2\"></i>' + app.localize('View') + '</a>';"
+		},
+		{
+			"placeholder": "{{Card_View_Button_Here}}",
+			"condition": "{{Create_View_Only_Here}} == true && {{Is_Non_Modal_CRUD_Page}} == true",
+			"content": "
+            actionsHtml += '<a class=\"dropdown-item view-btn\" href=\"#\" data-id=\"' + record.id + '\"><i class=\"fa fa-eye me-2\"></i>' + app.localize('View') + '</a>';"
+		},
+		{
+			"placeholder": "{{Card_View_Button_OnClick_Here}}",
+			"condition": "{{Create_View_Only_Here}} == true && {{Is_Non_Modal_CRUD_Page}} == false && {{Detail_Template_Variant_Here}} != 'FullPage'",
+			"content": "_$cardsContainer.on('click', '.view-btn', function (e) {
+            e.preventDefault();
+            var id = $(this).data('id');
+            _view{{Entity_Name_Here}}Modal.open({ id: id });
+        });
+"
+		},
+		{
+			"placeholder": "{{Card_View_Button_OnClick_Here}}",
+			"condition": "{{Create_View_Only_Here}} == true && {{Is_Non_Modal_CRUD_Page}} == true",
+			"content": "_$cardsContainer.on('click', '.view-btn', function (e) {
+            e.preventDefault();
+            var id = $(this).data('id');
+            window.location=\"/{{App_Area_Name_Here}}/{{Entity_Name_Plural_Here}}/View{{Entity_Name_Here}}/\" + id;
+        });
+"
+		},
+		{
+			"placeholder": "{{Card_View_Button_OnClick_Here}}",
+			"condition": "{{Create_View_Only_Here}} == true && {{Is_Non_Modal_CRUD_Page}} == false && {{Detail_Template_Variant_Here}} == 'FullPage'",
+			"content": "_$cardsContainer.on('click', '.view-btn', function (e) {
+            e.preventDefault();
+            var id = $(this).data('id');
+            window.location=\"/{{App_Area_Name_Here}}/{{Entity_Name_Plural_Here}}/View{{Entity_Name_Here}}/\" + id;
+        });
+"
+		},
+        {
+            "placeholder": "{{Get_Excel_Export_Method_Here}}",
+            "condition": "{{Create_Excel_Export_Here}} == true",
+            "content": "$('#ExportToExcelButton').click(function () {
+					_excelColumnSelectionModal.open({
+							filter : $('#{{Entity_Name_Plural_Here}}TableFilter').val()
+						});
+				});
+			"
+        },
+		{
+			"placeholder": "{{EntityTypeFullName_Dec_Here}}",
+			"condition": "{{Entity_History_Here}} == true",
+			"content": "var _entityTypeFullName = '{{Namespace_Here}}.{{Namespace_Relative_Full_Here}}.{{Entity_Name_Here}}';
+        "
+		},
+		{
+			"placeholder": "{{EntityHistoryIsEnabled_Dec_Here}}",
+			"condition": "{{Entity_History_Here}} == true",
+			"content": "        function entityHistoryIsEnabled() {
+            return abp.auth.hasPermission('Pages.Administration.AuditLogs') &&
+                abp.custom.EntityHistory &&
+                abp.custom.EntityHistory.IsEnabled &&
+                _.filter(abp.custom.EntityHistory.EnabledEntities, entityType => entityType === _entityTypeFullName).length === 1;
+        }"
+		},
+		{
+			"placeholder": "{{Create_Button_Here}}",
+			"condition": "{{Is_Non_Modal_CRUD_Page}} == false",
+			"content": "$('#CreateNew{{Entity_Name_Here}}Button').click(function () {
+            _createOrEditModal.open();
+        });"
+		},
+		{
+			"placeholder": "{{Create_Or_Edit_Modal_Dec_Here}}",
+			"condition": "{{Is_Non_Modal_CRUD_Page}} == false",
+			"content": " var _createOrEditModal = new app.ModalManager({
+                    viewUrl: abp.appPath + '{{App_Area_Name_Here}}/{{Entity_Name_Plural_Here}}/CreateOrEditModal',
+                    scriptUrl: abp.appPath + 'view-resources/Areas/{{App_Area_Name_Here}}/Views/{{Entity_Name_Plural_Here}}/_CreateOrEditModal.js',
+                    modalClass: 'CreateOrEdit{{Entity_Name_Here}}Modal'
+                });
+            "
+		},
+		{
+			"placeholder": "{{Card_Edit_Button_OnClick_Here}}",
+			"condition": "{{Is_Non_Modal_CRUD_Page}} == false",
+			"content": "_createOrEditModal.open({ id: id });"
+		},
+		{
+			"placeholder": "{{Card_Edit_Button_OnClick_Here}}",
+			"condition": "{{Is_Non_Modal_CRUD_Page}} == true",
+			"content": "window.location=\"/{{App_Area_Name_Here}}/{{Entity_Name_Plural_Here}}/CreateOrEdit/\" + id;"
+		},
+		{
+			"placeholder": "{{DateTime_Property_Date_Picker_Init_Here}}",
+			"condition": "{{Has_DateTime_Type_Property}} == true",
+			"content": "var $selectedDate = {
+            startDate: null,
+            endDate: null,
+        }
+
+        $('.date-picker').on('apply.daterangepicker', function (ev, picker) {
+            $(this).val(picker.startDate.format('MM/DD/YYYY'));
+        });
+
+        $('.startDate').daterangepicker({{Date_Time_Picker_Options_Here}})
+        .on(\"apply.daterangepicker\", (ev, picker) => {
+            $selectedDate.startDate = picker.startDate;
+            get{{Entity_Name_Plural_Here}}();
+        })
+        .on('cancel.daterangepicker', function (ev, picker) {
+            $(this).val(\"\");
+            $selectedDate.startDate = null;
+            get{{Entity_Name_Plural_Here}}();
+        });
+
+        $('.endDate').daterangepicker({{Date_Time_Picker_Options_Here}})
+        .on(\"apply.daterangepicker\", (ev, picker) => {
+            $selectedDate.endDate = picker.startDate;
+            get{{Entity_Name_Plural_Here}}();
+        })
+        .on('cancel.daterangepicker', function (ev, picker) {
+            $(this).val(\"\");
+            $selectedDate.endDate = null;
+            get{{Entity_Name_Plural_Here}}();
+        });"
+		},
+		{
+			"placeholder": "{{DateTime_Property_Date_Filter_Functions_Here}}",
+			"condition": "{{Has_DateTime_Type_Property}} == true",
+			"content": "var getDateFilter = function (element) {
+            if ($selectedDate.startDate == null) {
+                return null;
+            }
+            return $selectedDate.startDate.format(\"YYYY-MM-DDT00:00:00Z\");
+        }
+
+        var getMaxDateFilter = function (element) {
+            if ($selectedDate.endDate == null) {
+                return null;
+            }
+            return $selectedDate.endDate.format(\"YYYY-MM-DDT23:59:59Z\");
+        }"
+		},
+        {
+            "placeholder" : "{{Date_Time_Picker_Options_Here}}",
+             "condition": "",
+             "content" : "app.createDateTimePickerOptions()"
+        },
+		{
+			"placeholder": "{{Bulk_Selected_Dec_Here}}",
+			"condition": "{{Has_Bulk_Actions_Here}} == true",
+			"content": "var _selectedIds = [];
+        var _selectAllFiltered = false;
+        var _totalCount = 0;
+
+        function buildCurrentFilter() {
+            return {
+                filter: $('#{{Entity_Name_Plural_Here}}TableFilter').val(){{Property_Filter_Param_Here}}{{NP_Filter_Param_Here}}
+            };
+        }
+
+        function applyBulkSelection(input) {
+            if (_selectAllFiltered) {
+                input.selectAllFiltered = true;
+                input.filter = buildCurrentFilter();
+            } else {
+                input.ids = _selectedIds;
+            }
+        }
+
+        function hasSelection() {
+            return _selectAllFiltered || _selectedIds.length > 0;
+        }
+
+        function clearSelection() {
+            _selectedIds = [];
+            _selectAllFiltered = false;
+            $('.bulk-select-checkbox').prop('checked', false);
+            $('#bulkSelectAll').prop('checked', false);
+            updateBulkActionButtons();
+        }
+
+        function selectAllFilteredRecords() {
+            _selectAllFiltered = true;
+            $('.bulk-select-checkbox').prop('checked', true);
+            $('#bulkSelectAll').prop('checked', true);
+            updateBulkActionButtons();
+        }
+
+        function updateFilteredBanner() {
+            if (_selectedIds.length > 0 && _totalCount > _selectedIds.length && !_selectAllFiltered) {
+                $('#filteredBannerText').text(app.localize('ApplyToSelectedRecords').replace('{0}', _selectedIds.length));
+                $('#selectAllFilteredBtn').text(app.localize('ApplyToAllFilteredRecords').replace('{0}', _totalCount));
+                $('#filteredBanner').show();
+            } else {
+                $('#filteredBanner').hide();
+            }
+            if (_selectAllFiltered) {
+                $('#filteredBannerAllText').text(app.localize('ApplyToAllFilteredRecords').replace('{0}', _totalCount));
+                $('#filteredBannerAll').show();
+            } else {
+                $('#filteredBannerAll').hide();
+            }
+        }
+
+        function updateBulkActionButtons() {
+            if (_permissions.delete && (_selectAllFiltered || _selectedIds.length > 1)) {
+                $('#bulkDeleteButton').show();
+            } else {
+                $('#bulkDeleteButton').hide();
+            }
+            if (_selectAllFiltered || _selectedIds.length > 0) {
+                $('#bulkActionsButtonGroup').show();
+            } else {
+                $('#bulkActionsButtonGroup').hide();
+            }
+            updateFilteredBanner();
+        }
+
+        $('.dropdown-submenu > a').on('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var $sub = $(this).next('.dropdown-menu');
+            $(this).closest('.dropdown-menu').find('.dropdown-submenu > .dropdown-menu').not($sub).hide();
+            $sub.toggle();
+        });
+        "
+		},
+		{
+			"placeholder": "{{Bulk_Card_Checkbox_Here}}",
+			"condition": "{{Has_Bulk_Actions_Here}} == true",
+			"content": "<div class=\"position-absolute top-0 start-0 p-2\"><div class=\"form-check\"><input type=\"checkbox\" class=\"form-check-input bulk-select-checkbox\" data-id=\"' + record.id + '\"></div></div>"
+		},
+		{
+			"placeholder": "{{Bulk_Card_Position_Class_Here}}",
+			"condition": "{{Has_Bulk_Actions_Here}} == true",
+			"content": "position-relative"
+		},
+		{
+			"placeholder": "{{Bulk_Clear_Selection_Here}}",
+			"condition": "{{Has_Bulk_Actions_Here}} == true",
+			"content": "
+                clearSelection();
+                "
+		},
+		{
+			"placeholder": "{{Bulk_Select_All_Handler_Here}}",
+			"condition": "{{Has_Bulk_Actions_Here}} == true",
+			"content": "$('#bulkSelectAll').on('change', function () {
+            var checked = $(this).prop('checked');
+            _$cardsContainer.find('.bulk-select-checkbox').each(function () {
+                var id = $(this).data('id');
+                $(this).prop('checked', checked);
+                if (checked && _selectedIds.indexOf(id) === -1) {
+                    _selectedIds.push(id);
+                }
+            });
+            if (!checked) {
+                _selectedIds = [];
+            }
+            _selectAllFiltered = false;
+            updateBulkActionButtons();
+        });
+        "
+		},
+		{
+			"placeholder": "{{Bulk_Checkbox_Handler_Here}}",
+			"condition": "{{Has_Bulk_Actions_Here}} == true",
+			"content": "_$cardsContainer.on('change', '.bulk-select-checkbox', function () {
+            var id = $(this).data('id');
+            if ($(this).prop('checked')) {
+                if (_selectedIds.indexOf(id) === -1) _selectedIds.push(id);
+            } else {
+                _selectedIds = _selectedIds.filter(function (x) { return x !== id; });
+                $('#bulkSelectAll').prop('checked', false);
+            }
+            _selectAllFiltered = false;
+            updateBulkActionButtons();
+        });
+        "
+		},
+		{
+			"placeholder": "{{Bulk_Delete_Method_Here}}",
+			"condition": "{{Create_Bulk_Delete_Here}} == true",
+			"content": "$('#bulkDeleteButton').click(function () {
+            if (!hasSelection()) return;
+            abp.message.confirm('', app.localize('AreYouSure'), function (isConfirmed) {
+                if (isConfirmed) {
+                    var input = {};
+                    applyBulkSelection(input);
+                    _{{entity_Name_Plural_Here}}Service.deleteBulk(input).done(function () {
+                        clearSelection();
+                        get{{Entity_Name_Plural_Here}}();
+                        abp.notify.success(app.localize('SuccessfullyDeleted'));
+                    });
+                }
+            });
+        });
+        "
+		},
+		{
+			"placeholder": "{{Bulk_Export_Method_Here}}",
+			"condition": "{{Create_Bulk_Excel_Export_Here}} == true && {{Create_Excel_Export_Here}} == true",
+			"content": "$(document).on('click', '.bulk-export-selected', function (e) {
+            e.preventDefault();
+            if (!hasSelection()) return;
+            var input = {};
+            applyBulkSelection(input);
+            _{{entity_Name_Plural_Here}}Service.getSelected{{Entity_Name_Plural_Here}}ToExcel(input).done(function (result) {
+                app.downloadTempFile(result);
+            });
+        });
+        "
+		},
+		{
+			"placeholder": "{{Bulk_Update_Boolean_Method_Here}}",
+			"condition": "{{Create_Bulk_Update_Boolean_Here}} == true && {{Has_Bool_Type_Property}} == true",
+			"content": "$(document).on('click', '.bulk-update-boolean', function (e) {
+            e.preventDefault();
+            if (!hasSelection()) return;
+            var propertyName = $(this).data('property');
+            var value = $(this).data('value') === 'true' || $(this).data('value') === true;
+            abp.message.confirm('', app.localize('AreYouSure'), function (isConfirmed) {
+                if (isConfirmed) {
+                    var input = { propertyName: propertyName, value: value };
+                    applyBulkSelection(input);
+                    _{{entity_Name_Plural_Here}}Service.bulkUpdateBoolean(input).done(function () {
+                        clearSelection();
+                        get{{Entity_Name_Plural_Here}}();
+                        abp.notify.success(app.localize('SavedSuccessfully'));
+                    });
+                }
+            });
+        });
+        "
+		},
+		{
+			"placeholder": "{{Bulk_Update_Enum_Method_Here}}",
+			"condition": "{{Create_Bulk_Update_Enum_Here}} == true && {{Has_Enum_Type_Property}} == true",
+			"content": "$(document).on('click', '.bulk-update-enum', function (e) {
+            e.preventDefault();
+            if (!hasSelection()) return;
+            var propertyName = $(this).data('property');
+            var value = parseInt($(this).data('value'));
+            abp.message.confirm('', app.localize('AreYouSure'), function (isConfirmed) {
+                if (isConfirmed) {
+                    var input = { propertyName: propertyName, value: value };
+                    applyBulkSelection(input);
+                    _{{entity_Name_Plural_Here}}Service.bulkUpdateEnum(input).done(function () {
+                        clearSelection();
+                        get{{Entity_Name_Plural_Here}}();
+                        abp.notify.success(app.localize('SavedSuccessfully'));
+                    });
+                }
+            });
+        });
+        "
+		},
+		{
+			"placeholder": "{{Bulk_Assign_Lookup_Method_Here}}",
+			"condition": "{{Create_Bulk_Assign_Lookup_Here}} == true && {{Has_Lookup_Table_Navigation_Property}} == true",
+			"content": "var _bulkAssignPropertyName = '';
+
+        $(document).on('click', '.bulk-assign-lookup', function (e) {
+            e.preventDefault();
+            if (!hasSelection()) return;
+            _bulkAssignPropertyName = $(this).data('property');
+            {{Bulk_Assign_Lookup_Open_Here}}
+        });
+        "
+		},
+		{
+			"placeholder": "{{Bulk_Custom_Action_Method_Here}}",
+			"condition": "{{Create_Bulk_Custom_Action_Here}} == true",
+			"content": "$(document).on('click', '.bulk-custom-action', function (e) {
+            e.preventDefault();
+            if (!hasSelection()) return;
+            abp.message.confirm('', app.localize('AreYouSure'), function (isConfirmed) {
+                if (isConfirmed) {
+                    var input = {};
+                    applyBulkSelection(input);
+                    _{{entity_Name_Plural_Here}}Service.customBulkAction(input).done(function () {
+                        clearSelection();
+                        get{{Entity_Name_Plural_Here}}();
+                        abp.notify.success(app.localize('SavedSuccessfully'));
+                    });
+                }
+            });
+        });
+        "
+		},
+		{
+			"placeholder": "{{Bulk_Filtered_Banner_Handler_Here}}",
+			"condition": "{{Has_Bulk_Actions_Here}} == true",
+			"content": "$('#selectAllFilteredBtn').click(function (e) {
+            e.preventDefault();
+            selectAllFilteredRecords();
+        });
+        $('#clearFilteredSelectionBtn').click(function (e) {
+            e.preventDefault();
+            clearSelection();
+        });
+        "
+		},
+		{
+			"placeholder": "{{Bulk_Store_Total_Count_Here}}",
+			"condition": "{{Has_Bulk_Actions_Here}} == true",
+			"content": "_totalCount = result.totalCount;"
+		},
+		{
+			"placeholder": "{{Card_Id_Display_Here}}",
+			"condition": "{{Primary_Key_Here}} == Guid",
+			"content": ""
+		},
+		{
+			"placeholder": "{{Card_Id_Display_Here}}",
+			"condition": "true",
+			"content": "'<div class=\"fw-bold fs-5\">#' + record.id + '</div>' +"
+		}
+	]
+}

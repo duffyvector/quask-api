@@ -1,0 +1,504 @@
+# SwitchNode: Visual Flow Guide
+
+## Your Question Answered ?
+
+**"If a user answers a question that are you interested in Windows, Doors, Siding, etc, each answer follows a path?"**
+
+Yes! The **SwitchNode** does exactly this. Here's how:
+
+---
+
+## Simple Flow Diagram
+
+```
+???????????????????????????
+?  MessageNode            ?
+?  "Welcome to support!"  ?
+???????????????????????????
+             ?
+???????????????????????????
+?  InputNode              ?
+?  "What product?"        ?
+?  variableName: product  ?
+?  ???????????????????    ?
+?  ? Windows         ???????? User selects "Windows"
+?  ? Doors           ?    ?
+?  ? Siding          ?    ?
+?  ???????????????????    ?
+?  switchNodeId:          ?
+?  "product-router"       ?
+???????????????????????????
+             ?
+             ? (productType = "Windows")
+             ?
+?????????????????????????????????
+?  SwitchNode ???? THE KEY NODE ?
+?  variableName: product        ?
+?  matchType: exact             ?
+?  ????????????????????????     ?
+?  ? routes:              ?     ?
+?  ?  Windows   ? win-id  ??????????
+?  ?  Doors     ? door-id ???      ?
+?  ?  Siding    ? sid-id  ? ?      ?
+?  ?  default   ? error   ? ?      ?
+?  ???????????????????????? ?      ?
+????????????????????????????? ?     ?
+             ?                ?     ?
+   ????????????????????????????     ?
+   ?         ?        ?              ?
+   ?         ?        ?              ?
+????????  ????????  ????????  ????????????
+?  WIN ?  ?DOORS ?  ? SID  ?  ?  ERROR   ?
+?      ?  ?      ?  ?      ?  ?          ?
+?Win   ?  ?Door  ?  ?Sid   ?  ? Unknown  ?
+?spec  ?  ?spec  ?  ?spec  ?  ? product  ?
+????????  ????????  ????????  ????????????
+```
+
+---
+
+## Complete Window Support Example
+
+### Flow Diagram
+
+```
+START
+  ?
+  ??? [Welcome Message] 
+  ?    "Welcome to Window Support!"
+  ?
+  ??? [InputNode: Product]
+  ?    "What product? Windows|Doors|Skylights|Quote"
+  ?
+  ??? [SwitchNode: product-router]
+  ?    switch(productType)
+  ?
+  ?????????????????????????????????????????????????????
+  ?             ?              ?            ?         ?
+  Windows     Doors        Skylights    Get Quote   ERROR
+  ?             ?              ?            ?         ?
+  ?             ?              ?            ?         ?
+  ?             ?              ?            ?         ?
+???????????????????????????????????????????????????????????
+? [Message]: Windows info              [Message]: Doors   ?
+? [InputNode]: Window issue            [InputNode]: ...   ?
+? [SwitchNode]: Issue router           [ActionNode]       ?
+?   ?? Cracked Glass                                      ?
+?   ?? Water Leak                                        ?
+?   ?? Won't Open                                        ?
+?   ?? Foggy                                             ?
+?   ?? Quote Request                                     ?
+?      ?                                                  ?
+?      ?                                                  ?
+?   [InputNode]: Urgency                                 ?
+?   [SwitchNode]: Urgency router                         ?
+?      ?                                                  ?
+?      ?? Emergency ?? [Confirmation] ?? [ActionNode]   ?
+?      ?? Urgent    ?? [Message]      ?? [ActionNode]   ?
+?      ?? Standard  ?? [Message]      ?? [ActionNode]   ?
+?                                                         ?
+?   [InputNode]: Contact info                            ?
+?   [ActionNode]: Create service request                 ?
+?                                                         ?
+?   [EndNode]: Success                                   ?
+???????????????????????????????????????????????????????????
+```
+
+---
+
+## The Magic: SwitchNode Explained
+
+### It's Just a Case Statement
+
+```python
+# This is what happens internally:
+
+def evaluate_switch_node(switch_node, context):
+    """Evaluate a switch node and return the next node ID"""
+    
+    value = context[switch_node.variableName]  # Get user's answer
+    
+    for route_key, next_node_id in switch_node.routes.items():
+        is_match = compare(value, route_key, switch_node.matchType)
+        
+        if is_match:
+            return next_node_id  # Go to this node
+    
+    return switch_node.defaultNodeId  # Fallback if no match
+
+
+# For your example:
+switch = {
+    "variableName": "productType",
+    "routes": {
+        "Windows": "windows-path",
+        "Doors": "doors-path", 
+        "Skylights": "skylights-path"
+    },
+    "defaultNodeId": "error-path"
+}
+
+# When user selects "Windows":
+context = {"productType": "Windows"}
+next_node = evaluate_switch_node(switch, context)
+# Result: "windows-path"
+```
+
+---
+
+## Node Types Cheat Sheet
+
+### 1?? MessageNode
+```
+????????????????????
+?  MESSAGE NODE    ?
+????????????????????
+? "Show text"      ?
+? nextNodeId: X    ?
+????????????????????
+```
+**Use:** Display info, greetings, explanations
+
+### 2?? InputNode
+```
+????????????????????
+?  INPUT NODE      ?
+????????????????????
+? Q: "Your name?"  ?
+? Store: name      ?
+? Type: text|select?
+? switchNodeId: X  ?
+????????????????????
+```
+**Use:** Ask questions, collect data
+
+### 3?? SwitchNode ? (Your Question!)
+```
+????????????????????
+?  SWITCH NODE     ?
+????????????????????
+? Var: productType ?
+? Windows ? A      ?
+? Doors ? B        ?
+? default ? C      ?
+????????????????????
+```
+**Use:** Route based on previous answer
+
+### 4?? ConfirmationNode
+```
+????????????????????
+?  CONFIRMATION    ?
+????????????????????
+? "Are you sure?"  ?
+? YES ? nodeA      ?
+? NO ? nodeB       ?
+????????????????????
+```
+**Use:** Get approval before action
+
+### 5?? ActionNode
+```
+????????????????????
+?  ACTION NODE     ?
+????????????????????
+? Type: webhook    ?
+? Config: {...}    ?
+? Success ? A      ?
+? Error ? B        ?
+????????????????????
+```
+**Use:** Execute API, create records
+
+### 6?? EndNode
+```
+????????????????????
+?  END NODE        ?
+????????????????????
+? "Thanks! Done."  ?
+? Status: success  ?
+????????????????????
+```
+**Use:** Finish flow gracefully
+
+---
+
+## Real User Journey: Windows Path
+
+```
+USER                              SYSTEM
+????????????????????????????????????????????????????
+
+                            [MessageNode]
+                            "Welcome!"
+                            ?
+Sees: "Welcome to 
+       Window Support!"
+                            [InputNode]
+                            Q: "What product?"
+                            ?
+Sees dropdown:
+- Windows
+- Doors
+- Skylights
+                            
+Clicks: "Windows"
+                            [SwitchNode]
+                            Evaluates: productType="Windows"
+                            Routes to: "windows-path-message"
+                            ?
+Sees: "Great! You're 
+      interested in Windows"
+                            [MessageNode]
+                            "windows-path-message"
+                            ?
+                            [InputNode]
+                            Q: "What's your issue?"
+                            ?
+Sees dropdown:
+- Cracked Glass
+- Water Leak
+- Won't Open
+- Foggy
+                            
+Clicks: "Water Leak"
+                            [SwitchNode]
+                            Evaluates: windowIssue="Water Leak"
+                            Routes to: "urgency-question"
+                            ?
+Sees: "How urgent?"
+                            [InputNode]
+                            Q: "Urgency?"
+                            ?
+Sees dropdown:
+- Emergency (Today)
+- Urgent (This Week)
+- Standard (This Month)
+                            
+Clicks: "Emergency"
+                            [SwitchNode]
+                            Evaluates: urgency="Emergency"
+                            Routes to: "emergency-confirmation"
+                            ?
+Sees: "Emergency service
+      has extra fees.
+      Confirm?"                 [ConfirmationNode]
+                            Q: "Really emergency?"
+                            ?
+Clicks: "Yes, Emergency"
+                            [ActionNode]
+                            Creates service request
+                            Sends webhook
+                            ?
+Sees: "? Service request
+      submitted!
+      
+      We'll call you at
+      [their phone]"            [EndNode]
+                            "completion-message"
+                            ?
+                            FLOW COMPLETE ?
+```
+
+---
+
+## Key Insights
+
+### Why SwitchNode is Better
+
+| Feature | Old (Field Triggers) | New (SwitchNode) |
+|---------|----------------------|-----------------|
+| **Clarity** | Confusing priority system | Clear case/switch |
+| **Structure** | Fields mixed with routing | Separated concerns |
+| **Visual** | Hard to diagram | Easy to diagram |
+| **Debugging** | Path evaluation unclear | Obvious routing |
+| **Extension** | Add triggers complexity | Add route key |
+| **Performance** | Priority-based search | O(1) dict lookup |
+
+### When to Use Each Node
+
+```
+MessageNode
+?? Start of flow (greeting)
+?? End of flow (thank you)
+?? Between steps (context)
+?? Self-service tips
+
+InputNode
+?? Collect one piece of data
+?? Ask single question
+?? Store in variable
+
+SwitchNode
+?? Branch based on InputNode answer
+?? Route to different paths
+?? Create decision tree
+?? Handle multiple outcomes
+
+ConfirmationNode
+?? Destructive actions (cancel, delete)
+?? Major decisions (purchase, upgrade)
+?? Require explicit approval
+?? Insurance against mistakes
+
+ActionNode
+?? Call external API
+?? Create database record
+?? Send email/SMS
+?? Execute custom logic
+
+EndNode
+?? Show final message
+?? Mark flow complete
+?? Return collected data
+?? Log exit status
+```
+
+---
+
+## JSON Configuration Comparison
+
+### The Question
+```
+"Are you interested in Windows, Doors, or Skylights?"
+```
+
+### OLD WAY (Confusing)
+```json
+{
+  "type": "fieldCollection",
+  "fields": [{
+    "fieldName": "productType",
+    "options": ["Windows", "Doors", "Skylights"]
+  }],
+  "completionTriggerFields": [
+    {
+      "fieldName": "productType",
+      "triggerValues": ["Windows"],
+      "routeTo": "windowsPath",
+      "priority": 1
+    },
+    {
+      "fieldName": "productType",
+      "triggerValues": ["Doors"],
+      "routeTo": "doorsPath",
+      "priority": 2
+    },
+    {
+      "fieldName": "productType",
+      "triggerValues": ["Skylights"],
+      "routeTo": "skylightsPath",
+      "priority": 3
+    }
+  ]
+}
+```
+
+**Problems:**
+- ? Mixing input collection with routing
+- ? Triggers look like separate decisions
+- ? Priority-based instead of route-based
+- ? Hard to visualize flow
+
+### NEW WAY (Clear)
+```json
+{
+  "id": "product-question",
+  "type": "input",
+  "prompt": "What product?",
+  "fieldType": "select",
+  "variableName": "productType",
+  "options": ["Windows", "Doors", "Skylights"],
+  "switchNodeId": "product-router"
+},
+{
+  "id": "product-router",
+  "type": "switch",
+  "variableName": "productType",
+  "routes": {
+    "Windows": "windows-path",
+    "Doors": "doors-path",
+    "Skylights": "skylights-path"
+  },
+  "defaultNodeId": "error-message"
+}
+```
+
+**Benefits:**
+- ? Clear separation: InputNode asks, SwitchNode routes
+- ? Routes are explicit and obvious
+- ? No confusing priority system
+- ? Easy to visualize and diagram
+- ? Natural code/flowchart mapping
+
+---
+
+## Build Status
+
+? **GuidedFlowNodeDtos.cs** - Created with all node types  
+? **WINDOW_SUPPORT_GUIDED_FLOW_EXAMPLE.json** - Complete example  
+? **Build** - Successful  
+
+---
+
+## Next: The Executor
+
+To make this work, we need to create:
+
+```csharp
+public class GuidedFlowExecutor : IGuidedFlowExecutor
+{
+    // Load flow definition from JSON
+    public async Task LoadFlowAsync(string flowJson)
+    
+    // Execute current node
+    public async Task ExecuteNodeAsync(string nodeId)
+    
+    // Handle user input
+    public async Task ProcessUserInputAsync(string userInput)
+    
+    // Special: Handle SwitchNode routing
+    private async Task EvaluateSwitchNodeAsync(SwitchNodeDto switchNode)
+    {
+        var variableValue = context[switchNode.VariableName];
+        var nextNodeId = EvaluateSwitch(variableValue, switchNode);
+        await ExecuteNodeAsync(nextNodeId);
+    }
+    
+    // Handle all node types
+    private async Task<string> EvaluateSwitch(object value, SwitchNodeDto switchNode)
+    {
+        // Check each route
+        foreach (var route in switchNode.Routes)
+        {
+            if (Match(value, route.Key, switchNode))
+                return route.Value;  // Return node ID
+        }
+        return switchNode.DefaultNodeId;
+    }
+}
+```
+
+---
+
+## Summary
+
+? **Your Question:** "Multi-answer question where each choice follows a case statement?"
+
+? **Answer:** YES - use **SwitchNode + InputNode**
+
+? **How:**
+1. InputNode collects user's choice
+2. Stores in variable (e.g., productType)
+3. SwitchNode evaluates variable
+4. Routes to different node based on value
+5. Each path continues independently
+
+? **Example:** Windows/Doors/Skylights selection at start of flow
+
+? **Better than old model:** Clearer, more visual, easier to maintain
+
+? **Ready to implement:** Node types defined, example flow provided
+
+**Next step:** Implement GuidedFlowExecutor to evaluate and navigate flows! ??
+

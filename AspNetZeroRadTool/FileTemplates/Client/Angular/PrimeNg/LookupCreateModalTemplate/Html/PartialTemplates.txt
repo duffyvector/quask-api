@@ -1,0 +1,137 @@
+{
+  "propertyTemplates": [
+    {
+      "placeholder": "{{Property_Looped_Template_Here}}",
+      "condition": "{{Property_CreateOrEdit_Here}} == true",
+      "templates": [
+        {
+          "type": "enum",
+          "content": "
+                            <div class=\"my-3\">
+                                <label class=\"form-label\" for=\"{{Entity_Name_Here}}_{{Property_Name_Here}}\">{{l(\"{{Property_Name_Here}}\")}}</label>
+                                <select class=\"form-select\" #{{Entity_Name_Here}}_{{Property_Name_Here}}=\"ngModel\" name=\"{{Property_Name_Here}}\" id=\"{{Entity_Name_Here}}_{{Property_Name_Here}}\" [(ngModel)]=\"{{entity_Name_Here}}.{{property_Name_Here}}\" {{Required}}>
+{{Enum_Option_Looped_Template_Here}}
+                                </select>
+                                <validation-messages [formCtrl]=\"{{Entity_Name_Here}}_{{Property_Name_Here}}\"></validation-messages>
+                            </div>
+                "
+        },
+        {
+          "type": "numeric",
+          "content": "
+                            <div class=\"my-5\">
+                                <label class=\"form-label\" for=\"{{Entity_Name_Here}}_{{Property_Name_Here}}\">{{l(\"{{Property_Name_Here}}\")}}</label>
+                                <input type=\"number\" #{{Entity_Name_Here}}_{{Property_Name_Here}}=\"ngModel\" id=\"{{Entity_Name_Here}}_{{Property_Name_Here}}\" class=\"form-control\" [(ngModel)]=\"{{entity_Name_Here}}.{{property_Name_Here}}\" name=\"{{Property_Name_Here}}\" {{MinValue}} {{MaxValue}} {{Required}} {{Decimal_Precision}}/>
+                                <validation-messages [formCtrl]=\"{{Entity_Name_Here}}_{{Property_Name_Here}}\"></validation-messages>
+                            </div>
+                "
+        },
+        {
+          "type": "bool",
+          "content": "
+                            <br/>
+                            <label class=\"form-check form-check-custom form-check-solid\">
+                                <input
+                                    id=\"{{Entity_Name_Here}}_{{Property_Name_Here}}\"
+                                    #{{Entity_Name_Here}}_{{Property_Name_Here}}=\"ngModel\"
+                                    name=\"{{Property_Name_Here}}\"
+                                    [(ngModel)]=\"{{entity_Name_Here}}.{{property_Name_Here}}\"
+                                    type=\"checkbox\"
+                                    class=\"form-check-input\"
+                                />
+                                <span class=\"form-check-label\">
+                                    {{l(\"{{Property_Name_Here}}\")}}
+                                </span>
+                            </label>
+                            <validation-messages [formCtrl]=\"{{Entity_Name_Here}}_{{Property_Name_Here}}\"></validation-messages>
+                "
+        },
+        {
+          "type": "DateTime",
+          "content": "
+                            <div class=\"my-3\">
+                                <label class=\"form-label\" for=\"{{Entity_Name_Here}}_{{Property_Name_Here}}\">{{l(\"{{Property_Name_Here}}\")}}</label>
+                                {{AbpDateTimePicker_Here}}
+                                <validation-messages [formCtrl]=\"{{Entity_Name_Here}}_{{Property_Name_Here}}\"></validation-messages>
+                            </div>
+                "
+        },
+        {
+          "type": "file",
+          "content": ""
+        },
+        {
+          "type": "default",
+          "content": "
+                            <div class=\"my-3\">
+                                <label class=\"form-label\" for=\"{{Entity_Name_Here}}_{{Property_Name_Here}}\">{{l(\"{{Property_Name_Here}}\")}}{{Required_Symbol}}</label>
+                                <input type=\"text\" #{{Entity_Name_Here}}_{{Property_Name_Here}}=\"ngModel\" id=\"{{Entity_Name_Here}}_{{Property_Name_Here}}\" class=\"form-control\" [(ngModel)]=\"{{entity_Name_Here}}.{{property_Name_Here}}\" name=\"{{Property_Name_Here}}\" {{Regex}} {{MinLengthHere}} {{MaxLengthHere}} {{Required}}/>
+                                <validation-messages [formCtrl]=\"{{Entity_Name_Here}}_{{Property_Name_Here}}\"></validation-messages>
+                            </div>
+                "
+        }
+      ]
+    }
+  ],
+  "enumTemplates": [
+    {
+      "placeholder": "{{Enum_Option_Looped_Template_Here}}",
+      "content": "                                    <option value=\"{{Enum_Property_Value_Here}}\">{{l('{{Enum_Property_Name_Here}}')}}</option>
+"
+    }
+  ],
+  "conditionalTemplates": [
+    {
+      "placeholder": "{{Required}}",
+      "condition": "{{Property_Required_Here}} == true",
+      "content": " required"
+    },
+    {
+      "placeholder": "{{Required_Symbol}}",
+      "condition": "{{Property_Required_Here}} == true",
+      "content": " *"
+    },
+    {
+      "placeholder": "{{Regex}}",
+      "condition": "{{Property_Regex_Here}} != ''",
+      "content": " pattern=\"{{Property_Regex_Here}}\""
+    },
+    {
+      "placeholder": "{{MaxLengthHere}}",
+      "condition": "{{Property_MaxLength_Here}} > -1",
+      "content": " maxlength=\"{{Property_MaxLength_Here}}\""
+    },
+    {
+      "placeholder": "{{MinLengthHere}}",
+      "condition": "{{Property_MinLength_Here}} > -1",
+      "content": " minlength=\"{{Property_MinLength_Here}}\""
+    },
+    {
+      "placeholder": "{{MaxValue}}",
+      "condition": "{{Property_Is_Range_Set_Here}} == true",
+      "content": " max=\"{{Property_RangeMax_Here}}\""
+    },
+    {
+      "placeholder": "{{MinValue}}",
+      "condition": "{{Property_Is_Range_Set_Here}} == true",
+      "content": " min=\"{{Property_RangeMin_Here}}\""
+    },
+    {
+      "placeholder": "{{Decimal_Precision}}",
+      "condition": "{{Property_Has_Decimal_Precision_Here}} == true",
+      "content": " step=\"{{Property_Decimal_Precision_Here}}\" "
+    },
+    {
+      "placeholder": "{{AbpDateTimePicker_Here}}",
+      "content": "
+                         <abp-datetime-picker
+                             #{{Entity_Name_Here}}_{{Property_Name_Here}}=\"ngModel\"
+                             [(ngModel)]=\"{{entity_Name_Here}}.{{property_Name_Here}}\"
+                             id=\"{{Entity_Name_Here}}_{{Property_Name_Here}}\"
+                             name=\"{{Entity_Name_Here}}_{{Property_Name_Here}}\"
+                             {{Required}}
+                         ></abp-datetime-picker>
+                        "
+    }
+  ]
+}

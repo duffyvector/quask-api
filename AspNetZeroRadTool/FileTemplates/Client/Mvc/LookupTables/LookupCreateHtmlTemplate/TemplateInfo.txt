@@ -1,0 +1,7 @@
+{
+	"path" : "{{Namespace_Here}}.Web.Mvc\\Areas\\{{App_Area_Name_Here}}\\Views\\{{Entity_Name_Plural_Here}}\\_{{Entity_Name_Here}}{{NP_Foreign_Entity_Name_Here}}LookupCreateModal.cshtml",
+	"condition": "{{Is_Master_Detail_Page_Child_Here}} == false",
+	"viewType": "LookupTable",
+	"foreach": "navigationProperty",
+	"useForeignEntityAsContext": true
+}

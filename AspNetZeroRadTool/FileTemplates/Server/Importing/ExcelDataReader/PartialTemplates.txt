@@ -1,0 +1,166 @@
+{
+"propertyTemplates":[
+		{
+			"placeholder" : "{{Get_Excel_Columns_Here}}",
+			"templates" : [
+					{
+						"type" : "long",
+						"content" : "{{entity_Name_Here}}.{{Property_Name_Here}} = Convert.ToInt64({{GetValueFromRowOrNull_Here}}(row,  nameof({{entity_Name_Here}}.{{Property_Name_Here}})));
+						"
+					},
+					{
+						"type" : "int",
+						"content" : "{{entity_Name_Here}}.{{Property_Name_Here}} = Convert.ToInt32({{GetValueFromRowOrNull_Here}}(row,  nameof({{entity_Name_Here}}.{{Property_Name_Here}})));
+						"
+					},
+					{
+						"type" : "short",
+						"content" : "{{entity_Name_Here}}.{{Property_Name_Here}} = Convert.ToInt16({{GetValueFromRowOrNull_Here}}(row,  nameof({{entity_Name_Here}}.{{Property_Name_Here}})));
+						"
+					},
+					{
+						"type" : "byte",
+						"content" : "{{entity_Name_Here}}.{{Property_Name_Here}} = Convert.ToByte({{GetValueFromRowOrNull_Here}}(row,  nameof({{entity_Name_Here}}.{{Property_Name_Here}})));
+						"
+					},
+					{
+						"type" : "double",
+						"content" : "{{entity_Name_Here}}.{{Property_Name_Here}} = Convert.ToDouble({{GetValueFromRowOrNull_Here}}(row,  nameof({{entity_Name_Here}}.{{Property_Name_Here}})));
+						"
+					},
+					{
+						"type" : "decimal",
+						"content" : "{{entity_Name_Here}}.{{Property_Name_Here}} = Convert.ToDecimal({{GetValueFromRowOrNull_Here}}(row,  nameof({{entity_Name_Here}}.{{Property_Name_Here}})));
+						"
+					},
+					{
+						"type" : "bool",
+						"content" : "{{entity_Name_Here}}.{{Property_Name_Here}} = Convert.ToBoolean({{GetValueFromRowOrNull_Here}}(row,  nameof({{entity_Name_Here}}.{{Property_Name_Here}})));
+						"
+					},
+					{
+						"type" : "DateTime",
+						"content" : "{{entity_Name_Here}}.{{Property_Name_Here}} = Convert.ToDateTime({{GetValueFromRowOrNull_Here}}(row,  nameof({{entity_Name_Here}}.{{Property_Name_Here}})));
+						"
+					},
+					{
+						"type" : "string",
+						"content" : "{{entity_Name_Here}}.{{Property_Name_Here}} = {{GetValueFromRowOrNull_Here}}(row,  nameof({{entity_Name_Here}}.{{Property_Name_Here}}));
+						"
+					},
+					{
+						"type" : "jsonObject",
+						"content" : "{{entity_Name_Here}}.{{Property_Name_Here}} = GetOptionalValueFromRowOrNull<string>(row,  nameof({{entity_Name_Here}}.{{Property_Name_Here}}));
+						"
+					},
+					{
+						"type" : "jsonClass",
+						"content" : "{{entity_Name_Here}}.{{Property_Name_Here}} = GetOptionalValueFromRowOrNull<string>(row,  nameof({{entity_Name_Here}}.{{Property_Name_Here}}));
+						"
+					},
+					{
+						"type" : "listPrimitive",
+						"content" : "{{entity_Name_Here}}.{{Property_Name_Here}} = GetOptionalValueFromRowOrNull<string>(row,  nameof({{entity_Name_Here}}.{{Property_Name_Here}}));
+						"
+					},
+					{
+						"type" : "file",
+						"content" : ""
+					}
+				]
+		},
+	],
+"navigationPropertyTemplates":[
+                {
+                    "placeholder" : "{{NP_Using_Looped_Template_Here}}",
+                    "preventDuplicate":true,
+                    "templates" : [
+                            {
+                            "relation" : "single",
+                            "content" : "using {{NP_Namespace_Here}};
+            "
+                            },
+                            {
+                            "relation" : "multi",
+                            "content" : "using {{NP_Namespace_Here}};
+            "
+                            },
+                            {
+                            "relation" : "single",
+                            "viewType": "Dropdown",
+                            "preventDuplicate":true,
+                            "content" : "using {{NP_Namespace_Here}};
+            "
+                            },
+                        ]
+                },
+                {
+                    "placeholder" : "{{NP_Get_Excel_Columns_Here}}",
+                    "templates" : [
+                        {
+                            "relation" : "single",
+                            "content" : "{{entity_Name_Here}}.{{NP_Name_Here}} =  ConvertToRequiredPrimaryKey<{{NP_Id_Type_Here}}>({{GetValueFromRowOrNull_Here}}(row,  nameof({{entity_Name_Here}}.{{NP_Name_Here}})));
+                            "
+                        },
+                    ]
+                },
+	],
+	"enumTemplates":[
+    		{
+    			"placeholder" : "{{Enum_Using_Looped_Template_Here}}",
+    			"preventDuplicate":true,
+    			"content" : "using {{Enum_Namespace_Here}};
+    "
+    		}
+    	],
+	"conditionalTemplates":[
+            {
+                "placeholder": "{{Create_Excel_Package_Here}}",
+                "condition": "",
+                "content": "await CreateExcelPackageAsync"
+            },
+            {
+                "placeholder": "{{Threading_Tasks_Namespace_Here}}",
+                "condition": "",
+                "content": "using System.Threading.Tasks;"
+            },
+            {
+                "placeholder": "{{Return_Type_Here}}",
+                "condition": "",
+                "content": "async Task<FileDto>"
+            },
+            {
+                "placeholder": "{{GetEntitiesFromExcel_Here}}",
+                "condition": "",
+                "content": "public async Task<List<Import{{Entity_Name_Here}}Dto>> GetEntitiesFromExcel(byte[] fileBytes)
+                                    {
+                                        return await ProcessExcelFile(fileBytes, ProcessExcelRow);
+                                    }"
+            },
+            {
+                "placeholder": "{{GetValueFromRowOrNull_Here}}",
+                "condition": "{{Property_Required_Here}} == true",
+                "content": "GetRequiredValueFromRowOrNull"
+            },
+            {
+                "placeholder": "{{GetValueFromRowOrNull_Here}}",
+                "condition": "{{Property_Required_Here}} == false",
+                "content": "GetOptionalValueFromRowOrNull<{{Property_Type_Here}}>"
+            },
+            {
+                "placeholder": "{{GetValueFromRowOrNull_Here}}",
+                "condition": "{{NP_IsNullable_Here}} == true",
+                "content": "GetRequiredValueFromRowOrNull"
+            },
+            {
+                "placeholder": "{{GetValueFromRowOrNull_Here}}",
+                "condition": "{{NP_IsNullable_Here}} == false",
+                "content": "GetOptionalValueFromRowOrNull<{{NP_Id_Type_Here}}>"
+            },
+            {
+                "placeholder": "{{MiniExcel_Base_Here}}",
+                "condition": "",
+                "content": "MiniExcelExcelImporterBase<Import{{Entity_Name_Here}}Dto>(localizationManager),"
+            },
+	]
+}

@@ -1,0 +1,95 @@
+using System;
+using System.Globalization;
+using System.Linq;
+using Abp.Mapperly;
+using {{Namespace_Here}}.{{Namespace_Relative_Full_Here}};
+using {{Namespace_Here}}.{{Namespace_Relative_Full_Here}}.Dtos;
+using Riok.Mapperly.Abstractions;
+
+namespace {{Namespace_Here}}.Mappers;
+
+[Mapper]
+public partial class CreateOrEdit{{Entity_Name_Here}}DtoTo{{Entity_Name_Here}}Mapper : MapperBase<CreateOrEdit{{Entity_Name_Here}}Dto, {{Entity_Name_Here}}>
+{
+    public override partial {{Entity_Name_Here}} Map(CreateOrEdit{{Entity_Name_Here}}Dto source);
+    public override partial void Map(CreateOrEdit{{Entity_Name_Here}}Dto source, {{Entity_Name_Here}} destination);
+}
+
+[Mapper]
+public partial class {{Entity_Name_Here}}ToCreateOrEdit{{Entity_Name_Here}}DtoMapper : MapperBase<{{Entity_Name_Here}}, CreateOrEdit{{Entity_Name_Here}}Dto>
+{
+    public override partial CreateOrEdit{{Entity_Name_Here}}Dto Map({{Entity_Name_Here}} source);
+    public override partial void Map({{Entity_Name_Here}} source, CreateOrEdit{{Entity_Name_Here}}Dto destination);
+}
+
+[Mapper]
+public partial class {{Entity_Name_Here}}To{{Entity_Name_Here}}DtoMapper : MapperBase<{{Entity_Name_Here}}, {{Entity_Name_Here}}Dto>
+{
+    // Mapperly fills in these private partial methods with the auto-generated property mapping.
+    private partial {{Entity_Name_Here}}Dto MapInternal({{Entity_Name_Here}} source);
+    private partial void MapInternal({{Entity_Name_Here}} source, {{Entity_Name_Here}}Dto destination);
+
+    [UserMapping(Default = true)]
+    public override {{Entity_Name_Here}}Dto Map({{Entity_Name_Here}} source)
+    {
+        var destination = MapInternal(source);
+        ApplyMultiLingualProperties(source, destination);
+        return destination;
+    }
+
+    public override void Map({{Entity_Name_Here}} source, {{Entity_Name_Here}}Dto destination)
+    {
+        MapInternal(source, destination);
+        ApplyMultiLingualProperties(source, destination);
+    }
+
+    private static void ApplyMultiLingualProperties({{Entity_Name_Here}} source, {{Entity_Name_Here}}Dto destination)
+    {
+        if (source.Translations == null || source.Translations.Count == 0)
+        {
+            return;
+        }
+
+        var currentCulture = CultureInfo.CurrentUICulture;
+        var translation = source.Translations.FirstOrDefault(t => t.Language == currentCulture.Name);
+
+        if (translation == null)
+        {
+            var parent = currentCulture.Parent;
+            var depth = 0;
+            while (parent != null && !string.IsNullOrEmpty(parent.Name) && depth < 5)
+            {
+                translation = source.Translations.FirstOrDefault(t => string.Equals(t.Language, parent.Name, StringComparison.OrdinalIgnoreCase));
+                if (translation != null) break;
+                parent = parent.Parent;
+                depth++;
+            }
+        }
+
+        if (translation == null)
+        {
+            translation = source.Translations.FirstOrDefault();
+        }
+
+        if (translation == null)
+        {
+            return;
+        }
+
+{{MultiLingual_Property_Copy_Here}}
+    }
+}
+
+[Mapper]
+public partial class CreateOrEdit{{Entity_Name_Here}}TranslationDtoTo{{Entity_Name_Here}}TranslationMapper : MapperBase<CreateOrEdit{{Entity_Name_Here}}TranslationDto, {{Entity_Name_Here}}Translation>
+{
+    public override partial {{Entity_Name_Here}}Translation Map(CreateOrEdit{{Entity_Name_Here}}TranslationDto source);
+    public override partial void Map(CreateOrEdit{{Entity_Name_Here}}TranslationDto source, {{Entity_Name_Here}}Translation destination);
+}
+
+[Mapper]
+public partial class {{Entity_Name_Here}}TranslationToCreateOrEdit{{Entity_Name_Here}}TranslationDtoMapper : MapperBase<{{Entity_Name_Here}}Translation, CreateOrEdit{{Entity_Name_Here}}TranslationDto>
+{
+    public override partial CreateOrEdit{{Entity_Name_Here}}TranslationDto Map({{Entity_Name_Here}}Translation source);
+    public override partial void Map({{Entity_Name_Here}}Translation source, CreateOrEdit{{Entity_Name_Here}}TranslationDto destination);
+}

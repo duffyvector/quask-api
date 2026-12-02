@@ -1,0 +1,190 @@
+# ? Header & Footer - Quick Reference
+
+## What Happens
+
+```
+Dataset.ReportHeader: "Report for {{Store}}"
+Dataset.ReportFooter: "Confidential - {{Region}}"
+ContextArray: {"Store":"ABC","Region":"East"}
+
+?
+
+Generated PDF:
+??????????????????????????????????????
+? Report for ABC                     ? ? Header with context
+??????????????????????????????????????
+? [AI-generated report content]      ?
+??????????????????????????????????????
+? Confidential - East                ? ? Footer with context
+??????????????????????????????????????
+```
+
+---
+
+## In Your Dataset
+
+### ReportHeader Field
+```html
+<h1>{{StoreName}} Report</h1>
+<p>Period: {{Year}}</p>
+```
+
+### ReportFooter Field
+```html
+<p>Region: {{Region}}</p>
+<p>Prepared by: {{Manager}}</p>
+```
+
+### ContextArrayJson in Swagger
+```json
+{
+  "StoreName": "Window World",
+  "Year": "2025",
+  "Region": "Mid-Atlantic",
+  "Manager": "John Smith"
+}
+```
+
+---
+
+## Result in PDF
+
+```
+???????????????????????????????????????????
+? Window World Report                  ?  ? Substituted header
+? Period: 2025                         ?
+???????????????????????????????????????????
+? [AI-generated report]                ?
+???????????????????????????????????????????
+? Region: Mid-Atlantic                 ?  ? Substituted footer
+? Prepared by: John Smith              ?
+???????????????????????????????????????????
+```
+
+---
+
+## Code Flow
+
+```
+GenerateReportAsync()
+  ?
+AI generates report
+  ?
+WrapReportWithHeaderAndFooter()
+  ?? Get dataset.ReportHeader
+  ?? Get dataset.ReportFooter
+  ?? Merge context into header
+  ?? Merge context into footer
+  ?? Wrap in styled HTML divs
+  ?? Return wrapped HTML
+  ?
+ConvertHtmlToPdfAsync()
+  ?? Converts wrapped HTML to PDF
+  ?
+EmailReportAsync()
+  ?? Emails PDF with header/footer
+```
+
+---
+
+## Styling (Automatic)
+
+Header has:
+- Bottom border: 2px solid #333
+- Padding: 20px
+- Margin-bottom: 20px
+
+Footer has:
+- Top border: 2px solid #333
+- Padding: 20px
+- Margin-top: 20px
+- Centered text
+- Smaller font (0.9em)
+- Gray color (#666)
+
+---
+
+## Examples
+
+### Example 1: Simple
+```
+ReportHeader: "Monthly Report - {{Month}} {{Year}}"
+ReportFooter: "Confidential"
+```
+
+### Example 2: Professional
+```
+ReportHeader:
+<h2>{{CompanyName}} Performance Report</h2>
+<p>{{Month}} {{Year}} | Region: {{Region}}</p>
+
+ReportFooter:
+<hr>
+<p><strong>Prepared for:</strong> {{Manager}}</p>
+<p>{{CompanyName}} © 2025</p>
+```
+
+### Example 3: Your Data
+```
+ReportHeader:
+<h1>{{Store}} Sales Report</h1>
+<p>Comparing {{CurrentYear}} vs {{PreviousYear}}</p>
+
+ReportFooter:
+<p>{{Region}} Region Analysis</p>
+<p>Generated: {{GenerationDate}}</p>
+```
+
+---
+
+## Context Variables
+
+Use any variables you send in ContextArrayJson:
+
+```
+ContextArrayJson:
+{
+  "Store": "Window World",
+  "Year": "2025",
+  "Manager": "John",
+  "Region": "Mid-Atlantic"
+}
+
+Then in header/footer:
+{{Store}}     ? Window World
+{{Year}}      ? 2025
+{{Manager}}   ? John
+{{Region}}    ? Mid-Atlantic
+```
+
+---
+
+## Testing
+
+1. Create Dataset with header/footer
+2. Test without context ? Header/footer shows as-is
+3. Test with context ? {{Variables}} replaced
+4. Check PDF ? Header and footer visible with styling
+
+---
+
+## If No Header/Footer Configured
+
+- Report still generates normally
+- No header/footer appears in PDF
+- No error - gracefully skipped
+
+---
+
+## Logs
+
+```
+INFO: Step 5: Wrapping report with header and footer...
+INFO: Merged X context variables into report header
+INFO: Merged X context variables into report footer
+INFO: Report successfully wrapped with header and footer
+```
+
+---
+
+**Header and footer integration complete!** ?

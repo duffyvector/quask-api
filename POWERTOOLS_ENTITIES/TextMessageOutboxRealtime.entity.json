@@ -1,0 +1,139 @@
+{
+  "EntityName": "TextMessageOutboxRealtime",
+  "EntityNamePlural": "TextMessageOutboxRealtime",
+  "TableName": "TextMessageOutbox_Realtime",
+  "Namespace": "vectorapp.TextMessaging",
+  "DbContextName": "vectorappDbContext",
+  "CreateUserFriendlyUrl": false,
+  "GenerateAppService": true,
+  "GenerateApplicationDtoClasses": true,
+  "GenerateApplicationServiceInterfaceAndClass": true,
+  "GenerateApplicationServiceAsyncMethods": true,
+  "GenerateRepository": true,
+  "GeneratePermissions": false,
+  "GenerateTestClass": true,
+  "GenerateController": false,
+  "GenerateAngularComponent": false,
+  "GenerateMvcController": false,
+  "GenerateMvcView": false,
+  "Enum": false,
+  "EnumValue": null,
+  "BaseClass": "FullAuditedEntity",
+  "AuthorizationProvider": "vectorapp",
+  "ModuleName": "TextMessaging",
+  "Properties": [
+    {
+      "Name": "TenantId",
+      "Type": "int",
+      "IsNullable": true,
+      "DisplayAttribute": "Tenant",
+      "Description": "Tenant ID - ensures tenant isolation"
+    },
+    {
+      "Name": "PhoneNumber",
+      "Type": "string",
+      "IsNullable": false,
+      "MaxLength": 20,
+      "IsRequired": true,
+      "DisplayAttribute": "Phone Number",
+      "Description": "Destination phone number (E.164 format)"
+    },
+    {
+      "Name": "MessageBody",
+      "Type": "string",
+      "IsNullable": false,
+      "MaxLength": 4096,
+      "IsRequired": true,
+      "DisplayAttribute": "Message Body",
+      "Description": "Message text content"
+    },
+    {
+      "Name": "MediaFilesJson",
+      "Type": "string",
+      "IsNullable": true,
+      "DisplayAttribute": "Media Files (JSON)",
+      "Description": "Media files as JSON (serialized MessageMedia list)"
+    },
+    {
+      "Name": "Status",
+      "Type": "string",
+      "IsNullable": false,
+      "MaxLength": 50,
+      "IsRequired": true,
+      "DisplayAttribute": "Status",
+      "Description": "Processing status: Pending, Sending, Sent, Failed"
+    },
+    {
+      "Name": "TwilioMessageSid",
+      "Type": "string",
+      "IsNullable": true,
+      "MaxLength": 34,
+      "DisplayAttribute": "Twilio Message SID",
+      "Description": "Twilio message ID after successful send"
+    },
+    {
+      "Name": "RetryCount",
+      "Type": "int",
+      "IsNullable": false,
+      "DisplayAttribute": "Retry Count",
+      "Description": "Number of send attempts"
+    },
+    {
+      "Name": "MaxRetries",
+      "Type": "int",
+      "IsNullable": false,
+      "DisplayAttribute": "Max Retries",
+      "Description": "Maximum retry attempts before giving up (default: 5)"
+    },
+    {
+      "Name": "NextRetryTime",
+      "Type": "DateTime",
+      "IsNullable": true,
+      "DisplayAttribute": "Next Retry Time",
+      "Description": "When to attempt next send with exponential backoff"
+    },
+    {
+      "Name": "SentTime",
+      "Type": "DateTime",
+      "IsNullable": true,
+      "DisplayAttribute": "Sent Time",
+      "Description": "When successfully sent to Twilio"
+    },
+    {
+      "Name": "ErrorMessage",
+      "Type": "string",
+      "IsNullable": true,
+      "MaxLength": 500,
+      "DisplayAttribute": "Error Message",
+      "Description": "Error message from last failed attempt"
+    },
+    {
+      "Name": "ConversationThreadId",
+      "Type": "Guid",
+      "IsNullable": true,
+      "DisplayAttribute": "Conversation Thread",
+      "Description": "Links to conversation thread for context"
+    },
+    {
+      "Name": "MainTextMessageId",
+      "Type": "Guid",
+      "IsNullable": true,
+      "DisplayAttribute": "Main Text Message",
+      "Description": "Links to main TextMessage entity after sending confirmed"
+    },
+    {
+      "Name": "Priority",
+      "Type": "int",
+      "IsNullable": false,
+      "DisplayAttribute": "Priority",
+      "Description": "Processing priority (1-10, higher = earlier)"
+    },
+    {
+      "Name": "SkipTenantProcessing",
+      "Type": "bool",
+      "IsNullable": false,
+      "DisplayAttribute": "Skip Tenant Processing",
+      "Description": "If true, skip processing for this message (admin pause flag)"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+<div
+    #createOrEditDrawer
+    id="{{entity_Name_Here}}_create_edit_drawer"
+    class="bg-body drawer drawer-end"
+    data-kt-drawer="true"
+    data-kt-drawer-name="{{entity_Name_Here}}-create-edit"
+    data-kt-drawer-activate="true"
+    data-kt-drawer-overlay="true"
+    data-kt-drawer-width="{default:'320px', 'md': '560px'}"
+    data-kt-drawer-direction="end">
+    <div class="card card-flush shadow-none rounded-0 w-100">
+        {{NgIf_Form_Active_Condition_IfSyntax}}
+            <form #{{entity_Name_Here}}Form="ngForm" novalidate (ngSubmit)="save()" autocomplete="off" class="d-flex flex-column h-100">
+                <div class="card-header pe-5">
+                    <div class="card-title">
+                        <h3 class="fw-bold m-0">
+                            {{NgIf_Entity_Id_Condition_IfSyntax}}
+                                <span>{{l("Edit{{Entity_Name_Here}}")}}</span>
+                            {{If_Syntax_Close}}
+                            {{NgIf_Entity_Not_Id_Condition_IfSyntax}}
+                                <span>{{l("CreateNew{{Entity_Name_Here}}")}}</span>
+                            {{If_Syntax_Close}}
+                        </h3>
+                    </div>
+                    <div class="card-toolbar">
+                        <button type="button" class="btn btn-sm btn-icon btn-active-light-primary" (click)="close()" [disabled]="saving()">
+                            <i class="fa fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-body hover-scroll-overlay-y">
+                    {{NP_Looped_Template_Here}}
+
+                    {{Property_Looped_Template_Here}}
+                </div>
+
+                <div class="card-footer d-flex justify-content-end gap-2">
+                    <button [disabled]="saving()" type="button" class="btn btn-light" (click)="close()">{{l("Cancel")}}</button>
+                    <button type="submit" class="btn btn-primary" [disabled]="!{{entity_Name_Here}}Form.form.valid" [buttonBusy]="saving()" [busyText]="l('SavingWithThreeDot')">
+                        <i class="fa fa-save"></i>
+                        <span>{{l("Save")}}</span>
+                    </button>
+                </div>
+            </form>
+        {{If_Syntax_Close}}
+    </div>
+</div>
+
+{{NP_Looped_Modal_Here}}

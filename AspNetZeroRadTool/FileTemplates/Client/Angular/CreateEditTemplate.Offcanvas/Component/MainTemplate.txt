@@ -1,0 +1,121 @@
+﻿import { AfterViewInit, Component, ElementRef, OnInit, inject, output, signal, viewChild } from '@angular/core';
+import { DrawerComponent } from '@metronic/app/kt/components';
+import { debounceTime, finalize, switchMap } from 'rxjs/operators';
+import { {{Entity_Name_Plural_Here}}ServiceProxy, CreateOrEdit{{Entity_Name_Here}}Dto {{NP_Looped_Import_Dropdown_LookupTableDto_Here}}{{Json_Class_Import_Here}}} from '@shared/service-proxies/service-proxies';
+import { AppComponentBase } from '@shared/common/app-component-base';
+{{Import_Datetime_Here}}
+{{Import_DateTime_Service_Here}}{{NP_Looped_Lookup_Component_Import_Here}}
+{{Import_File_Uploader_Here}}
+{{Import_HttpClient}}
+{{NP_Import_Subject_Rxjs}}
+{{NP_Import_PrimeNG_AutoComplete}}
+{{Import_Standalone_Imports_Here}}
+
+@Component({
+    selector: '{{master_Detail_Child_Prefix_Here}}create-or-edit-{{entity_Name_Dash_Case_Here}}-modal',
+    templateUrl: './{{master_Detail_Child_Prefix_Here}}create-or-edit-{{entity_Name_Dash_Case_Here}}-modal.component.html',
+    {{Components_For_Standalone_Here}}
+})
+export class {{Master_Detail_Child_Pascal_Case_Prefix_Here}}CreateOrEdit{{Entity_Name_Here}}ModalComponent extends AppComponentBase implements OnInit, AfterViewInit {
+    {{Service_Inject_Set_Here}}
+
+    readonly drawerElement = viewChild<ElementRef<HTMLElement>>('createOrEditDrawer');
+    readonly modalSave = output<any>();
+
+    {{NP_Looped_ViewChild_Here}}
+    {{File_Property_Looped_ViewChild_Definition_Here}}
+
+    readonly active = signal<boolean>(false);
+    readonly saving = signal<boolean>(false);
+
+    {{NP_TYPEAHEAD_DEBOUNCING_PROPERTIES_HERE}}
+
+    {{entity_Name_Here}}: CreateOrEdit{{Entity_Name_Here}}Dto = new CreateOrEdit{{Entity_Name_Here}}Dto();
+
+{{NP_Looped_Display_Declaration_Here}}
+{{NP_Looped_Dropdown_Property_Here}}
+{{File_Property_Looped_Definition_Here}}
+
+    private drawer?: DrawerComponent;
+
+    ngOnInit(): void {
+        {{Get_File_Prop_Accepted_Types_On_Init}}
+        {{NP_Implement_Looped_Typeahead_Get_Method_Here}}
+    }
+
+    ngAfterViewInit(): void {
+        const element = this.drawerElement()?.nativeElement;
+        if (element) {
+            this.drawer = new DrawerComponent(element, {
+                overlay: true,
+                baseClass: 'drawer',
+                overlayClass: 'drawer-overlay',
+                direction: 'end',
+            });
+        }
+    }
+
+    show({{entity_Name_Here}}Id?: {{Primary_Key_Type_Here}}): void {
+        if (!{{entity_Name_Here}}Id) {
+            this.{{entity_Name_Here}} = new CreateOrEdit{{Entity_Name_Here}}Dto();
+            this.{{entity_Name_Here}}.id = {{entity_Name_Here}}Id;{{Property_Datetime_Init_Looped_Template_Here_After_070200}}
+{{NP_Looped_Display_Init_Here}}
+{{NP_Looped_Typeahead_Init_Selected_Item_Here}}
+{{Set_File_Property_Null_Here}}
+            this.openDrawer();
+        } else {
+            this._{{entity_Name_Plural_Here}}ServiceProxy.get{{Entity_Name_Here}}ForEdit({{entity_Name_Here}}Id).subscribe(result => {
+                this.{{entity_Name_Here}} = result.{{entity_Name_Here}};
+{{Property_Nullable_Object_Init_Looped_Template_Here}}
+{{NP_Looped_Edit_Bind_Here}}
+{{Set_File_Property_Here}}
+                this.openDrawer();
+            });
+        }
+        {{NP_Looped_Dropdown_GetAll_Here}}
+    }
+
+    save(): void {
+        this.saving.set(true);
+        {{Save_Set_File_Prop_Here}}
+        {{NP_Looped_Save_Foreign_Id_Set_Here}}
+
+        this._{{entity_Name_Plural_Here}}ServiceProxy.createOrEdit(this.{{entity_Name_Here}})
+            .pipe(finalize(() => this.saving.set(false)))
+            .subscribe(() => {
+                this.notify.info(this.l('SavedSuccessfully'));
+                this.close();
+                this.modalSave.emit(null);
+            });
+    }
+
+{{NP_Looped_OpenModal_Here}}
+
+{{NP_Typeahead_With_Debouncing_Here}}
+
+{{NP_Typeahead_Get_All_Here}}
+
+{{NP_Looped_SetNull_Here}}
+
+{{NP_Looped_GetNew_Here}}
+
+{{NP_Looped_Dropdown_Load_Method_Here}}
+
+    onNpChanged(changedPropertyName: string) {
+{{NP_Looped_On_Parent_Change_Handler_Here}}
+    }
+
+{{Init_File_Properties_Functions_Here}}
+
+{{Get_Download_Url_Here}}
+
+    close(): void {
+        this.active.set(false);
+        this.drawer?.hide();
+    }
+
+    private openDrawer(): void {
+        this.active.set(true);
+        setTimeout(() => this.drawer?.show());
+    }
+}

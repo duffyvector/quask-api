@@ -1,0 +1,134 @@
+{
+  "version": "1.0",
+  "name": "Window World of Massachusetts - Multi-Path Agent",
+  "description": "Intelligent routing agent for product inquiries, appointment scheduling, and service information",
+  "settings": {
+    "maxContextChunks": 5,
+    "similarityThreshold": 0.6,
+    "temperature": 0.8,
+    "maxTokens": 2048,
+    "expandQueries": true,
+    "includeSourceReferences": true
+  },
+  "paths": {
+    "appointmentScheduling": {
+      "id": "appointmentPath",
+      "name": "Appointment Scheduling",
+      "description": "Route for scheduling consultations or installations",
+      "enabled": true,
+      "priority": 1,
+      "conditions": [
+        {
+          "type": "in",
+          "target": "userInputLower",
+          "value": "[\"schedule\", \"appointment\", \"book\", \"reserve\", \"meeting\", \"consultation\", \"visit\", \"available\", \"time works\", \"calendar\"]",
+          "negate": false,
+          "operator": "and"
+        }
+      ],
+      "actions": [
+        {
+          "type": "appointment",
+          "config": "{\"step\": \"start\", \"message\": \"I'd be happy to help you schedule an appointment! Let me collect some information from you to find the best time and location.\"}",
+          "outputVar": "appointmentStart",
+          "stopOnError": false
+        },
+        {
+          "type": "fieldCollection",
+          "config": "{
+            \"fields\": [
+              { \"fieldName\": \"customerName\", \"dataType\": \"string\", ... }
+            ],
+            \"storageKey\": \"AppointmentAttributes\"
+          }"
+        }
+      ]
+    },
+    "productInquiry": {
+      "id": "productPath",
+      "name": "Product Inquiry",
+      "description": "Route for questions about windows, doors, pricing, features",
+      "enabled": true,
+      "priority": 2,
+      "conditions": [
+        {
+          "type": "in",
+          "target": "userInputLower",
+          "value": "[\"product\", \"window\", \"door\", \"price\", \"cost\", \"how much\", \"offer\", \"types\", \"styles\", \"materials\", \"features\", \"warranty\", \"guarantee\", \"specifications\"]",
+          "negate": false,
+          "operator": "and"
+        }
+      ],
+      "actions": [
+        {
+          "type": "rag",
+          "config": "{\"query\": \"{userInput}\", \"topK\": 5, \"similarityThreshold\": 0.6}",
+          "outputVar": "productResult",
+          "stopOnError": false
+        }
+      ]
+    },
+    "serviceInformation": {
+      "id": "servicePath",
+      "name": "Service Information",
+      "description": "Route for maintenance, repairs, troubleshooting, support",
+      "enabled": true,
+      "priority": 3,
+      "conditions": [
+        {
+          "type": "in",
+          "target": "userInputLower",
+          "value": "[\"service\", \"maintenance\", \"repair\", \"cleaning\", \"help\", \"support\", \"assistance\", \"broken\", \"issue\", \"problem\", \"troubleshoot\", \"installation\", \"after sales\"]",
+          "negate": false,
+          "operator": "and"
+        }
+      ],
+      "actions": [
+        {
+          "type": "rag",
+          "config": "{\"query\": \"{userInput}\", \"topK\": 5, \"similarityThreshold\": 0.6}",
+          "outputVar": "serviceResult",
+          "stopOnError": false
+        }
+      ]
+    },
+    "locationInquiry": {
+      "id": "locationPath",
+      "name": "Location & Hours",
+      "description": "Route for location, address, hours of operation",
+      "enabled": true,
+      "priority": 4,
+      "conditions": [
+        {
+          "type": "in",
+          "target": "userInputLower",
+          "value": "[\"location\", \"where\", \"address\", \"store\", \"showroom\", \"office\", \"hours\", \"open\", \"near me\", \"nearby\", \"contact\"]",
+          "negate": false,
+          "operator": "and"
+        }
+      ],
+      "actions": [
+        {
+          "type": "rag",
+          "config": "{\"query\": \"{userInput}\", \"topK\": 3, \"similarityThreshold\": 0.5}",
+          "outputVar": "locationResult",
+          "stopOnError": false
+        }
+      ]
+    }
+  },
+  "fallback": {
+    "id": "defaultPath",
+    "name": "Default Response",
+    "description": "Fallback handler when no specific path matches",
+    "conditions": [],
+    "actions": [
+      {
+        "type": "rag",
+        "config": "{\"query\": \"{userInput}\", \"topK\": 3, \"similarityThreshold\": 0.5}",
+        "outputVar": "defaultResult",
+        "stopOnError": false
+      }
+    ]
+  }
+}

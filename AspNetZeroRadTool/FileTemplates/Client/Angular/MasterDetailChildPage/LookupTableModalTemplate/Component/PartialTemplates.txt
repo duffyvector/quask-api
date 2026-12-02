@@ -1,0 +1,63 @@
+{
+  "conditionalTemplates": [
+    {
+      "placeholder": "{{TurboTable_Import_Here}}",
+      "content": "import { NzTableQueryParams } from 'ng-zorro-antd/table'"
+    },
+    {
+      "placeholder": "{{Import_Modal_Directive_Here}}",
+      "content": "import { ModalDirective } from 'ngx-bootstrap/modal';"
+    },
+    {
+      "placeholder": "{{Import_Standalone_Imports_Here}}",
+      "content": "{{NgIf_Component_Standalone_Import_Here}}
+                import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
+                import { FormsModule } from '@angular/forms';
+                import { NzTableModule } from 'ng-zorro-antd/table';
+                import { BusyIfDirective } from '@shared/utils/busy-if.directive';"
+    },
+    {
+      "placeholder": "{{Components_For_Standalone_Here}}",
+      "content": "imports: [
+
+                LocalizePipe,
+                FormsModule,
+                NzTableModule,
+                ModalDirective,
+                BusyIfDirective
+             ]"
+    },
+    {
+      "placeholder": "{{NgIf_Component_Standalone_Import_Here}}",
+      "content": ""
+    },
+    {
+      "placeholder": "{{Injector_Component_Import_Here}}",
+      "content": "inject,"
+    },
+    {
+      "placeholder": "{{Service_Inject_Set_Here}}",
+      "content": "private _{{entity_Name_Plural_Here}}ServiceProxy = inject({{Entity_Name_Plural_Here}}ServiceProxy);"
+    },
+    {
+      "placeholder": "{{View_Child_Import_Here}}",
+      "content": ",viewChild"
+    },
+    {
+      "placeholder": "{{View_Child_Inject_Here}}",
+      "content": "
+                readonly modal = viewChild<ModalDirective>('createOrEditModal');
+             "
+    },
+    {
+      "placeholder": "{{Output_Inject_Here}}",
+      "content": "
+                 readonly modalSave = output<any>();
+             "
+    },
+    {
+      "placeholder": "{{Signal_Syntax_Inject_Here}}",
+      "content": "()!"
+    }
+  ]
+}

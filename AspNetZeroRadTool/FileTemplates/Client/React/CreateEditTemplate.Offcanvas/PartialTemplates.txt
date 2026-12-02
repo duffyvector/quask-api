@@ -1,0 +1,879 @@
+{
+"propertyTemplates":[
+		{
+			"placeholder" : "{{Property_Form_Items_Here}}",
+			"condition" : "{{Property_CreateOrEdit_Here}} == true && {{Is_Multi_Lingual_Property}} == false",
+			"templates" : [
+				{
+				"type" : "enum",
+				"content" : "          <Form.Item
+            className=\"my-5\"
+            label={L(\"{{Property_Name_Here}}\")}
+            name=\"{{property_Name_Here}}\"
+            rules={[{{Required_Rule_Here}}]}
+          >
+            <select className=\"form-select\">
+              {{Enum_Option_Looped_Template_Here}}
+            </select>
+          </Form.Item>
+"
+				},
+				{
+				"type" : "bool",
+				"content" : "          <Form.Item
+            className=\"my-5\"
+            label={L(\"{{Property_Name_Here}}\")}
+            name=\"{{property_Name_Here}}\"
+            valuePropName=\"checked\"
+          >
+            <input type=\"checkbox\" className=\"form-check-input\" />
+          </Form.Item>
+"
+				},
+				{
+				"type" : "DateTime",
+				"content" : "          <Form.Item
+            className=\"my-5\"
+            label={L(\"{{Property_Name_Here}}\")}
+            name=\"{{property_Name_Here}}\"
+            rules={[{{Required_Rule_Here}}]}
+          >
+            <DatePicker showTime className=\"form-control w-100\" />
+          </Form.Item>
+"
+				},
+				{
+				"type" : "file",
+				"content" : "          <Form.Item
+            className=\"my-5\"
+            label={L(\"{{Property_Name_Here}}\")}
+            name=\"{{property_Name_Here}}\"
+          >
+            <div className=\"d-flex align-items-center gap-2\">
+              <input
+                type=\"file\"
+                className=\"form-control\"
+                onChange={(e) => handle{{Property_Name_Here}}Change(e.target.files?.[0])}
+              />
+              {{{property_Name_Here}}DownloadUrl && (
+                <a
+                  href={{{property_Name_Here}}DownloadUrl}
+                  target=\"_blank\"
+                  rel=\"noopener noreferrer\"
+                  className=\"btn btn-outline-primary btn-sm\"
+                >
+                  <i className=\"fa fa-download\"></i>
+                </a>
+              )}
+            </div>
+          </Form.Item>
+"
+				},
+				{
+				"type" : "jsonObject",
+				"content" : "          <Form.Item className=\"my-5\" label={L('{{Property_Name_Here}}')} name=\"{{property_Name_Here}}\" rules={[{{Required_Rule_Here}}]}>
+            <Input.TextArea rows={4} placeholder='{\"key\": \"value\"}' />
+          </Form.Item>
+"
+				},
+				{
+				"type" : "jsonClass",
+				"content" : "          <fieldset className=\"border rounded p-3 mb-3\">\n            <legend className=\"w-auto px-2 fs-6\">{L(\"{{Property_Name_Here}}\")}</legend>\n{{Json_Class_Property_Fields_Here}}          </fieldset>\n"
+				},
+				{
+				"type" : "List<DateTime>",
+				"content" : "          <Form.Item label={L(\"{{Property_Name_Here}}\")}>
+                <Form.List name=\"{{property_Name_Here}}\">
+                  {(fields, { add, remove }) => (
+                    <div className=\"border rounded p-3\">
+                      {fields.map(({ key, name, ...restField }) => (
+                        <div key={key} className=\"d-flex align-items-center gap-2 mb-2\">
+                          <div className=\"flex-grow-1\">
+                            <Form.Item {...restField} name={name} noStyle>
+                              <input type=\"datetime-local\" className=\"form-control\" />
+                            </Form.Item>
+                          </div>
+                          <button type=\"button\" className=\"btn btn-outline-danger btn-sm\" onClick={() => remove(name)}>
+                            <i className=\"fa fa-times\" />
+                          </button>
+                        </div>
+                      ))}
+                      <button type=\"button\" className=\"btn btn-sm btn-outline-primary\" onClick={() => add(\"\")}>
+                        <i className=\"fa fa-plus me-1\" />{L(\"Add\")}
+                      </button>
+                    </div>
+                  )}
+                </Form.List>
+              </Form.Item>
+"
+				},
+				{
+				"type" : "listPrimitiveNumeric",
+				"content" : "          <Form.Item label={L(\"{{Property_Name_Here}}\")}>
+                <Form.List name=\"{{property_Name_Here}}\">
+                  {(fields, { add, remove }) => (
+                    <div className=\"border rounded p-3\">
+                      {fields.map(({ key, name, ...restField }) => (
+                        <div key={key} className=\"d-flex align-items-center gap-2 mb-2\">
+                          <div className=\"flex-grow-1\">
+                            <Form.Item {...restField} name={name} noStyle>
+                              <InputNumber className=\"form-control w-100\" changeOnBlur={false} />
+                            </Form.Item>
+                          </div>
+                          <button type=\"button\" className=\"btn btn-outline-danger btn-sm\" onClick={() => remove(name)}>
+                            <i className=\"fa fa-times\" />
+                          </button>
+                        </div>
+                      ))}
+                      <button type=\"button\" className=\"btn btn-sm btn-outline-primary\" onClick={() => add(0)}>
+                        <i className=\"fa fa-plus me-1\" />{L(\"Add\")}
+                      </button>
+                    </div>
+                  )}
+                </Form.List>
+              </Form.Item>
+"
+				},
+				{
+				"type" : "listPrimitive",
+				"content" : "          <Form.Item label={L(\"{{Property_Name_Here}}\")}>
+                <Form.List name=\"{{property_Name_Here}}\">
+                  {(fields, { add, remove }) => (
+                    <div className=\"border rounded p-3\">
+                      {fields.map(({ key, name, ...restField }) => (
+                        <div key={key} className=\"d-flex align-items-center gap-2 mb-2\">
+                          <div className=\"flex-grow-1\">
+                            <Form.Item {...restField} name={name} noStyle>
+                              <Input />
+                            </Form.Item>
+                          </div>
+                          <button type=\"button\" className=\"btn btn-outline-danger btn-sm\" onClick={() => remove(name)}>
+                            <i className=\"fa fa-times\" />
+                          </button>
+                        </div>
+                      ))}
+                      <button type=\"button\" className=\"btn btn-sm btn-outline-primary\" onClick={() => add(\"\")}>
+                        <i className=\"fa fa-plus me-1\" />{L(\"Add\")}
+                      </button>
+                    </div>
+                  )}
+                </Form.List>
+              </Form.Item>
+"
+				},
+				{
+				"type" : "numeric",
+				"content" : "          <Form.Item
+            className=\"my-5\"
+            label={L(\"{{Property_Name_Here}}\")}
+            name=\"{{property_Name_Here}}\"
+            rules={[{{Required_Rule_Here}}{{Numeric_Validation_Rules_Here}}]}
+          >
+            <InputNumber className=\"form-control w-100\" changeOnBlur={false} />
+          </Form.Item>
+"
+				},
+				{
+				"type" : "string",
+				"content" : "          <Form.Item
+            className=\"my-5\"
+            label={L(\"{{Property_Name_Here}}\")}
+            name=\"{{property_Name_Here}}\"
+            rules={[{{Required_Rule_Here}}{{String_MaxLength_Rule_Here}}{{String_Regex_Rule_Here}}]}
+          >
+            <Input className=\"form-control\" {{MaxLength_Attribute_Here}}/>
+          </Form.Item>
+"
+				},
+				{
+				"type" : "default",
+				"content" : "          <Form.Item
+            className=\"my-5\"
+            label={L(\"{{Property_Name_Here}}\")}
+            name=\"{{property_Name_Here}}\"
+            rules={[{{Required_Rule_Here}}]}
+          >
+            <Input className=\"form-control\" />
+          </Form.Item>
+"
+				}
+				]
+		},
+		{
+			"placeholder" : "{{Enum_Type_Import_Here}}",
+			"templates" : [
+					{
+					"type" : "enum",
+					"preventDuplicate" : true,
+					"content" : "
+  {{Property_Type_Here}},"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{MultiLingual_Property_Form_Items_Here}}",
+			"condition" : "{{Property_CreateOrEdit_Here}} == true && {{Is_Multi_Lingual_Property}} == true",
+			"templates" : [
+					{
+					"type" : "default",
+					"content" : "        <div className=\"mb-3\">
+          <label className=\"form-label\">{L(\"{{Property_Name_Here}}\")}</label>
+          <input
+            type=\"text\"
+            className=\"form-control\"
+            value={translations.get(activeLanguageTab)?.{{property_Name_Here}} ?? \"\"}
+            onChange={(e) => updateTranslation(activeLanguageTab, \"{{property_Name_Here}}\", e.target.value)}
+          />
+        </div>
+"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{MultiLingual_Property_Init_Here}}",
+			"condition" : "{{Is_Multi_Lingual_Property}} == true",
+			"templates" : [
+					{
+					"type" : "default",
+					"content" : "        {{property_Name_Here}}: \"\",
+"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{File_Property_State_Here}}",
+			"condition" : "{{Property_CreateOrEdit_Here}} == true",
+			"templates" : [
+					{
+					"type" : "file",
+					"content" : "  const [{{property_Name_Here}}Token, set{{Property_Name_Here}}Token] = useState<string | undefined>();
+  const [{{property_Name_Here}}DownloadUrl, set{{Property_Name_Here}}DownloadUrl] = useState<string | undefined>();
+"
+					},
+					{
+					"type" : "default",
+					"content" : ""
+					}
+				]
+		},
+		{
+			"placeholder" : "{{File_Upload_Handler_Here}}",
+			"condition" : "{{Property_CreateOrEdit_Here}} == true",
+			"templates" : [
+					{
+					"type" : "file",
+					"content" : "  const handle{{Property_Name_Here}}Change = async (file: File | undefined) => {
+    if (!file) return;
+    const formData = new FormData();
+    formData.append(\"file\", file);
+    try {
+      const response = await fetch(AppConsts.remoteServiceBaseUrl + \"/{{Entity_Name_Plural_Here}}/UploadFile\", {
+        method: \"POST\",
+        body: formData,
+        headers: {
+          Authorization: \"Bearer \" + abp.auth.getToken(),
+        },
+      });
+      if (!response.ok) throw new Error(\"Upload failed\");
+      const result = await response.json();
+      if (result.success && result.result?.fileToken) {
+        set{{Property_Name_Here}}Token(result.result.fileToken);
+      }
+    } catch (error) {
+      console.error(\"File upload failed\", error);
+    }
+  };
+"
+					},
+					{
+					"type" : "default",
+					"content" : ""
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Set_File_Download_Url_Here}}",
+			"condition" : "{{Property_CreateOrEdit_Here}} == true",
+			"templates" : [
+					{
+					"type" : "file",
+					"content" : "      if (result.{{entity_Name_Here}}.{{property_Name_Here}}) {
+        set{{Property_Name_Here}}DownloadUrl(
+          AppConsts.remoteServiceBaseUrl + \"/File/DownloadBinaryFile?id=\" + result.{{entity_Name_Here}}.{{property_Name_Here}}
+        );
+      }
+"
+					},
+					{
+					"type" : "default",
+					"content" : ""
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Set_File_Token_Dto_Here}}",
+			"condition" : "{{Property_CreateOrEdit_Here}} == true",
+			"templates" : [
+					{
+					"type" : "file",
+					"content" : "        {{property_Name_Here}}Token: {{property_Name_Here}}Token,
+"
+					},
+					{
+					"type" : "default",
+					"content" : ""
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Set_DateTime_Value_Here}}",
+			"condition" : "{{Property_CreateOrEdit_Here}} == true",
+			"templates" : [
+					{
+					"type" : "DateTime",
+					"content" : "      if (result.{{entity_Name_Here}}.{{property_Name_Here}}) {\n        form.setFieldValue(\"{{property_Name_Here}}\", dayjs(result.{{entity_Name_Here}}.{{property_Name_Here}}));\n      }\n"
+					},
+					{
+					"type" : "List<DateTime>",
+					"content" : "      if (result.{{entity_Name_Here}}.{{property_Name_Here}}) {\n        const to{{Property_Name_Here}}InputValue = (value: string | Date) => {\n          const dateValue = value instanceof Date ? value : new Date(value);\n          return Number.isNaN(dateValue.getTime()) ? \"\" : new Date(dateValue.getTime() - dateValue.getTimezoneOffset() * 60000).toISOString().substring(0, 16);\n        };\n\n        form.setFieldValue(\n          \"{{property_Name_Here}}\",\n          result.{{entity_Name_Here}}.{{property_Name_Here}}.map((item) => (item ? to{{Property_Name_Here}}InputValue(item) : \"\"))\n        );\n      }\n"
+					},
+					{
+					"type" : "jsonClass",
+					"content" : "      if (result.{{entity_Name_Here}}.{{property_Name_Here}}) {\n        form.setFieldValue(\"{{property_Name_Here}}\", {\n          ...result.{{entity_Name_Here}}.{{property_Name_Here}},\n{{Json_Class_DateTime_Fields_Here}}        });\n      }\n"
+					},
+					{
+					"type" : "default",
+					"content" : ""
+					}
+				]
+		}
+	],
+"jsonClassFieldTemplates":[
+		{
+			"placeholder" : "{{Json_Class_DateTime_Fields_Here}}",
+			"templates" : [
+					{
+					"type" : "DateTime",
+					"content" : "          {{json_Class_Property_Name_Here}}: result.{{entity_Name_Here}}.{{property_Name_Here}}.{{json_Class_Property_Name_Here}} ? dayjs(result.{{entity_Name_Here}}.{{property_Name_Here}}.{{json_Class_Property_Name_Here}}) : undefined,\n"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Json_Class_Property_Fields_Here}}",
+			"templates" : [
+					{
+					"type" : "bool",
+					"content" : "            <Form.Item className=\"my-3\" label={L(\"{{Json_Class_Property_Name_Here}}\")} name={[\"{{property_Name_Here}}\", \"{{json_Class_Property_Name_Here}}\"]} valuePropName=\"checked\">\n              <input type=\"checkbox\" className=\"form-check-input\" />\n            </Form.Item>\n"
+					},
+					{
+					"type" : "DateTime",
+					"content" : "            <Form.Item className=\"my-3\" label={L(\"{{Json_Class_Property_Name_Here}}\")} name={[\"{{property_Name_Here}}\", \"{{json_Class_Property_Name_Here}}\"]}>\n              <DatePicker showTime className=\"form-control w-100\" />\n            </Form.Item>\n"
+					},
+					{
+					"type" : "numeric",
+					"content" : "            <Form.Item className=\"my-3\" label={L(\"{{Json_Class_Property_Name_Here}}\")} name={[\"{{property_Name_Here}}\", \"{{json_Class_Property_Name_Here}}\"]}>\n              <InputNumber className=\"form-control w-100\" changeOnBlur={false} />\n            </Form.Item>\n"
+					},
+					{
+					"type" : "Guid",
+					"content" : "            <Form.Item className=\"my-3\" label={L(\"{{Json_Class_Property_Name_Here}}\")} name={[\"{{property_Name_Here}}\", \"{{json_Class_Property_Name_Here}}\"]}>\n              <Input className=\"form-control\" />\n            </Form.Item>\n"
+					},
+					{
+					"type" : "default",
+					"content" : "            <Form.Item className=\"my-3\" label={L(\"{{Json_Class_Property_Name_Here}}\")} name={[\"{{property_Name_Here}}\", \"{{json_Class_Property_Name_Here}}\"]}>\n              <Input className=\"form-control\" />\n            </Form.Item>\n"
+					}
+				]
+		}
+	],
+"navigationPropertyTemplates":[
+		{
+			"placeholder" : "{{NP_Optional_Props_Here}}",
+			"condition" : "{{NP_Is_Generated_By_Master_Page}} == true",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : "
+  {{nP_Name_Here}}?: {{NP_Id_Type_TS_Here}};"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{NP_Optional_Props_Destructure_Here}}",
+			"condition" : "{{NP_Is_Generated_By_Master_Page}} == true",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : ", {{nP_Name_Here}}: initial{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}Id"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{NP_Lookup_State_Here}}",
+			"viewType": "LookupTable",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : "  const [{{nP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}Id, set{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}Id] = useState<{{NP_Id_Type_TS_Here}} | undefined>();
+  const [{{nP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}DisplayValue, set{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}DisplayValue] = useState(\"\");
+  const [{{nP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}LookupVisible, set{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}LookupVisible] = useState(false);
+"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{NP_Lookup_State_Here}}",
+			"viewType": "Dropdown",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : "  const [{{nP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}Id, set{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}Id] = useState<{{NP_Id_Type_TS_Here}} | undefined>();
+  const [{{nP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}Options, set{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}Options] = useState<{ value: {{NP_Id_Type_TS_Here}}; label: string }[]>([]);
+"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Set_NP_Lookup_Values_Here}}",
+			"viewType": "LookupTable",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : "      set{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}Id(result.{{entity_Name_Here}}.{{nP_Name_Here}});
+      set{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}DisplayValue(result.{{nP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}} ?? \"\");
+"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Set_NP_Lookup_Values_Here}}",
+			"viewType": "Dropdown",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : "      set{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}Id(result.{{entity_Name_Here}}.{{nP_Name_Here}});
+"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Reset_NP_Lookups_Here}}",
+			"condition" : "{{NP_Is_Generated_By_Master_Page}} == false",
+			"viewType": "LookupTable",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : "    set{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}Id(undefined);
+    set{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}DisplayValue(\"\");
+"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Reset_NP_Lookups_Here}}",
+			"condition" : "{{NP_Is_Generated_By_Master_Page}} == true",
+			"viewType": "LookupTable",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : "    set{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}Id(initial{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}Id);
+    set{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}DisplayValue(\"\");
+"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Reset_NP_Lookups_Here}}",
+			"condition" : "{{NP_Is_Generated_By_Master_Page}} == false",
+			"viewType": "Dropdown",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : "    set{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}Id(undefined);
+"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Reset_NP_Lookups_Here}}",
+			"condition" : "{{NP_Is_Generated_By_Master_Page}} == true",
+			"viewType": "Dropdown",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : "    set{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}Id(initial{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}Id);
+"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Set_NP_Id_Values_Here}}",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : "        {{nP_Name_Here}}: {{nP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}Id,
+"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Lookup_Modal_Open_Functions_Here}}",
+			"viewType": "LookupTable",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : "  const open{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}Lookup = () => {
+    set{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}LookupVisible(true);
+  };
+
+  const on{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}Selected = (id: {{NP_Id_Type_TS_Here}}, displayValue: string) => {
+    set{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}Id(id);
+    set{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}DisplayValue(displayValue);
+    set{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}LookupVisible(false);
+  };
+"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Lookup_Modal_Open_Functions_Here}}",
+			"viewType": "Dropdown",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : "  useEffect(() => {
+    {{NP_Parent_Guard_Start_Here}}{{entity_Name_Plural_Here}}Service.getAll{{NP_Foreign_Entity_Name_Here}}ForTableDropdown({{NP_Parent_Id_Arg_Here}}).then((result) => {
+      set{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}Options(
+        result.map((item: any) => ({ value: item.id, label: item.displayName }))
+      );
+    });{{NP_Parent_Guard_End_Here}}
+  }, [{{NP_Parent_Dep_Here}}]);
+"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{NP_Form_Items_Here}}",
+			"viewType": "LookupTable",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : "          <Form.Item
+            label={L(\"{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}\")}
+            className=\"mb-3\"
+          >
+            <div className=\"input-group\">
+              <input
+                type=\"text\"
+                className=\"form-control\"
+                value={{{nP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}DisplayValue}
+                readOnly
+              />
+              <button
+                type=\"button\"
+                className=\"btn btn-primary\"
+                onClick={open{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}Lookup}
+              >
+                <i className=\"fa fa-search\"></i>
+              </button>
+            </div>
+          </Form.Item>
+"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{NP_Form_Items_Here}}",
+			"viewType": "Dropdown",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : "          <Form.Item
+            label={L(\"{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}\")}
+            className=\"mb-3\"
+          >
+            <Select
+              allowClear
+              showSearch
+              optionFilterProp=\"label\"
+              placeholder={L(\"Select{{NP_Foreign_Entity_Name_Here}}\")}
+              value={{{nP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}Id}
+              onChange={(value) => set{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}Id(value)}
+              options={{{nP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}Options}
+            />
+          </Form.Item>
+"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Lookup_Modal_Components_Here}}",
+			"viewType": "LookupTable",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : "      <{{NP_Foreign_Entity_Name_Here}}LookupTableModal
+        visible={{{nP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}LookupVisible}
+        onClose={() => set{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}LookupVisible(false)}
+        onSelect={on{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}Selected}
+        {{NP_Parent_Lookup_Prop_Here}}
+      />
+"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Lookup_Modal_Components_Here}}",
+			"viewType": "Dropdown",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : ""
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Lookup_Modal_Imports_Here}}",
+			"viewType": "LookupTable",
+			"templates" : [
+					{
+					"relation" : "single",
+					"preventDuplicate" : true,
+					"content" : "
+import {{NP_Foreign_Entity_Name_Here}}LookupTableModal from \"./{{NP_Foreign_Entity_Name_Here}}LookupTableModal\";"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Lookup_Modal_Imports_Here}}",
+			"viewType": "Dropdown",
+			"templates" : [
+					{
+					"relation" : "single",
+					"content" : ""
+					}
+				]
+		}
+	],
+"enumTemplates":[
+		{
+			"placeholder" : "{{Enum_Option_Looped_Template_Here}}",
+			"content" : "              <option value={{{Enum_Property_Value_Here}}}>{L(\"{{Enum_Property_Name_Here}}\")}</option>
+"
+		}
+	],
+"conditionalTemplates":[
+		{
+			"placeholder": "{{Required_Rule_Here}}",
+			"condition": "{{Property_Required_Here}} == true",
+			"content": "{ required: true, message: L(\"ThisFieldIsRequired\") }"
+		},
+		{
+			"placeholder": "{{String_MaxLength_Rule_Here}}",
+			"condition": "{{Property_MaxLength_Here}} > 0",
+			"content": "{{Validation_Comma_Here}}{ max: {{Property_MaxLength_Here}}, message: L(\"MaxLengthExceeded\", \"{{Property_MaxLength_Here}}\") }"
+		},
+		{
+			"placeholder": "{{String_Regex_Rule_Here}}",
+			"condition": "{{Property_Regex_Here}} != \"\"",
+			"content": "{{Comma_Before_Regex_Here}}{ pattern: /{{Property_Regex_Here}}/, message: L(\"InvalidFormat\") }"
+		},
+		{
+			"placeholder": "{{Comma_Before_Regex_Here}}",
+			"condition": "{{Property_Required_Here}} == true",
+			"content": ", "
+		},
+		{
+			"placeholder": "{{Comma_Before_Regex_Here}}",
+			"condition": "{{Property_MaxLength_Here}} > 0",
+			"content": ", "
+		},
+		{
+			"placeholder": "{{Numeric_Validation_Rules_Here}}",
+			"condition": "{{Property_Is_Range_Set_Here}} == true",
+			"content": "{{Validation_Comma_Here}}{ type: \"number\", min: {{Property_RangeMin_Here}}, max: {{Property_RangeMax_Here}}, message: L(\"ValueOutOfRange\") }"
+		},
+		{
+			"placeholder": "{{Validation_Comma_Here}}",
+			"condition": "{{Property_Required_Here}} == true",
+			"content": ", "
+		},
+		{
+			"placeholder": "{{MaxLength_Attribute_Here}}",
+			"condition": "{{Property_MaxLength_Here}} > 0",
+			"content": "maxLength={{{Property_MaxLength_Here}}} "
+		},
+		{
+			"placeholder": "{{DateTime_Import_Here}}",
+			"condition": "{{Has_DateTime_Type_Property}} == true",
+			"content": "
+import { DatePicker } from \"antd\";
+import dayjs from \"dayjs\";"
+		},
+		{
+			"placeholder": "{{ML_Antd_Imports_Here}}",
+			"condition": "{{Is_Multi_Lingual_Entity}} == true",
+			"content": ", Tabs, Tooltip"
+		},
+		{
+			"placeholder": "{{ML_TranslationDto_Import_Here}}",
+			"condition": "{{Is_Multi_Lingual_Entity}} == true",
+			"content": "
+  CreateOrEdit{{Entity_Name_Here}}TranslationDto,"
+		},
+		{
+			"placeholder": "{{ML_Setup_Here}}",
+			"condition": "{{Is_Multi_Lingual_Entity}} == true",
+			"content": "
+  const languages = abp?.localization?.languages || [];
+  const currentLanguage = abp?.localization?.currentLanguage;
+  const [activeLanguageTab, setActiveLanguageTab] = useState<string>(
+    currentLanguage?.name ?? languages[0]?.name ?? \"\",
+  );
+  const [translations, setTranslations] = useState<Map<string, CreateOrEdit{{Entity_Name_Here}}TranslationDto>>(new Map());"
+		},
+		{
+			"placeholder": "{{ML_Init_Translations_Call_Here}}",
+			"condition": "{{Is_Multi_Lingual_Entity}} == true",
+			"content": "
+        initializeTranslations();"
+		},
+		{
+			"placeholder": "{{ML_Load_Translations_Here}}",
+			"condition": "{{Is_Multi_Lingual_Entity}} == true",
+			"content": "
+
+      // Load translations
+      const newTranslations = new Map<string, CreateOrEdit{{Entity_Name_Here}}TranslationDto>();
+      if (result.{{entity_Name_Here}}?.translations) {
+        result.{{entity_Name_Here}}.translations.forEach((t: CreateOrEdit{{Entity_Name_Here}}TranslationDto) => {
+          newTranslations.set(t.language!, t);
+        });
+      }
+      // Ensure all languages have a translation entry
+      languages.forEach((lang: any) => {
+        if (!newTranslations.has(lang.name)) {
+          newTranslations.set(lang.name, new CreateOrEdit{{Entity_Name_Here}}TranslationDto({
+            id: undefined,
+            language: lang.name,
+            {{MultiLingual_Property_Init_Here}}
+          }));
+        }
+      });
+      setTranslations(newTranslations);"
+		},
+		{
+			"placeholder": "{{ML_Functions_Here}}",
+			"condition": "{{Is_Multi_Lingual_Entity}} == true",
+			"content": "
+
+  const initializeTranslations = () => {
+    const newTranslations = new Map<string, CreateOrEdit{{Entity_Name_Here}}TranslationDto>();
+    languages.forEach((lang: any) => {
+      newTranslations.set(lang.name, new CreateOrEdit{{Entity_Name_Here}}TranslationDto({
+        id: undefined,
+        language: lang.name,
+        {{MultiLingual_Property_Init_Here}}
+      }));
+    });
+    setTranslations(newTranslations);
+  };
+
+  const updateTranslation = (language: string, propertyName: string, value: any) => {
+    const newTranslations = new Map(translations);
+    const translation = newTranslations.get(language) ?? new CreateOrEdit{{Entity_Name_Here}}TranslationDto({
+      id: undefined,
+      language,
+      {{MultiLingual_Property_Init_Here}}
+    });
+    (translation as any)[propertyName] = value;
+    newTranslations.set(language, translation);
+    setTranslations(newTranslations);
+  };
+"
+		},
+		{
+			"placeholder": "{{ML_Set_Translations_In_Dto_Here}}",
+			"condition": "{{Is_Multi_Lingual_Entity}} == true",
+			"content": "
+        translations: Array.from(translations.values()).filter(
+          (t) => t.language && Object.entries(t).some(([k, v]) => k !== 'language' && k !== 'id' && v != null && v !== ''),
+        ),"
+		},
+		{
+			"placeholder": "{{ML_Tabs_JSX_Here}}",
+			"condition": "{{Is_Multi_Lingual_Entity}} == true",
+			"content": "
+          <Tabs
+            activeKey={activeLanguageTab}
+            onChange={setActiveLanguageTab}
+            items={languages.map((lang: any) => ({
+              key: lang.name,
+              label: (
+                <Tooltip title={lang.displayName + (lang.isDefault ? ` (${L(\"DefaultLanguageName\")})` : \"\")}>
+                  {lang.icon
+                    ? <i className={lang.icon} style={{ display: \"inline-block\" }}></i>
+                    : <span>{lang.displayName}</span>
+                  }
+                </Tooltip>
+              ),
+              children: (
+                <div>
+                  {{MultiLingual_Property_Form_Items_Here}}
+                </div>
+              ),
+            }))}
+          />"
+		},
+		{
+			"placeholder": "{{File_Upload_Import_Here}}",
+			"condition": "{{Has_File_Prop}} == true",
+			"content": "
+import AppConsts from \"@/lib/app-consts\";"
+		},
+		{
+			"placeholder": "{{Dropdown_Import_Here}}",
+			"condition": "{{NP_Is_Dropdown_View}} == true",
+			"content": ", Select"
+		},
+		{
+			"placeholder": "{{NP_Parent_Guard_Start_Here}}",
+			"condition": "{{NP_Has_Parent_Here}} == True",
+			"content": "if ({{nP_Parent_Foreign_Entity_Name_Here}}{{NP_Parent_Duplication_Number_Here}}Id !== undefined) {\n      "
+		},
+		{
+			"placeholder": "{{NP_Parent_Guard_End_Here}}",
+			"condition": "{{NP_Has_Parent_Here}} == True",
+			"content": "\n    } else {\n      set{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}Options([]);\n    }\n    set{{NP_Foreign_Entity_Name_Here}}{{NP_Duplication_Number_Here}}Id(undefined);"
+		},
+		{
+			"placeholder": "{{NP_Parent_Id_Arg_Here}}",
+			"condition": "{{NP_Has_Parent_Here}} == True",
+			"content": "{{nP_Parent_Foreign_Entity_Name_Here}}{{NP_Parent_Duplication_Number_Here}}Id"
+		},
+		{
+			"placeholder": "{{NP_Parent_Dep_Here}}",
+			"condition": "{{NP_Has_Parent_Here}} == True",
+			"content": "{{nP_Parent_Foreign_Entity_Name_Here}}{{NP_Parent_Duplication_Number_Here}}Id"
+		},
+		{
+			"placeholder": "{{NP_Parent_Lookup_Prop_Here}}",
+			"condition": "{{NP_Has_Parent_Here}} == True",
+			"content": "parentId={{{nP_Parent_Foreign_Entity_Name_Here}}{{NP_Parent_Duplication_Number_Here}}Id}"
+		}
+	],
+"navigationPropertyOneToManyTableTemplates":[
+		{
+			"placeholder": "{{NP_OneToMany_Child_Modal_Import_Here}}",
+			"content": "
+import {{NP_OneTwoMany_EntityNamePlural_Here}}ChildComponent from \"./{{NP_OneTwoMany_EntityNamePlural_Here}}ChildComponent\";"
+		},
+		{
+			"placeholder": "{{NP_OneToMany_Child_Tab_Here}}",
+			"content": "      <Tabs.TabPane tab={L(\"{{NP_OneTwoMany_EntityNamePlural_Here}}\")} key=\"{{nP_OneTwoMany_EntityNamePlural_Here}}\">
+        <{{NP_OneTwoMany_EntityNamePlural_Here}}ChildComponent
+          {{entity_Name_Here}}Id={{{entity_Name_Here}}Id}
+        />
+      </Tabs.TabPane>
+"
+		}
+	]
+}

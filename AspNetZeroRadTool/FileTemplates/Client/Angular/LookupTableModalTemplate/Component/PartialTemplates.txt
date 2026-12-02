@@ -1,0 +1,94 @@
+{
+  "conditionalTemplates": [
+    {
+      "placeholder": "{{TurboTable_Import_Here}}",
+      "content": "import { NzTableModule, NzTableQueryParams } from 'ng-zorro-antd/table'"
+    },
+    {
+      "placeholder": "{{Import_Modal_Directive_Here}}",
+      "content": "import { ModalDirective } from 'ngx-bootstrap/modal';"
+    },
+    {
+      "placeholder": "{{Import_Standalone_Imports_Here}}",
+      "content": "{{NgIf_Component_Standalone_Import_Here}}
+                import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
+                import { FormsModule } from '@angular/forms';
+                import { BusyIfDirective } from '@shared/utils/busy-if.directive';"
+    },
+    {
+      "placeholder": "{{Components_For_Standalone_Here}}",
+      "content": "imports: [
+
+                LocalizePipe,
+                FormsModule,
+                NzTableModule,
+                ModalDirective,
+                BusyIfDirective,
+                {{Lookup_Create_Modal_Standalone_Import_Here}}
+             ]"
+    },
+    {
+      "placeholder": "{{NgIf_Component_Standalone_Import_Here}}",
+      "content": ""
+    },
+    {
+      "placeholder": "{{Injector_Component_Import_Here}}",
+      "content": "inject,"
+    },
+    {
+      "placeholder": "{{Service_Inject_Set_Here}}",
+      "content": "private _{{entity_Name_Plural_Here}}ServiceProxy = inject({{Entity_Name_Plural_Here}}ServiceProxy);"
+    },
+    {
+      "placeholder": "{{View_Child_Import_Here}}",
+      "content": ",viewChild"
+    },
+    {
+      "placeholder": "{{View_Child_Inject_Here}}",
+      "content": "
+                readonly modal = viewChild<ModalDirective>('createOrEditModal');
+             "
+    },
+    {
+      "placeholder": "{{Output_Inject_Here}}",
+      "content": "
+                 readonly modalSave = output<any>();
+             "
+    },
+    {
+      "placeholder": "{{Signal_Syntax_Inject_Here}}",
+      "content": "()!"
+    },
+    {
+      "placeholder": "{{Lookup_Create_Modal_Standalone_Import_Here}}",
+      "condition": "{{NP_Has_Foreign_Entity_Config_Here}} == True && {{Is_Master_Detail_Page_Child_Here}} == false",
+      "content": "{{Entity_Name_Here}}{{NP_Foreign_Entity_Name_Here}}LookupCreateModalComponent,"
+    },
+    {
+      "placeholder": "{{Lookup_Create_Modal_Import_Here}}",
+      "condition": "{{NP_Has_Foreign_Entity_Config_Here}} == True && {{Is_Master_Detail_Page_Child_Here}} == false",
+      "content": "import { {{Entity_Name_Here}}{{NP_Foreign_Entity_Name_Here}}LookupCreateModalComponent } from './{{entity_Name_Dash_Case_Here}}-{{nP_Foreign_Entity_Name_Dash_Case_Here}}-lookup-create-modal.component';"
+    },
+    {
+      "placeholder": "{{Lookup_Create_Modal_ViewChild_Here}}",
+      "condition": "{{NP_Has_Foreign_Entity_Config_Here}} == True && {{Is_Master_Detail_Page_Child_Here}} == false",
+      "content": "readonly lookupCreateModal = viewChild<{{Entity_Name_Here}}{{NP_Foreign_Entity_Name_Here}}LookupCreateModalComponent>('lookupCreateModal');"
+    },
+    {
+      "placeholder": "{{Lookup_Create_Modal_Methods_Here}}",
+      "condition": "{{NP_Has_Foreign_Entity_Config_Here}} == True && {{Is_Master_Detail_Page_Child_Here}} == false",
+      "content": "openCreateModal(): void {
+        this.lookupCreateModal()!.show();
+    }
+
+    onCreated(result: {{Entity_Name_Here}}{{NP_Foreign_Entity_Name_Here}}LookupTableDto): void {
+        if (result) {
+            this.setAndSave(result);
+            return;
+        }
+
+        this.getAll();
+    }"
+    }
+  ]
+}

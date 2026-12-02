@@ -1,0 +1,40 @@
+{
+"propertyTemplates":[
+	],
+"navigationPropertyTemplates":[
+	],
+"enumTemplates":[
+	],
+"conditionalTemplates":[
+	{
+		"placeholder": "{{Lookup_Create_Modal_Import_Here}}",
+		"condition": "{{NP_Has_Foreign_Entity_Config_Here}} == True && {{Is_Master_Detail_Page_Child_Here}} == false",
+		"content": "import {{NP_Foreign_Entity_Name_Here}}LookupCreateModal from \"./{{NP_Foreign_Entity_Name_Here}}LookupCreateModal\";
+"
+	},
+	{
+		"placeholder": "{{Lookup_Create_Modal_State_Here}}",
+		"condition": "{{NP_Has_Foreign_Entity_Config_Here}} == True && {{Is_Master_Detail_Page_Child_Here}} == false",
+		"content": "  const [createModalVisible, setCreateModalVisible] = useState(false);"
+	},
+	{
+		"placeholder": "{{Lookup_Create_Button_Here}}",
+		"condition": "{{NP_Has_Foreign_Entity_Config_Here}} == True && {{Is_Master_Detail_Page_Child_Here}} == false",
+		"content": "<button className=\"btn btn-sm btn-light-primary\" type=\"button\" onClick={(e) => { e.stopPropagation(); setCreateModalVisible(true); }}><i className=\"fa fa-plus\"></i> {L(\"CreateNew{{NP_Foreign_Entity_Name_Here}}\")}</button>"
+	},
+	{
+		"placeholder": "{{Lookup_Create_Modal_Component_Here}}",
+		"condition": "{{NP_Has_Foreign_Entity_Config_Here}} == True && {{Is_Master_Detail_Page_Child_Here}} == false",
+		"content": "      <{{NP_Foreign_Entity_Name_Here}}LookupCreateModal
+        visible={createModalVisible}
+        onClose={() => setCreateModalVisible(false)}
+        onCreated={(id, displayValue) => {
+          setCreateModalVisible(false);
+          onSelect(id, displayValue);
+        }}
+      />"
+	}
+	],
+"navigationPropertyOneToManyTableTemplates":[
+	]
+}

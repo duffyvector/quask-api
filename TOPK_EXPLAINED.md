@@ -1,0 +1,439 @@
+# TopK Explained - Vector Search Parameter
+
+## What is TopK?
+
+**TopK** = "Return the top K results" (K = number)
+
+It controls **how many search results** are returned.
+
+---
+
+## Current Setting
+
+In your `WebChatAgentExecutor.cs`:
+
+```csharp
+private async Task<List<KnowledgeChunkDto>> SearchKnowledgeAsync(Guid datasetId, string searchText)
+{
+    var input = new FindSimilarChunksInput
+    {
+        SearchText = searchText,
+        DatasetId = datasetId,
+        TopK = 5,  // ? Return max 5 results
+        SimilarityThreshold = 0.6f
+    };
+
+    var results = await _knowledgeChunksAppService.FindSimilarChunksAsync(input);
+    return results ?? new List<KnowledgeChunkDto>();
+}
+```
+
+**TopK = 5** means: "Return at most 5 chunks"
+
+---
+
+## How It Works
+
+### Example: You have 100 knowledge chunks
+
+```
+Vector Search Process:
+???????????????????????????????????????????
+? User Query: "warranty"                  ?
+???????????????????????????????????????????
+? Calculate similarity for ALL 100 chunks ?
+???????????????????????????????????????????
+? Score each:                             ?
+?  Chunk 1: 0.92 ? (high relevance)    ?
+?  Chunk 2: 0.87 ?                     ?
+?  Chunk 3: 0.75 ?                     ?
+?  Chunk 4: 0.68 ?                     ?
+?  Chunk 5: 0.65 ?                     ?
+?  Chunk 6: 0.58 ? (below 0.60)        ?
+?  Chunk 7: 0.55 ?                     ?
+?  ...remaining 93 chunks...             ?
+???????????????????????????????????????????
+? Apply TopK = 5:                        ?
+? Return ONLY the top 5 best matches     ?
+???????????????????????????????????????????
+? ? Result: 5 chunks returned           ?
+???????????????????????????????????????????
+```
+
+---
+
+## TopK vs Similarity Threshold
+
+These are **two different filters**:
+
+| Parameter | What It Does | Example |
+|-----------|-------------|---------|
+| **SimilarityThreshold** | Minimum match score required | 0.60 = 60% match minimum |
+| **TopK** | Maximum results to return | 5 = return at most 5 |
+
+### Example Scenario
+
+```
+100 chunks evaluated:
+?? 8 chunks score >= 0.60 (pass threshold)
+?  ?? Chunk A: 0.92
+?  ?? Chunk B: 0.87
+?  ?? Chunk C: 0.75
+?  ?? Chunk D: 0.68
+?  ?? Chunk E: 0.65
+?  ?? Chunk F: 0.62
+?  ?? Chunk G: 0.61
+?  ?? Chunk H: 0.60
+?
+?? 92 chunks score < 0.60 (fail threshold) ?
+
+With TopK = 5:
+Return: [A, B, C, D, E]  ? Top 5 of the 8 passing
+```
+
+---
+
+## TopK Values & Use Cases
+
+| TopK | Use Case | Result |
+|-----|----------|--------|
+| **3** | Fast, minimal context | Return top 3 results |
+| **5** | Balanced (current) | Return top 5 results |
+| **10** | More context | Return top 10 results |
+| **20** | Extensive context | Return top 20 results |
+| **50** | Deep research | Return top 50 results |
+| **100** | All relevant chunks | Return all matching chunks |
+
+---
+
+## Current RAG Context
+
+In `BuildRagContext()`:
+
+```csharp
+private string BuildRagContext(List<KnowledgeChunkDto> chunks)
+{
+    var contextBuilder = new System.Text.StringBuilder();
+    contextBuilder.AppendLine("=== RELEVANT KNOWLEDGE BASE CONTEXT ===");
+    
+    for (int i = 0; i < chunks.Count; i++)
+    {
+        contextBuilder.AppendLine($"[{i + 1}] {chunks[i].ChunkText}");
+        contextBuilder.AppendLine();
+    }
+    
+    contextBuilder.AppendLine("=== END CONTEXT ===");
+    return contextBuilder.ToString();
+}
+```
+
+With `TopK = 5`, Claude AI sees:
+```
+=== RELEVANT KNOWLEDGE BASE CONTEXT ===
+
+[1] First most relevant chunk...
+
+[2] Second most relevant chunk...
+
+[3] Third most relevant chunk...
+
+[4] Fourth most relevant chunk...
+
+[5] Fifth most relevant chunk...
+
+=== END CONTEXT ===
+```
+
+---
+
+## Why TopK Matters
+
+### Problem 1: TopK Too Small (e.g., 3)
+```
+Pros:
+? Faster processing
+? Less context to send to Claude
+? Lower API costs
+
+Cons:
+? Claude might miss relevant information
+? Less diverse perspective on topic
+? Higher chance of incomplete answer
+```
+
+### Problem 2: TopK Too Large (e.g., 50)
+```
+Pros:
+? More comprehensive context
+? Less chance of missing info
+? Claude has full picture
+
+Cons:
+? Slower processing
+? Larger prompt to Claude
+? Higher API costs
+? Claude might get confused with too much info
+```
+
+### Problem 3: TopK Just Right (e.g., 5-10)
+```
+Pros:
+? Balanced speed/quality
+? Relevant context without noise
+? Reasonable cost
+? Claude can synthesize well
+
+Cons:
+??  Might miss some tangential info
+```
+
+---
+
+## How to Change TopK
+
+### Option 1: Change in Code (WebChatAgentExecutor.cs)
+
+```csharp
+// Current: 5 results
+private async Task<List<KnowledgeChunkDto>> SearchKnowledgeAsync(Guid datasetId, string searchText)
+{
+    var input = new FindSimilarChunksInput
+    {
+        SearchText = searchText,
+        DatasetId = datasetId,
+        TopK = 5,  // ? Change this number
+        SimilarityThreshold = 0.6f
+    };
+    
+    var results = await _knowledgeChunksAppService.FindSimilarChunksAsync(input);
+    return results ?? new List<KnowledgeChunkDto>();
+}
+```
+
+**Change to:**
+```csharp
+TopK = 10,  // More comprehensive context
+```
+
+### Option 2: Make it Configurable
+
+```csharp
+private async Task<List<KnowledgeChunkDto>> SearchKnowledgeAsync(
+    Guid datasetId, 
+    string searchText,
+    int topK = 5)  // ? Make it a parameter
+{
+    var input = new FindSimilarChunksInput
+    {
+        SearchText = searchText,
+        DatasetId = datasetId,
+        TopK = topK,  // ? Use parameter
+        SimilarityThreshold = 0.6f
+    };
+    
+    var results = await _knowledgeChunksAppService.FindSimilarChunksAsync(input);
+    return results ?? new List<KnowledgeChunkDto>();
+}
+```
+
+Then call it with:
+```csharp
+var similarChunks = await SearchKnowledgeAsync(dataset.Id, userPrompt, topK: 10);
+```
+
+---
+
+## Database Query Perspective
+
+```sql
+-- TopK = 5 means:
+SELECT TOP 5 *
+FROM KnowledgeChunks
+WHERE DatasetId = 'xxx'
+  AND Similarity >= 0.60
+ORDER BY Similarity DESC;
+
+-- TopK = 10 means:
+SELECT TOP 10 *
+FROM KnowledgeChunks
+WHERE DatasetId = 'xxx'
+  AND Similarity >= 0.60
+ORDER BY Similarity DESC;
+```
+
+---
+
+## Algorithm Flow
+
+```
+???????????????????????????????????
+? Query: "How much warranty?"     ?
+???????????????????????????????????
+         ?
+         ?
+???????????????????????????????????
+? Generate Query Embedding        ?
+???????????????????????????????????
+         ?
+         ?
+???????????????????????????????????
+? Load ALL chunks from database   ?
+? (100 chunks in this example)    ?
+???????????????????????????????????
+         ?
+         ?
+???????????????????????????????????
+? Calculate similarity for EACH   ?
+? (cosine similarity = 0.0 to 1.0)?
+???????????????????????????????????
+         ?
+         ?
+???????????????????????????????????
+? Filter by Threshold: >= 0.60    ?
+? Reduces 100 ? 15 chunks         ?
+???????????????????????????????????
+         ?
+         ?
+???????????????????????????????????
+? Sort by similarity descending   ?
+? [0.92, 0.87, 0.75, 0.68, ...]  ?
+???????????????????????????????????
+         ?
+         ?
+???????????????????????????????????
+? Apply TopK = 5                  ?
+? Take first 5 from sorted list   ?
+???????????????????????????????????
+         ?
+         ?
+???????????????????????????????????
+? Return 5 chunks to Claude       ?
+? Claude generates response       ?
+???????????????????????????????????
+```
+
+---
+
+## Performance Impact
+
+### Search Time
+```
+TopK = 5:  ~100ms
+TopK = 10:  ~100ms (similar, just sorting more)
+TopK = 50: ~150ms (more sorting)
+
+TopK doesn't affect search time much since ALL chunks
+are evaluated anyway. Only the final sorting is affected.
+```
+
+### Prompt Size to Claude
+```
+TopK = 5:  ~2-3 KB prompt
+TopK = 10: ~4-6 KB prompt
+TopK = 20: ~8-12 KB prompt
+
+Larger prompt = slightly slower Claude response
+```
+
+### Cost
+```
+Claude pricing is per 1M tokens.
+More context = more tokens = slightly higher cost.
+
+Example:
+TopK = 5:  ~300 tokens per request
+TopK = 10: ~600 tokens per request
+TopK = 20: ~1200 tokens per request
+```
+
+---
+
+## Recommendation for Your Use Case
+
+**Start with TopK = 5-10** depending on:
+
+| Situation | TopK | Reason |
+|-----------|------|--------|
+| Short Q&A | 5 | Quick answers, balanced |
+| Complex topics | 10 | More context needed |
+| Research | 15-20 | Comprehensive coverage |
+| Simple FAQ | 3 | Fast, simple answers |
+
+---
+
+## Code Changes to Experiment
+
+### Increase to 10
+```csharp
+TopK = 10,  // More comprehensive
+```
+
+### Increase to 20
+```csharp
+TopK = 20,  // Very comprehensive
+```
+
+### Make Dynamic
+```csharp
+// Use dataset configuration
+TopK = dataset.SearchTopK ?? 5,
+```
+
+---
+
+## Testing TopK
+
+### Test 1: Current (TopK = 5)
+```
+Query: "warranty"
+Results: 5 chunks
+Quality: ___
+Speed: Fast
+```
+
+### Test 2: Higher (TopK = 10)
+```
+Query: "warranty"
+Results: 10 chunks
+Quality: ___
+Speed: Still fast
+```
+
+### Test 3: Lower (TopK = 3)
+```
+Query: "warranty"
+Results: 3 chunks
+Quality: ___
+Speed: Fastest
+```
+
+Compare quality of answers!
+
+---
+
+## Summary
+
+| Aspect | Answer |
+|--------|--------|
+| **What is TopK?** | Maximum number of results to return |
+| **Current Value?** | 5 (return top 5 chunks) |
+| **Does it filter?** | No, it limits results AFTER filtering |
+| **Affects speed?** | Minimal (all chunks are scored anyway) |
+| **Recommendation?** | Try 5-10, experiment to find best |
+| **How to change?** | Edit `TopK = 5` in SearchKnowledgeAsync |
+
+**TopK controls quantity, not quality.**
+**Quality comes from embeddings + similarity threshold.**
+
+---
+
+## Related Parameters
+
+| Parameter | Does What |
+|-----------|-----------|
+| **TopK** | How many results max |
+| **SimilarityThreshold** | Minimum score required (0.60 = 60%) |
+| **SearchText** | What to search for |
+| **DatasetId** | Which dataset to search |
+
+All work together for final results!

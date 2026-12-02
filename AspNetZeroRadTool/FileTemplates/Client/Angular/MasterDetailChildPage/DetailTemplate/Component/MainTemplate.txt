@@ -1,0 +1,61 @@
+﻿import {AppConsts} from "@shared/AppConsts";
+import { Component, {{Injector_Component_Import_Here}} EventEmitter, AfterViewInit, OnDestroy, ElementRef {{View_And_Output_Child_Import_Here}}{{Modal_Signal_Import_Here}} } from '@angular/core';
+{{Import_Modal_Directive_Here}}
+import { Get{{Entity_Name_Here}}ForViewDto, {{Entity_Name_Here}}Dto {{Enum_Import_Here}}} from '@shared/service-proxies/service-proxies';
+import { AppComponentBase } from '@shared/common/app-component-base';
+{{DateTime_Component_Imports_Here}}
+{{Json_Pipe_Import_Here}}
+
+
+@Component({
+    selector: '{{master_Detail_Child_Prefix_Here}}view-{{entity_Name_Dash_Case_Here}}-modal',
+    templateUrl: './{{master_Detail_Child_Prefix_Here}}view-{{entity_Name_Dash_Case_Here}}-modal.component.html',
+    {{Components_For_Standalone_Here}}
+})
+export class {{Master_Detail_Child_Pascal_Case_Prefix_Here}}View{{Entity_Name_Here}}ModalComponent extends AppComponentBase implements AfterViewInit, OnDestroy {
+    private _el = inject(ElementRef);
+    private _modalEl: HTMLElement | null = null;
+
+    {{View_And_Output_Child_Inject_Here}}
+
+    {{Active_Def_Here}}
+    {{Saving_Def_Here}}
+
+    readonly item = signal<Get{{Entity_Name_Here}}ForViewDto>(new Get{{Entity_Name_Here}}ForViewDto());
+{{Enum_Def_Here}}
+
+    constructor(
+
+    ) {
+        super();
+        const item = new Get{{Entity_Name_Here}}ForViewDto();
+        item.{{entity_Name_Here}} = new {{Entity_Name_Here}}Dto();
+        this.item.set(item);
+    }
+
+    ngAfterViewInit(): void {
+        this._modalEl = this._el.nativeElement.querySelector('.modal');
+        if (this._modalEl) {
+            document.body.appendChild(this._modalEl);
+        }
+    }
+
+    ngOnDestroy(): void {
+        if (this._modalEl) {
+            this._modalEl.remove();
+        }
+    }
+
+    show(item: Get{{Entity_Name_Here}}ForViewDto): void {
+        this.item.set(item);
+        {{Active_Set_True_Here}}
+        this.modal{{Signal_Syntax_Inject_Here}}.show();
+    }
+
+    {{Get_Download_Url_Here}}
+
+    close(): void {
+        {{Active_Set_False_Here}}
+        this.modal{{Signal_Syntax_Inject_Here}}.hide();
+    }
+}

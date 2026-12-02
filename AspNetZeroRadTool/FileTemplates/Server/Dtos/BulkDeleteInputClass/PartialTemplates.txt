@@ -1,0 +1,6 @@
+{
+  "propertyTemplates": [],
+  "navigationPropertyTemplates": [],
+  "enumTemplates": [],
+  "conditionalTemplates": []
+}

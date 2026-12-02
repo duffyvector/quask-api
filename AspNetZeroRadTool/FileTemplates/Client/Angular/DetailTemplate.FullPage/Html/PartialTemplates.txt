@@ -1,0 +1,160 @@
+{
+  "propertyTemplates": [
+    {
+      "placeholder": "{{Property_Looped_Template_Here}}",
+      "condition": "{{Property_Listed_Here}} == true",
+      "templates": [
+        {
+          "type": "enum",
+          "content": "                    <div class=\"col-6 mb-3\">
+                        <h6>{{l(\"{{Property_Name_Here}}\")}} :</h6>
+                        {{l( {{property_Type_Here}}[item().{{entity_Name_Here}}.{{property_Name_Here}}])}}
+                    </div>
+"
+        },
+        {
+          "type": "bool",
+          "content": "                    <div class=\"col-6 mb-3\">
+                        <h6>{{l(\"{{Property_Name_Here}}\")}} :</h6>
+                        {{NgIf_Check_Icon_Condition_IfSyntax}}
+                            <div  class=\"text-left\">
+                                <i class=\"fa fa-check-circle {{Font_Success_Class_Here}}\"title=\"True\"></i>
+                            </div>
+                        {{If_Syntax_Close}}
+
+                        {{NgIf_Times_Icon_Condition_IfSyntax}}
+                            <div  class=\"text-left\">
+                                <i class=\"fa fa-times-circle\" title=\"False\"></i>
+                            </div>
+                        {{If_Syntax_Close}}
+                    </div>"
+        },
+        {
+          "type": "DateTime",
+          "content": "                    <div class=\"col-6 mb-3\">
+                        <h6>{{l(\"{{Property_Name_Here}}\")}} :</h6>
+                        {{ $any(item().{{entity_Name_Here}}.{{property_Name_Here}}) | {{Datetime_Format_Pipe_Here}} }}
+                    </div>
+"
+        },
+        {
+          "type": "file",
+          "content": "                    <div class=\"col-6 mb-3\">
+                        <h6>{{l(\"{{Property_Name_Here}}\")}} :</h6>
+                        <a href=\"{{getDownloadUrl(item().{{entity_Name_Here}}.{{property_Name_Here}})}}\" target=\"_blank\">{{ item().{{entity_Name_Here}}.{{property_Name_Here}}FileName}}</a>
+                    </div>
+"
+        },
+        {
+          "type": "jsonClass",
+          "content": "                    <div class=\"col-6 mb-3\">
+                        <h6>{{l(\"{{Property_Name_Here}}\")}} :</h6>
+                        @if (item().{{entity_Name_Here}}.{{property_Name_Here}}) {
+                            @for (entry of (item().{{entity_Name_Here}}.{{property_Name_Here}} | keyvalue); track entry.key) {
+                                <div class=\"row mb-1\">
+                                    <div class=\"col-4 fw-bold text-muted small\">{{entry.key}}</div>
+                                    <div class=\"col-8 small\">{{entry.value !== null && entry.value !== undefined ? '' + entry.value : '-'}}</div>
+                                </div>
+                            }
+                        } @else {
+                            <span>-</span>
+                        }
+                    </div>
+"
+        },
+		{
+    "type": "jsonObject",
+    "content": "                    <div class=\"col-6 mb-3\">
+                        <h6>{{l(\"{{Property_Name_Here}}\")}} :</h6>
+                        <pre class=\"mb-0 text-wrap\">{{ item().{{entity_Name_Here}}.{{property_Name_Here}} || '-' }}</pre>
+                    </div>
+"
+  },
+        {
+          "type": "listPrimitive",
+          "content": "                    <div class=\"col-6 mb-3\">
+                        <h6>{{l(\"{{Property_Name_Here}}\")}} :</h6>
+                        {{ item().{{entity_Name_Here}}.{{property_Name_Here}}?.join(', ') }}
+                    </div>
+"
+        },
+        {
+          "type": "default",
+          "content": "                    <div class=\"col-6 mb-3\">
+                        <h6>{{l(\"{{Property_Name_Here}}\")}} :</h6>
+                        {{ item().{{entity_Name_Here}}.{{property_Name_Here}} }}
+                    </div>
+"
+        }
+      ]
+    }
+  ],
+  "navigationPropertyTemplates": [
+    {
+      "placeholder": "{{NP_Looped_Template_Here}}",
+      "templates": [
+        {
+          "relation": "single",
+          "content": "                    <div class=\"col-6 mb-3\">
+                        <h6>({{l(\"{{NP_Foreign_Entity_Name_Here}}\")}}) {{l(\"{{NP_Display_Property_Name_Here}}\")}} :</h6>
+                        {{item().{{nP_Foreign_Entity_Name_Here}}{{NP_Display_Property_Name_Here}}{{NP_Duplication_Number_Here}}}}
+                    </div>
+"
+        }
+      ]
+    }
+  ],
+  "conditionalTemplates": [
+    {
+      "placeholder": "{{Container_Close_Here}}",
+      "content": "</div>"
+    },
+    {
+      "placeholder": "{{Container_Attribute_Here}}",
+      "content": "[class]=\"containerClass\""
+    },
+    {
+      "placeholder": "{{Container_Open_Here}}",
+      "content": "<div [class]=\"containerClass\">"
+    },
+    {
+      "placeholder": "{{Page_Header_Here}}",
+      "content": "
+                 <sub-header [title]=\"('{{Entity_Name_Plural_Here}}' | localize) +' '+ ('Details' | localize)\" [breadcrumbs]=\"breadcrumbs\">
+                 </sub-header>
+            "
+    },
+    {
+      "placeholder": "{{Card_Class_Here}}",
+      "content": "card card-custom gutter-b"
+    },
+    {
+      "placeholder": "{{Card_Body_Class_Here}}",
+      "content": "card-body"
+    },
+    {
+      "placeholder": "{{Font_Success_Class_Here}}",
+      "content": "text-success"
+    },
+    {
+      "placeholder": "{{Datetime_Format_Pipe_Here}}",
+      "content": " luxonFormat:'yyyy-LL-dd HH:mm:ss' "
+    },
+    {
+      "placeholder": "{{If_Syntax_Close}}",
+      "content": "}"
+    },
+    {
+      "placeholder": "{{NgIf_Check_Icon_Condition_IfSyntax}}",
+      "content": "
+            @if(item().{{entity_Name_Here}}.{{property_Name_Here}}){
+          "
+    },
+    {
+      "placeholder": "{{NgIf_Times_Icon_Condition_IfSyntax}}",
+      "content": "
+            @if(!item().{{entity_Name_Here}}.{{property_Name_Here}}){
+          "
+    }
+  ]
+}

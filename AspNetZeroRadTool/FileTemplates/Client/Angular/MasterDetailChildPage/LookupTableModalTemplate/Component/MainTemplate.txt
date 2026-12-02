@@ -1,0 +1,94 @@
+﻿import { Component, {{Injector_Component_Import_Here}} EventEmitter,Output, ViewEncapsulation, output {{View_Child_Import_Here}} } from '@angular/core';
+{{Import_Modal_Directive_Here}}
+import {{{Entity_Name_Plural_Here}}ServiceProxy, {{Entity_Name_Here}}{{NP_Foreign_Entity_Name_Here}}LookupTableDto } from '@shared/service-proxies/service-proxies';
+import { AppComponentBase } from '@shared/common/app-component-base';
+{{TurboTable_Import_Here}};
+import { finalize } from 'rxjs/operators';
+{{Import_Standalone_Imports_Here}}
+
+@Component({
+    selector: '{{master_Detail_Child_Prefix_Here}}{{entity_Name_Dash_Case_Here}}-{{nP_Foreign_Entity_Name_Dash_Case_Here}}-lookup-table-modal',
+    styleUrls: ['./{{master_Detail_Child_Prefix_Here}}{{entity_Name_Dash_Case_Here}}-{{nP_Foreign_Entity_Name_Dash_Case_Here}}-lookup-table-modal.component.less'],
+    encapsulation: ViewEncapsulation.None,
+    templateUrl: './{{master_Detail_Child_Prefix_Here}}{{entity_Name_Dash_Case_Here}}-{{nP_Foreign_Entity_Name_Dash_Case_Here}}-lookup-table-modal.component.html',
+    {{Components_For_Standalone_Here}}
+})
+export class {{Master_Detail_Child_Pascal_Case_Prefix_Here}}{{Entity_Name_Here}}{{NP_Foreign_Entity_Name_Here}}LookupTableModalComponent extends AppComponentBase {
+    {{Service_Inject_Set_Here}}
+
+    {{View_Child_Inject_Here}}
+
+    {{Output_Inject_Here}}
+
+    filterText = '';
+    id!: {{NP_Id_Type_TS_Here}};
+    displayName!: string;
+    parentId!: string;
+
+    active = false;
+    saving = false;
+
+    constructor(
+
+    ) {
+        super();
+    }
+
+    show(): void {
+        this.active = true;
+        this.nzTableHelper.pageSize.set(5);
+        this.getAll();
+        this.modal{{Signal_Syntax_Inject_Here}}.show();
+    }
+
+    getAll(event?: NzTableQueryParams, keepPage = false) {
+        if (!this.active) {
+            return;
+        }
+
+        if (event) {
+            // nz-table can raise a redundant emission while its columns register; ignore it
+            // when nothing actually changed and a load already ran.
+            const changed = this.nzTableHelper.applyQueryParams(event);
+            if (!changed && this.nzTableHelper.hasRequested()) {
+                return;
+            }
+        }
+
+        if (!event && !keepPage && this.nzTableHelper.resetPaging()) {
+            return;
+        }
+
+        this.nzTableHelper.showLoadingIndicator();
+
+        this._{{entity_Name_Plural_Here}}ServiceProxy.getAll{{NP_Foreign_Entity_Name_Here}}ForLookupTable(
+            this.filterText,
+            this.parentId,
+            this.nzTableHelper.getSorting(),
+            this.nzTableHelper.getSkipCount(),
+            this.nzTableHelper.getMaxResultCount()
+        ).pipe(finalize(() => this.nzTableHelper.hideLoadingIndicator()))
+        .subscribe(result => {
+            this.nzTableHelper.totalRecordsCount.set(result.totalCount);
+            this.nzTableHelper.records.set(result.items!);
+        });
+    }
+
+    reloadPage(): void {
+        this.getAll(undefined, true);
+    }
+
+    setAndSave({{nP_Foreign_Entity_Name_Here}}: {{Entity_Name_Here}}{{NP_Foreign_Entity_Name_Here}}LookupTableDto) {
+        this.id = {{nP_Foreign_Entity_Name_Here}}.id!;
+        this.displayName = {{nP_Foreign_Entity_Name_Here}}.displayName ?? '';
+        this.active = false;
+        this.modal{{Signal_Syntax_Inject_Here}}.hide();
+        this.modalSave.emit(null);
+    }
+
+    close(): void {
+        this.active = false;
+        this.modal{{Signal_Syntax_Inject_Here}}.hide();
+        this.modalSave.emit(null);
+    }
+}

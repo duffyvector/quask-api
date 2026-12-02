@@ -1,0 +1,223 @@
+(function () {
+    $(function () {
+
+        var _$cardsContainer = $('#{{Entity_Name_Plural_Here}}Cards');
+        var _$loading = $('#{{Entity_Name_Plural_Here}}CardsLoading');
+        var _$noData = $('#{{Entity_Name_Plural_Here}}NoData');
+        var _$pagination = $('#{{Entity_Name_Plural_Here}}Pagination');
+        var _{{entity_Name_Plural_Here}}Service = abp.services.app.{{entity_Name_Plural_Here}};
+		{{EntityTypeFullName_Dec_Here}}
+       {{DateTime_Property_Date_Picker_Init_Here}}
+
+        var _permissions = {
+            create: abp.auth.hasPermission('{{Permission_Value_Here}}.Create'),
+            edit: abp.auth.hasPermission('{{Permission_Value_Here}}.Edit'),
+            'delete': abp.auth.hasPermission('{{Permission_Value_Here}}.Delete')
+        };
+
+        {{Create_Or_Edit_Modal_Dec_Here}}
+{{View_Modal_Manager_Here}}
+
+		{{EntityHistoryIsEnabled_Dec_Here}}
+
+        {{DateTime_Property_Date_Filter_Functions_Here}}
+
+        {{Excel_Column_Selection_Modal_Init_Here}}
+
+        {{Bulk_Selected_Dec_Here}}
+        {{Bulk_Lookup_Modal_Dec_Here}}
+
+        var _currentPage = 1;
+        var _pageSize = 12;
+
+        function get{{Entity_Name_Plural_Here}}(page) {
+            if (page) _currentPage = page;
+
+            _$cardsContainer.empty();
+            _$noData.hide();
+            _$loading.show();
+
+            var input = {
+                filter: $('#{{Entity_Name_Plural_Here}}TableFilter').val(){{Property_Filter_Param_Here}}{{NP_Filter_Param_Here}},
+                skipCount: (_currentPage - 1) * _pageSize,
+                maxResultCount: _pageSize
+            };
+
+            _{{entity_Name_Plural_Here}}Service.getAll(input).done(function (result) {
+                _$loading.hide();
+                {{Bulk_Store_Total_Count_Here}}
+
+                if (!result.items || result.items.length === 0) {
+                    _$noData.show();
+                    _$pagination.empty();
+                    return;
+                }
+
+                $.each(result.items, function (index, item) {
+                    _$cardsContainer.append(renderCard(item));
+                });
+
+                renderPagination(result.totalCount);
+                {{Bulk_Clear_Selection_Here}}
+            });
+        }
+
+        function renderCard(item) {
+            var record = item.{{entity_Name_Here}};
+
+            var actionsHtml = '';
+            {{Card_View_Button_Here}}
+            if (_permissions.edit) {
+                actionsHtml += '<a class="dropdown-item edit-btn" href="#" data-id="' + record.id + '"><i class="fa fa-edit me-2"></i>' + app.localize('Edit') + '</a>';
+            }
+            if (_permissions.delete) {
+                actionsHtml += '<a class="dropdown-item delete-btn" href="#" data-id="' + record.id + '"><i class="fa fa-trash me-2"></i>' + app.localize('Delete') + '</a>';
+            }
+
+            var bodyHtml = '';
+            {{Card_Property_Looped_Template_Here}}
+            {{Card_NP_Looped_Template_Here}}
+
+            return '<div class="col-12 col-sm-6 col-xl-4 col-xxl-3">' +
+                '<div class="card h-100 shadow-sm border border-gray-200 {{Bulk_Card_Position_Class_Here}}">' +
+                    '{{Bulk_Card_Checkbox_Here}}' +
+                    '<div class="card-body d-flex flex-column gap-3">' +
+                        '<div class="d-flex align-items-start justify-content-between">' +
+                            '<div>' +
+                                '<div class="text-muted fs-7">' + app.localize('{{Entity_Name_Here}}') + '</div>' +
+                                {{Card_Id_Display_Here}}
+                            '</div>' +
+                            '<div class="dropdown">' +
+                                '<button class="btn btn-primary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">' +
+                                    '<i class="fa fa-cog"></i> <span class="ms-1">' + app.localize('Actions') + '</span>' +
+                                '</button>' +
+                                '<div class="dropdown-menu dropdown-menu-end">' +
+                                    actionsHtml +
+                                '</div>' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="separator border-gray-200"></div>' +
+                        bodyHtml +
+                    '</div>' +
+                '</div>' +
+            '</div>';
+        }
+
+        function renderPagination(totalCount) {
+            var totalPages = Math.ceil(totalCount / _pageSize);
+            _$pagination.empty();
+
+            if (totalPages <= 1) return;
+
+            if (_currentPage > 1) {
+                _$pagination.append('<li class="page-item"><a class="page-link" href="#" data-page="' + (_currentPage - 1) + '">&laquo;</a></li>');
+            }
+
+            for (var i = 1; i <= totalPages; i++) {
+                _$pagination.append('<li class="page-item' + (i === _currentPage ? ' active' : '') + '"><a class="page-link" href="#" data-page="' + i + '">' + i + '</a></li>');
+            }
+
+            if (_currentPage < totalPages) {
+                _$pagination.append('<li class="page-item"><a class="page-link" href="#" data-page="' + (_currentPage + 1) + '">&raquo;</a></li>');
+            }
+        }
+
+        _$pagination.on('click', '.page-link', function (e) {
+            e.preventDefault();
+            var page = parseInt($(this).data('page'));
+            if (page && page !== _currentPage) {
+                get{{Entity_Name_Plural_Here}}(page);
+            }
+        });
+
+        {{Card_View_Button_OnClick_Here}}
+
+        _$cardsContainer.on('click', '.edit-btn', function (e) {
+            e.preventDefault();
+            var id = $(this).data('id');
+            {{Card_Edit_Button_OnClick_Here}}
+        });
+
+        _$cardsContainer.on('click', '.delete-btn', function (e) {
+            e.preventDefault();
+            var id = $(this).data('id');
+            delete{{Entity_Name_Here}}({ id: id });
+        });
+
+        function delete{{Entity_Name_Here}}({{entity_Name_Here}}) {
+            abp.message.confirm(
+                '',
+                app.localize('AreYouSure'),
+                function (isConfirmed) {
+                    if (isConfirmed) {
+                        _{{entity_Name_Plural_Here}}Service.delete({
+                            id: {{entity_Name_Here}}.id
+                        }).done(function () {
+                            get{{Entity_Name_Plural_Here}}();
+                            abp.notify.success(app.localize('SuccessfullyDeleted'));
+                        });
+                    }
+                }
+            );
+        }
+
+		$('#ShowAdvancedFiltersSpan').click(function () {
+            $('#ShowAdvancedFiltersSpan').hide();
+            $('#HideAdvancedFiltersSpan').show();
+            $('#AdvacedAuditFiltersArea').slideDown();
+        });
+
+        $('#HideAdvancedFiltersSpan').click(function () {
+            $('#HideAdvancedFiltersSpan').hide();
+            $('#ShowAdvancedFiltersSpan').show();
+            $('#AdvacedAuditFiltersArea').slideUp();
+        });
+
+        {{Create_Button_Here}}
+
+		{{Get_Excel_Export_Method_Here}}
+
+        {{Bulk_Delete_Method_Here}}
+        {{Bulk_Export_Method_Here}}
+        {{Bulk_Update_Boolean_Method_Here}}
+        {{Bulk_Update_Enum_Method_Here}}
+        {{Bulk_Assign_Lookup_Method_Here}}
+        {{Bulk_Custom_Action_Method_Here}}
+        {{Bulk_Select_All_Handler_Here}}
+        {{Bulk_Checkbox_Handler_Here}}
+        {{Bulk_Filtered_Banner_Handler_Here}}
+
+        abp.event.on('app.createOrEdit{{Entity_Name_Here}}ModalSaved', function () {
+            get{{Entity_Name_Plural_Here}}();
+        });
+
+		$('#Get{{Entity_Name_Plural_Here}}Button').click(function (e) {
+            e.preventDefault();
+            get{{Entity_Name_Plural_Here}}();
+        });
+
+		$(document).keypress(function(e) {
+		  if(e.which === 13) {
+			get{{Entity_Name_Plural_Here}}();
+		  }
+		});
+
+        $('.reload-on-change').change(function(e) {
+			get{{Entity_Name_Plural_Here}}();
+		});
+
+        $('.reload-on-keyup').keyup(function(e) {
+			get{{Entity_Name_Plural_Here}}();
+		});
+
+        $('#btn-reset-filters').click(function (e) {
+            $('.reload-on-change,.reload-on-keyup,#MyEntsTableFilter').val('');
+            get{{Entity_Name_Plural_Here}}();
+        });
+
+        get{{Entity_Name_Plural_Here}}();
+
+        {{Json_Detail_Function_Here}}
+
+    });
+})();

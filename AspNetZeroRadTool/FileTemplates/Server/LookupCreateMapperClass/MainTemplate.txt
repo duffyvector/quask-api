@@ -1,0 +1,13 @@
+using Abp.Mapperly;
+using {{Owner_Namespace_Here}}.{{Owner_Namespace_Relative_Full_Here}}.Dtos;
+using {{Namespace_Here}}.{{Namespace_Relative_Full_Here}};
+using Riok.Mapperly.Abstractions;
+
+namespace {{Owner_Namespace_Here}}.Mappers;
+
+[Mapper]
+public partial class Create{{Entity_Name_Here}}ForLookupInputTo{{Entity_Name_Here}}Mapper : MapperBase<Create{{Entity_Name_Here}}ForLookupInput, {{Entity_Name_Here}}>
+{
+    public override partial {{Entity_Name_Here}} Map(Create{{Entity_Name_Here}}ForLookupInput source);
+    public override partial void Map(Create{{Entity_Name_Here}}ForLookupInput source, {{Entity_Name_Here}} destination);
+}

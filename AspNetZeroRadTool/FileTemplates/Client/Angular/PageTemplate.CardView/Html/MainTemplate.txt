@@ -1,0 +1,116 @@
+<div [@routerTransition]>
+    {{Page_Header_Here}}
+
+    <div {{Container_Attribute_Here}}>
+        <div class="{{Card_Class_Here}}">
+            <div class="{{Card_Body_Here}}">
+                <form class="{{Form_Class_Here}}" autocomplete="off">
+                    <div class="row align-items-center">
+                        <div class="col-xl-12">
+                            {{Filter_Form_Group_Here}}
+                        </div>
+                    </div>
+
+                    <div class="row" [hidden]="!advancedFiltersAreShown()">
+                        {{Property_Filter_Template_Here}}
+                        {{NP_Filter_Template_Here}}
+                        <div class="col-md-3 d-flex align-items-center justify-content-end ms-auto">
+                            <div class="my-3">
+                                <button type="button" (click)="resetFilters()" class="btn btn-secondary btn-sm me-2" id="btn-reset-filters">{{'Reset' | localize}}</button>
+                                <button name="RefreshButton" type="button" class="btn btn-primary btn-sm" (click)="get{{Entity_Name_Plural_Here}}()">
+                                    <i class="la la-refresh"></i>
+                                    <span class="d-none d-md-inline-block">{{'Refresh' | localize}}</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row my-4">
+                        <div class="col-sm-12">
+                            {{NgIf_Hide_Advanced_Filter_Condition_IfSyntax}}
+                                <span class="clickable-item text-muted" (click)="{{Toggle_Advanced_Filters_Here}}"><i class="fa fa-angle-down"></i> {{l("ShowAdvancedFilters")}}</span>
+                            {{If_Syntax_Close}}
+                            {{NgIf_Show_Advanced_Filter_Condition_IfSyntax}}
+                                <span class="clickable-item text-muted" (click)="{{Toggle_Advanced_Filters_Here}}"><i class="fa fa-angle-up"></i> {{l("HideAdvancedFilters")}}</span>
+                            {{If_Syntax_Close}}
+                        </div>
+                    </div>
+                </form>
+
+                <div class="nz-datatable-container col-12" [busyIf]="nzTableHelper.isLoading()">
+                    <nz-dropdown-menu #actionsMenu="nzDropdownMenu">
+                        <ul nz-menu>
+                            @for (item of activeActionMenuItems(); track item.label) {
+                                <li nz-menu-item [nzDisabled]="!!item.disabled" (click)="item.command?.()">
+                                    @if (item.icon) {
+                                        <i [class]="item.icon + ' me-2'"></i>
+                                    }
+                                    {{ item.label }}
+                                </li>
+                            }
+                        </ul>
+                    </nz-dropdown-menu>
+                    {{Bulk_Actions_Tiered_Menu_Here}}
+
+                    {{Bulk_Select_All_Here}}
+
+                    {{Bulk_Filtered_Banner_Here}}
+
+                    @if (nzTableHelper.records().length > 0) {
+                        <div class="row g-4">
+                            @for (record of nzTableHelper.records(); track record.{{entity_Name_Here}}.id) {
+                                <div class="col-12 col-sm-6 col-xl-4 col-xxl-3">
+                                    <div class="card h-100 shadow-sm border border-gray-200{{Bulk_Card_Position_Class_Here}}">
+                                        <div class="card-body d-flex flex-column gap-3">
+                                            {{Bulk_Card_Checkbox_Here}}
+                                            <div class="d-flex align-items-start justify-content-between">
+                                                <div>
+                                                    <div class="text-muted fs-7">{{l('{{Entity_Name_Here}}')}}</div>
+                                                    {{Card_Id_Display_Here}}
+                                                </div>
+                                                <button type="button" class="btn btn-primary btn-sm dropdown-toggle" nz-dropdown nzTrigger="click" [nzDropdownMenu]="actionsMenu" (click)="showActionMenu(record)">
+                                                    <i class="fa fa-cog"></i>
+                                                    <span class="ms-1">{{l('Actions')}}</span>
+                                                </button>
+                                            </div>
+
+                                            <div class="separator"></div>
+
+                                            {{Property_Card_Field_Here}}
+                                            {{NP_Card_Field_Here}}
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+
+                    {{NgIf_NoData_Condition_IfSyntax}}
+                        <div class="text-center text-muted py-10">
+                            {{l('NoData')}}
+                        </div>
+                    {{If_Syntax_Close}}
+
+                    <div class="d-flex justify-content-end mt-4">
+                        <nz-pagination
+                            [nzTotal]="nzTableHelper.totalRecordsCount()"
+                            [nzPageIndex]="nzTableHelper.pageIndex()"
+                            [nzPageSize]="nzTableHelper.pageSize()"
+                            [nzPageSizeOptions]="nzTableHelper.predefinedRecordsCountPerPage"
+                            [nzShowSizeChanger]="true"
+                            [nzShowTotal]="rangeTemplate"
+                            (nzPageIndexChange)="onPageIndexChange($event)"
+                            (nzPageSizeChange)="onPageSizeChange($event)">
+                        </nz-pagination>
+                        <ng-template #rangeTemplate let-total>{{'TotalRecordsCount' | localize:total}}</ng-template>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {{Create_Or_Edit_Modal_Tag_Here}}
+    {{View_Modal_Tag_Here}}
+    {{Excel_Column_Selection_Modal_Tag_Here}}
+    {{Bulk_Assign_Lookup_Modal_Tag_Here}}
+    {{Json_Detail_Modal_Here}}
+    {{Container_Close_Here}}

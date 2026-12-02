@@ -1,0 +1,432 @@
+{
+"propertyTemplates":[
+		{
+			"placeholder" : "{{Seed_Default_Value}}",
+			"condition" : "{{Property_Listed_Here}} == true",
+			"templates" : [					
+                    {
+					"type" : "string",
+					"content" : ""
+					},
+                    {
+					"type" : "DateTime",
+					"content" : "{{Property_Name_Here}} = DateTime.Now,"
+					},
+					{
+					"type" : "numeric",
+					"content" : "{{Property_Name_Here}} = {{Get_Numeric_Default_Value}},"
+					},
+					{
+					"type" : "enum",
+					"content" : "{{Property_Name_Here}} = 0,"
+					},
+                    {
+                    "type" : "Guid",
+                    "content" : "{{Property_Name_Here}} = Guid.Empty,"
+                    },
+					{
+					"type" : "bool",
+					"content" : "{{Property_Name_Here}} = false,"
+					},
+					{
+					"type" : "file",
+					"content" : "{{Property_Name_Here}} = null,"
+					},
+					{
+					"type" : "default",
+					"content" : "{{Property_Name_Here}} = null,"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Seed_String_Property_Default_Value}}",
+			"condition" : "{{Property_Listed_Here}} == true && {{Is_Multi_Lingual_Property}} == false",
+			"templates" : [
+                    {
+					"type" : "string",
+					"content" : "{{Property_Name_Here}} = GetRandomString({{Get_Property_MaxLength_Here}}{{Get_Property_MinLength_Here}}{{Get_Property_Regex_Here}}),"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Seed_Multilingual_Property_Default_Value}}",
+			"condition" : "{{Property_Listed_Here}} == true && {{Is_Multi_Lingual_Property}} == true",
+			"templates" : [
+                    {
+					"type" : "string",
+					"content" : "
+							{{Property_Name_Here}} = GetRandomString({{Get_Property_MaxLength_Here}}{{Get_Property_MinLength_Here}}{{Get_Property_Regex_Here}}),
+						"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Seed_Initialize_Multilingual_Property_Default_Value}}",
+			"condition" : "{{Property_Listed_Here}} == true && {{Is_Multi_Lingual_Property}} == true",
+			"templates" : [
+                    {
+					"type" : "string",
+					"content" : "
+							{{Property_Name_Here}} = GetRandomString({{Get_Property_MaxLength_Here}}{{Get_Property_MinLength_Here}}{{Get_Property_Regex_Here}}),
+						"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Seed_Updated_Value}}",
+			"condition" : "{{Property_Listed_Here}} == true",
+			"templates" : [					
+                    {
+					"type" : "string",
+					"content" : ""
+					},
+                    {
+					"type" : "DateTime",
+					"content" : "{{Property_Name_Here}} = Clock.Now.AddDays(3).Date,"
+					},
+					{
+					"type" : "numeric",
+					"content" : "{{Property_Name_Here}} = {{Get_Numeric_Updated_Value}},"
+					},
+					{
+					"type" : "enum",
+					"content" : "{{Property_Name_Here}} = 0,"
+					},
+                    {
+                    "type" : "Guid",
+                    "content" : "{{Property_Name_Here}} = Guid.Empty,"
+                    },
+					{
+					"type" : "bool",
+					"content" : "{{Property_Name_Here}} = true,"
+					},
+					{
+					"type" : "file",
+					"content" : "{{Property_Name_Here}} = null,"
+					},
+					{
+					"type" : "default",
+					"content" : "{{Property_Name_Here}} = null,"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Define_String_Property_Updated_Value}}",
+			"condition" : "{{Property_Listed_Here}} == true && {{Is_Multi_Lingual_Property}} == false",
+			"templates" : [
+                    {
+					"type" : "string",
+					"content" : "var {{property_Name_Here}} = GetRandomString({{Get_Property_MaxLength_Here}}{{Get_Property_MinLength_Here}}{{Get_Property_Regex_Here}});
+                    "
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Seed_String_Property_Updated_Value}}",
+			"condition" : "{{Property_Listed_Here}} == true && {{Is_Multi_Lingual_Property}} == false",
+			"templates" : [
+                    {
+					"type" : "string",
+					"content" : "{{Property_Name_Here}} = {{property_Name_Here}},"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Define_Multilingual_Property_Updated_Value}}",
+			"condition" : "{{Property_Listed_Here}} == true && {{Is_Multi_Lingual_Property}} == true",
+			"templates" : [
+                    {
+					"type" : "string",
+					"content" : "var {{property_Name_Here}} = GetRandomString({{Get_Property_MaxLength_Here}}{{Get_Property_MinLength_Here}}{{Get_Property_Regex_Here}});
+                    "
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Seed_Multilingual_Property_Updated_Value}}",
+			"condition" : "{{Property_Listed_Here}} == true && {{Is_Multi_Lingual_Property}} == true",
+			"templates" : [
+                    {
+					"type" : "string",
+					"content" : "
+							{{Property_Name_Here}} = {{property_Name_Here}},
+						"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Test_Updated_Value}}",
+			"condition" : "{{Property_Listed_Here}} == true",
+			"templates" : [					
+                    {
+					"type" : "string",
+					"content" : ""
+					},
+                    {
+					"type" : "DateTime",
+					"content" : "
+					entity.{{Property_Name_Here}}.ShouldBe(Clock.Now.AddDays(3).Date);"
+					},
+                    {
+                    "type" : "byte",
+                    "content" : "
+                    entity.{{Property_Name_Here}}.ShouldBeEquivalentTo((byte){{Get_Numeric_Updated_Value}});"
+                    },                    {
+                    "type" : "short",
+                    "content" : "
+                    entity.{{Property_Name_Here}}.ShouldBeEquivalentTo((short){{Get_Numeric_Updated_Value}});"
+                    },
+                    {
+                    "type" : "Guid",
+                    "content" : "
+                    entity.{{Property_Name_Here}}.ShouldBe(Guid.Empty);"
+                    },
+					{
+					"type" : "numeric",
+					"content" : "
+					entity.{{Property_Name_Here}}.ShouldBe({{Get_Numeric_Updated_Value}});"
+					},
+					{
+					"type" : "enum",
+					"content" : "
+					entity.{{Property_Name_Here}}.ShouldBe(({{Property_Type_Here}}) 0);"
+					},
+					{
+					"type" : "bool",
+					"content" : "
+					entity.{{Property_Name_Here}}.ShouldBe(true);"
+					},
+					{
+					"type" : "file",
+					"content" : "
+					entity.{{Property_Name_Here}}.ShouldBeNull();"
+					},
+					{
+					"type" : "default",
+					"content" : "
+					entity.{{Property_Name_Here}}.ShouldBeNull();"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Seed_String_Property_Test_Updated_Value}}",
+			"condition" : "{{Property_Listed_Here}} == true && {{Is_Multi_Lingual_Property}} == false",
+			"templates" : [
+                    {
+					"type" : "string",
+					"content" : "
+						entity.{{Property_Name_Here}}.ShouldBe({{property_Name_Here}});
+					"
+					}
+				]
+		},
+		{
+			"placeholder" : "{{Seed_Multilingual_Property_Test_Updated_Value}}",
+			"condition" : "{{Property_Listed_Here}} == true && {{Is_Multi_Lingual_Property}} == true",
+			"templates" : [
+                    {
+					"type" : "string",
+					"content" : "
+						entity.Translations.FirstOrDefault(e => e.Language == \"en\").{{Property_Name_Here}}.ShouldBe({{property_Name_Here}});
+					"
+					}
+				]
+		},
+	],
+"enumTemplates":[
+		{
+			"placeholder" : "{{Enum_Using_Looped_Template_Here}}",
+			"preventDuplicate":true,
+			"content" : "using {{Enum_Namespace_Here}};
+"
+		}
+	],
+"conditionalTemplates":[
+		{
+            "placeholder" : "{{Bulk_Delete_Test_Method_Here}}",
+			"condition": "{{Create_Bulk_Delete_Here}} == true",
+            "content" : "
+    [Fact]
+    public async Task Should_Bulk_Delete_{{Entity_Name_Plural_Here}}()
+    {
+        await _{{entity_Name_Plural_Here}}AppService.DeleteBulk(new BulkDelete{{Entity_Name_Plural_Here}}Input
+        {
+            Ids = new List<{{Primary_Key_Here}}> { _{{entity_Name_Here}}TestId }
+        });
+
+        await WithUnitOfWorkAsync(async () =>
+        {
+            await UsingDbContextAsync(async context =>
+            {
+                var entity = await context.{{Entity_Name_Plural_Here}}.FirstOrDefaultAsync(e => e.Id == _{{entity_Name_Here}}TestId);
+                entity.ShouldBeNull();
+            });
+        });
+    }
+"
+        },
+		{
+            "placeholder" : "{{Login_As_User_Here}}",
+			"condition": "{{Is_Available_To_Tenant_Here}} == true",
+            "content" : "LoginAsDefaultTenantAdmin();"
+        },
+        {
+            "placeholder" : "{{Login_As_User_Here}}",
+			"condition": "{{Is_Available_To_Tenant_Here}} == false",
+            "content" : "LoginAsHostAdmin();"
+        },
+		{
+            "placeholder" : "{{Seed_Entity_Data}}",
+			"condition": "{{Is_Available_To_Tenant_Here}} == true",
+            "content" : "var currentTenant = GetCurrentTenant();
+
+            var {{entity_Name_Here}} = new {{Entity_Name_Here}}
+            {
+				{{Set_Seed_Initialize_Multilingual_Property_Default_Value}}
+				{{Seed_String_Property_Default_Value}}
+                {{Seed_Default_Value}}
+                Id = _{{entity_Name_Here}}TestId,
+                TenantId = currentTenant.Id
+            };"
+        },
+	    {
+            "placeholder" : "{{Seed_Entity_Data}}",
+			"condition": "{{Is_Available_To_Tenant_Here}} == false",
+            "content" : "var {{entity_Name_Here}} = new {{Entity_Name_Here}}
+            {
+				{{Set_Seed_Initialize_Multilingual_Property_Default_Value}}
+				{{Seed_String_Property_Default_Value}}
+                {{Seed_Default_Value}}
+                Id = _{{entity_Name_Here}}TestId
+            };"
+        },
+        {
+            "placeholder" : "{{GetForView_Test_Method_Here}}",
+            "condition": "{{Create_View_Only_Here}} == true",
+            "content" : "[Fact]
+    public async Task Should_Get_{{Entity_Name_Here}}_For_View()
+    {
+        var {{entity_Name_Here}} = await _{{entity_Name_Plural_Here}}AppService.Get{{Entity_Name_Here}}ForView(new EntityDto<{{Primary_Key_Here}}>(_{{entity_Name_Here}}TestId));
+
+        {{entity_Name_Here}}.ShouldNotBe(null);
+    }"
+        },
+        {
+            "placeholder" : "{{Primary_Key_Test_Value}}",
+            "condition": "{{Primary_Key_Here}} == 'int'",
+            "content" : "1"
+        },
+        {
+            "placeholder" : "{{Primary_Key_Test_Value}}",
+            "condition": "{{Primary_Key_Here}} == 'guid'",
+            "content" : "Guid.NewGuid()"
+        },
+        {
+            "placeholder" : "{{Primary_Key_Test_Value}}",
+            "condition": "{{Primary_Key_Here}} == 'short'",
+            "content" : "1"
+        },
+        {
+            "placeholder" : "{{Primary_Key_Test_Value}}",
+            "condition": "{{Primary_Key_Here}} == 'string'",
+            "content" : "Guid.NewGuid().ToString()"
+        },
+		{
+            "placeholder" : "{{Primary_Key_Test_Value}}",
+            "condition": "{{Primary_Key_Here}} == 'long'",
+            "content" : "1"
+        },
+		{
+			"placeholder": "{{Primary_Key_Inside_Tag_Here}}",
+			"condition": "{{Primary_Key_Here}} != 'int'",
+			"content": "<{{Primary_Key_Here}}>"
+		},
+		{
+			"placeholder": "{{Set_Seed_Multilingual_Property_Default_Value}}",
+			"condition": "{{Is_Multi_Lingual_Entity}} == true",
+			"content": "	
+					Translations = new List<CreateOrEdit{{Entity_Name_Here}}TranslationDto>
+					{
+						new CreateOrEdit{{Entity_Name_Here}}TranslationDto
+						{
+							{{Seed_Multilingual_Property_Default_Value}}
+							Language = \"en\"
+						}
+					},"
+		},
+		{
+			"placeholder": "{{Set_Seed_Initialize_Multilingual_Property_Default_Value}}",
+			"condition": "{{Is_Multi_Lingual_Entity}} == true",
+			"content": "	
+					Translations = new List<{{Entity_Name_Here}}Translation>
+					{
+						new {{Entity_Name_Here}}Translation
+						{
+							{{Seed_Initialize_Multilingual_Property_Default_Value}}
+							Language = \"en\"
+						}
+					},
+				"
+		},
+		{
+			"placeholder": "{{Set_Seed_Multilingual_Property_Updated_Value}}",
+			"condition": "{{Is_Multi_Lingual_Entity}} == true",
+			"content": "
+					Translations = new List<CreateOrEdit{{Entity_Name_Here}}TranslationDto>
+					{
+						new CreateOrEdit{{Entity_Name_Here}}TranslationDto
+						{
+							{{Seed_Multilingual_Property_Updated_Value}}
+							Language = \"en\"
+						}
+					},
+				
+				"
+		},
+		{
+            "placeholder": "{{Get_Numeric_Default_Value}}",
+            "condition": "{{Property_Is_Range_Set_Here}} == True",
+            "content": "{{Property_RangeMin_Here}}"
+        },
+        {
+            "placeholder": "{{Get_Numeric_Default_Value}}",
+            "condition": "{{Property_Is_Range_Set_Here}} != True",
+            "content": "0"
+        },
+        {
+            "placeholder": "{{Get_Numeric_Updated_Value}}",
+            "condition": "{{Property_Is_Range_Set_Here}} == True",
+            "content": "{{Property_RangeMin_Here}}"
+        },
+        {
+            "placeholder": "{{Get_Numeric_Updated_Value}}",
+            "condition": "{{Property_Is_Range_Set_Here}} != True",
+            "content": "1"
+        },
+        {
+            "placeholder": "{{Get_Property_MaxLength_Here}}",
+            "condition": "{{Property_MaxLength_Here}} != -1",
+            "content": "{{Property_MaxLength_Here}}"
+        },
+        {
+            "placeholder": "{{Get_Property_MaxLength_Here}}",
+            "condition": "{{Property_MaxLength_Here}} == -1",
+            "content": "13"
+        },
+        {
+            "placeholder": "{{Get_Property_MinLength_Here}}",
+            "condition": "{{Property_MinLength_Here}} != -1",
+            "content": ", {{Property_MinLength_Here}}"
+        },
+        {
+            "placeholder": "{{Get_Property_MinLength_Here}}",
+            "condition": "{{Property_MinLength_Here}} == -1",
+            "content": ", 0"
+        },
+        {
+            "placeholder": "{{Get_Property_Regex_Here}}",
+            "condition": "{{Property_Regex_Here}} != ''",
+            "content": ", @\"{{Property_Regex_Here}}\""
+        },
+	],
+}

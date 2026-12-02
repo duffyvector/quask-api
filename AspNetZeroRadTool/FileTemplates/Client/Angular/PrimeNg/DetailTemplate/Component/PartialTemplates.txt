@@ -1,0 +1,94 @@
+{
+  "propertyTemplates": [],
+  "enumTemplates": [
+    {
+      "placeholder": "{{Enum_Import_Here}}",
+      "content": ", {{Enum_Name_Here}}"
+    },
+    {
+      "placeholder": "{{Enum_Def_Here}}",
+      "content": "    {{enum_Name_Here}} = {{Enum_Name_Here}};
+"
+    }
+  ],
+  "conditionalTemplates": [
+    {
+      "placeholder": "{{Import_Modal_Directive_Here}}",
+      "content": "import { ModalDirective } from 'ngx-bootstrap/modal';"
+    },
+    {
+      "placeholder": "{{Get_Download_Url_Here}}",
+      "condition": "{{Has_File_Prop}} == true",
+      "content": "
+                 getDownloadUrl(id: string): string {
+                     return AppConsts.remoteServiceBaseUrl + '/File/DownloadBinaryFile?id=' + id;
+                 }
+             "
+    },
+    {
+      "placeholder": "{{Components_For_Standalone_Here}}",
+      "content": "imports: [ModalDirective{{DateTime_Component_Here}}{{Json_Pipe_Component_Here}}]"
+    },
+    {
+      "placeholder": "{{DateTime_Component_Imports_Here}}",
+      "condition": "{{Has_DateTime_Type_Property}} == true",
+      "content": "import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';"
+    },
+    {
+      "placeholder": "{{DateTime_Component_Here}}",
+      "condition": "{{Has_DateTime_Type_Property}} == true",
+      "content": ", LuxonFormatPipe"
+    },
+    {
+      "placeholder": "{{Injector_Component_Import_Here}}",
+      "content": "inject,"
+    },
+    {
+      "placeholder": "{{View_And_Output_Child_Import_Here}}",
+      "content": ",viewChild, output"
+    },
+    {
+      "placeholder": "{{View_And_Output_Child_Inject_Here}}",
+      "content": "
+                readonly modal = viewChild<ModalDirective>('createOrEditModal');
+                readonly modalSave = output<any>();
+             "
+    },
+    {
+      "placeholder": "{{Signal_Syntax_Inject_Here}}",
+      "content": "()!"
+    },
+    {
+      "placeholder": "{{Modal_Signal_Import_Here}}",
+      "content": ", signal"
+    },
+    {
+      "placeholder": "{{Active_Def_Here}}",
+      "content": "readonly active = signal<boolean>(false);"
+    },
+    {
+      "placeholder": "{{Saving_Def_Here}}",
+      "content": "readonly saving = signal<boolean>(false);"
+    },
+    {
+      "placeholder": "{{Active_Set_True_Here}}",
+      "content": "this.active.set(true);"
+    },
+    {
+      "placeholder": "{{Active_Set_False_Here}}",
+      "content": "this.active.set(false);"
+    }
+  ],
+  "jsonClassTemplates": [
+    {
+      "placeholder": "{{Json_Pipe_Import_Here}}",
+      "preventDuplicate": true,
+      "content": "import { KeyValuePipe } from '@angular/common';"
+    },
+    {
+      "placeholder": "{{Json_Pipe_Component_Here}}",
+      "preventDuplicate": true,
+      "content": ", KeyValuePipe"
+    }
+  ]
+}

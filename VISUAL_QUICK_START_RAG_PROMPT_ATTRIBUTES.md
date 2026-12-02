@@ -1,0 +1,534 @@
+# Visual Quick Start: RAG Prompt Attributes
+
+## The Problem You Solved
+
+### Before: Hardcoded for One Use Case
+```
+? ChatSession contains appointment-specific fields
+? Adding new use cases = database migration
+? Not extensible
+? Bloated entity
+```
+
+### After: Abstract, Extensible Attributes
+```
+? PromptAttributesDto handles ANY use case
+? Send different attributes per request
+? Zero database changes
+? Unlimited extensibility
+```
+
+---
+
+## The Flow (Visual)
+
+```
+???????????????????????????????????????????????????????????????????????
+?                          FRONTEND                                  ?
+?  (React, Vue, Razor Pages, or any client)                          ?
+???????????????????????????????????????????????????????????????????????
+                         ?
+                         ? Builds PromptAttributesDto
+                         ?
+        ????????????????????????????????????
+        ?                                  ?
+        ?  PromptAttributesDto             ?
+        ?  ?? useCase: "sales"            ?
+        ?  ?? StringAttrs                 ?
+        ?  ?  ?? industry: "tech"         ?
+        ?  ?  ?? role: "cto"              ?
+        ?  ?? NumericAttrs                ?
+        ?  ?  ?? budget: 500000           ?
+        ?  ?  ?? teamSize: 200            ?
+        ?  ?? BooleanAttrs                ?
+        ?     ?? isUrgent: true           ?
+        ?                                  ?
+        ????????????????????????????????????
+                         ?
+                         ? API Request
+                         ?
+        ??????????????????????????????????????????
+        ?    WebChatAgentExecutorV2              ?
+        ?    .ExecuteAsync()                     ?
+        ?                                        ?
+        ?    Takes:                              ?
+        ?    - Dataset                           ?
+        ?    - UserMessage                       ?
+        ?    - ChatSession (optional)            ?
+        ?    - PromptAttributesDto (optional) ????? NEW PARAMETER
+        ?                                        ?
+        ????????????????????????????????????????
+                         ?
+                         ? Converts & Merges
+                         ?
+        ??????????????????????????????????????????????????????????
+        ?    PromptAttributesHelper.ToContextDictionary()        ?
+        ?                                                         ?
+        ?    Transforms:                                         ?
+        ?    {industry: "tech", budget: 500000}                 ?
+        ?                                                ?         ?
+        ?    {attr_str_industry: "tech",                        ?
+        ?     attr_num_budget: 500000}                          ?
+        ?                                                         ?
+        ?    Merges with ChatSession:                           ?
+        ?    sessionId, customerName, postalCode, ...           ?
+        ?                                                         ?
+        ???????????????????????????????????????????????????????????
+                         ?
+        ?????????????????????????????????????????????????????????????
+        ?              Combined Context Dictionary                  ?
+        ?  ??????????????????????????????????????????????????????????
+        ?                                                            ?
+        ?  From ChatSession:                                        ?
+        ?    sessionId: "abc123"                                   ?
+        ?    customerName: "John Smith"                            ?
+        ?    postalCode: "02134"                                   ?
+        ?                                                            ?
+        ?  From PromptAttributes:                                  ?
+        ?    useCase: "sales"                                      ?
+        ?    attr_str_industry: "tech"                             ?
+        ?    attr_str_role: "cto"                                  ?
+        ?    attr_num_budget: 500000                               ?
+        ?    attr_num_teamSize: 200                                ?
+        ?    attr_bool_isUrgent: true                              ?
+        ?    requestId: "req-12345"                                ?
+        ?                                                            ?
+        ?????????????????????????????????????????????????????????????
+                         ?
+                         ? Passes to Logic Engine
+                         ?
+        ????????????????????????????????????????????????????????
+        ?    WebChatLogicEngine.EvaluateLogicAsync()            ?
+        ?                                                        ?
+        ?    Evaluates Conditions:                              ?
+        ?                                                        ?
+        ?    Path 1: Enterprise Sales                           ?
+        ?    ?? attr_str_industry == "tech"       ? Matches   ?
+        ?    ?? attr_num_budget > 100000          ? Matches   ?
+        ?    ?? attr_num_teamSize > 100           ? Matches   ?
+        ?                                                        ?
+        ?    ? ALL CONDITIONS MET ? Execute Path!              ?
+        ?                                                        ?
+        ????????????????????????????????????????????????????????
+                         ?
+                         ? Executes Actions
+                         ?
+        ???????????????????????????????????????????????????????
+        ?   Action: RAG Search                                ?
+        ?   Query: "enterprise solutions for tech companies"  ?
+        ?   Query: "CTO team management {attr_teamSize}"      ?
+        ?   Query: "enterprise budget ${attr_num_budget}"     ?
+        ?                                                      ?
+        ?   Searches knowledge base ? Gets 5 chunks           ?
+        ?   Includes session context (customer name, etc.)    ?
+        ?   Includes prompt attributes in prompt              ?
+        ?                                                      ?
+        ?   Calls Claude AI with augmented prompt             ?
+        ?                                                      ?
+        ??????????????????????????????????????????????????????
+                          ?
+                          ?
+        ??????????????????????????????????????????????????????
+        ?   Personalized Response:                           ?
+        ?   "Hello John, here are enterprise solutions for"  ?
+        ?   "your tech company with 200 team members and"    ?
+        ?   "$500K budget..."                                ?
+        ?   [includes source links]                          ?
+        ?   [suggested follow-ups]                           ?
+        ?                                                      ?
+        ??????????????????????????????????????????????????????
+                          ?
+                          ?
+        ??????????????????????????????????????????????????????
+        ?   WebChatAgentResponseDto                          ?
+        ?   - messageText: "Hello John..."                   ?
+        ?   - suggestedFollowUps: ["...", "...", "..."]     ?
+        ?   - sourceReferences: [{url}, {url}, ...]          ?
+        ?   - success: true                                  ?
+        ?                                                      ?
+        ??????????????????????????????????????????????????????
+                          ?
+                          ? JSON Response
+                          ?
+        ????????????????????????????????????????????????????????
+        ?              FRONTEND                               ?
+        ?  Display personalized response to user              ?
+        ?  + Show source links                                ?
+        ?  + Show suggested follow-ups                        ?
+        ?  + Enable next question                             ?
+        ?                                                       ?
+        ????????????????????????????????????????????????????????
+```
+
+---
+
+## Attribute Types at a Glance
+
+### StringAttributes
+```json
+{
+  "stringAttributes": {
+    "industry": "manufacturing",
+    "department": "Engineering",
+    "issueCategory": "billing",
+    "severity": "high"
+  }
+}
+```
+? Use for: Categories, enums, names, keywords
+
+### NumericAttributes
+```json
+{
+  "numericAttributes": {
+    "budget": 250000,
+    "teamSize": 150,
+    "contractValue": 500000,
+    "lastActivityDays": 5
+  }
+}
+```
+? Use for: Quantities, money, durations, counts
+
+### DateTimeAttributes
+```json
+{
+  "dateTimeAttributes": {
+    "preferredDate": "2025-06-15T14:00:00Z",
+    "startDate": "2025-03-01",
+    "accountCreatedDate": "2023-01-15"
+  }
+}
+```
+? Use for: Dates, times, scheduling
+
+### BooleanAttributes
+```json
+{
+  "booleanAttributes": {
+    "isUrgent": true,
+    "isReturningCustomer": false,
+    "hasActiveContract": true,
+    "needsEquipment": true
+  }
+}
+```
+? Use for: Flags, yes/no, toggles
+
+### ComplexAttributes (JSON)
+```json
+{
+  "complexAttributes": {
+    "location": "{\"lat\":40.7128,\"lon\":-74.0060,\"city\":\"NYC\"}",
+    "preferences": "{\"theme\":\"dark\",\"language\":\"en\",\"timezone\":\"EST\"}"
+  }
+}
+```
+? Use for: Objects, nested structures
+
+### ArrayAttributes (JSON)
+```json
+{
+  "arrayAttributes": {
+    "tags": "[\"urgent\",\"vip\",\"enterprise\"]",
+    "products": "[\"Product A\",\"Product B\",\"Product C\"]",
+    "departments": "[\"Engineering\",\"Sales\",\"HR\"]"
+  }
+}
+```
+? Use for: Lists, collections, multiple values
+
+---
+
+## Routing Decision Tree
+
+```
+                    User Message
+                         ?
+                         ?
+            Build PromptAttributesDto
+                         ?
+            ???????????????????????????
+            ?                         ?
+            ?                         ?
+      useCase: "sales"        useCase: "support"
+            ?                         ?
+            ?? industry              ?? severity
+            ?? budget                ?? issueCategory
+            ?? teamSize              ?? existingCustomer
+            ?? productInterest
+                         ?
+                         ?
+            WebChatLogicEngine evaluates
+                         ?
+            ???????????????????????????
+            ?                         ?
+            ?                         ?
+      Path 1: Enterprise      Path 1: Critical Escalate
+      (budget > 100K)         (severity = critical)
+            ?                         ?
+            ?? Query: enterprise      ?? Route to specialist
+            ?? Prompt: tailored       ?? Escalate immediately
+            ?? Response: personalized ?? High priority
+                         ?
+                         ?
+            Return AgentResponseDto
+                         ?
+                         ?
+         Frontend displays response
+```
+
+---
+
+## Code Examples Side by Side
+
+### Frontend (Send)
+```javascript
+// Build attributes
+const attrs = {
+  useCase: "sales",
+  stringAttributes: {
+    industry: "tech",
+    productInterest: "enterprise"
+  },
+  numericAttributes: {
+    budget: 500000
+  }
+};
+
+// Send in API request
+fetch('/api/chat', {
+  body: JSON.stringify({
+    datasetId,
+    userMessage,
+    promptAttributes: attrs
+  })
+});
+```
+
+### Backend (Receive)
+```csharp
+// Route receives request
+var input = JsonConvert.DeserializeObject<
+    SendChatMessageWithAttributesInput>(json);
+
+// Executor uses attributes
+var response = await executor.ExecuteAsync(
+    dataset,
+    input.UserMessage,
+    chatSession,
+    input.PromptAttributes  // ? Here!
+);
+```
+
+### Logic Engine (Use)
+```json
+{
+  "conditions": [
+    {
+      "type": "equals",
+      "target": "attr_str_industry",
+      "value": "tech"
+    },
+    {
+      "type": "greaterThan",
+      "target": "attr_num_budget",
+      "value": 100000
+    }
+  ]
+}
+```
+
+### Helper (Access)
+```csharp
+// In your backend logic
+var industry = PromptAttributesHelper
+    .GetStringAttribute(context, "industry");
+
+var budget = PromptAttributesHelper
+    .GetNumericAttribute(context, "budget");
+
+var useCase = PromptAttributesHelper
+    .GetUseCase(context);
+```
+
+---
+
+## Real-World Examples
+
+### Example 1: Sales Inquiry
+```
+User: "I need enterprise solutions"
+         ?
+System detects: sales inquiry
+         ?
+Builds PromptAttributesDto:
+  useCase: "sales"
+  industry: "tech" (from context)
+  budget: 500000 (from form)
+  teamSize: 200 (from form)
+         ?
+Logic Engine matches:
+  "enterprise sales path"
+         ?
+Routes to enterprise sales prompt
+         ?
+Response: Enterprise-specific solutions
+```
+
+### Example 2: Support Ticket
+```
+User: "System is down"
+         ?
+System detects: technical issue
+         ?
+Builds PromptAttributesDto:
+  useCase: "support"
+  severity: "critical"
+  issueCategory: "technical"
+  existingCustomer: true
+         ?
+Logic Engine matches:
+  "critical escalation path"
+         ?
+Escalates immediately
+         ?
+Response: Emergency troubleshooting
+```
+
+### Example 3: Appointment Scheduling
+```
+User: "I need to schedule ASAP"
+         ?
+System detects: urgent appointment
+         ?
+Builds PromptAttributesDto:
+  useCase: "appointment"
+  isUrgent: true
+  preferVideo: false
+  location: "Boston"
+         ?
+Logic Engine matches:
+  "urgent in-person path"
+         ?
+Routes to urgent scheduling
+         ?
+Response: Same-day appointment options
+```
+
+---
+
+## Context Dictionary Structure
+
+```
+?? From ChatSession
+?  ?? sessionId
+?  ?? customerName
+?  ?? customerEmail
+?  ?? customerPhone
+?  ?? postalCode
+?  ?? county
+?  ?? appointmentStatus
+?  ?? lastActivityTime
+?  ?? isReturningCustomer
+?
+?? From PromptAttributes
+?  ?? useCase
+?  ?? requestId
+?  ?? attr_str_{key}    (string attributes)
+?  ?? attr_num_{key}    (numeric attributes)
+?  ?? attr_dt_{key}     (datetime attributes)
+?  ?? attr_bool_{key}   (boolean attributes)
+?  ?? attr_complex_{key}(complex objects)
+?  ?? attr_array_{key}  (arrays)
+?
+?? Standard
+   ?? userInput
+   ?? userInputLower
+   ?? timestamp
+
+All available in:
+- Condition evaluation
+- Action configuration
+- RAG query construction
+- Logging & telemetry
+```
+
+---
+
+## Typical Implementation Timeline
+
+```
+Day 1: Understand
+?? Read COMPLETE_SUMMARY_PROMPT_ATTRIBUTES.md
+?? Review architecture diagrams
+?? Q&A with team
+
+Day 2-3: Frontend Integration
+?? Set up API endpoint
+?? Create React/Vue component
+?? Build prompt attributes dynamically
+?? Test end-to-end
+
+Day 4-5: Logic Configuration
+?? Create JSON logic files
+?? Define routing conditions
+?? Upload to datasets
+?? Test routing decisions
+
+Day 6: Production
+?? Deploy all changes
+?? Verify in staging
+?? Monitor in production
+?? Collect user feedback
+```
+
+---
+
+## Success Indicators
+
+After implementation, you should see:
+
+? **Multiple use cases working**
+   - Sales, support, appointments, etc.
+
+? **Personalized responses**
+   - Different responses for different attributes
+
+? **Zero database changes**
+   - No migrations, no schema updates
+
+? **Intelligent routing**
+   - Conditions routing to different paths
+
+? **Extensible system**
+   - Adding new use cases = new attributes
+
+? **Happy users**
+   - Relevant, context-aware responses
+
+---
+
+## Troubleshooting Guide
+
+| Problem | Solution |
+|---------|----------|
+| Attributes not in context | Check PromptAttributesHelper.ToContextDictionary() |
+| Wrong path executing | Verify condition logic in JSON |
+| Attributes not visible | Check namespacing (attr_str_, attr_num_, etc.) |
+| RAG not using attributes | Check query string has {attr_...} placeholders |
+| No response | Check fallback path is defined |
+
+---
+
+## Next Steps
+
+1. **Read:** DOCUMENTATION_INDEX_PROMPT_ATTRIBUTES.md
+2. **Plan:** IMPLEMENTATION_CHECKLIST_PROMPT_ATTRIBUTES.md
+3. **Implement:** Follow the phase checklist
+4. **Test:** Verify each use case
+5. **Deploy:** Go to production
+
+---
+
+*This visual guide covers the complete RAG Prompt Attributes system in one page!*
