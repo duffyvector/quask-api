@@ -1,4 +1,5 @@
 ﻿using vectorapp.Configuration;
+using vectorapp.crm;
 using System;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -87,5 +88,15 @@ public class ChatSession : FullAuditedEntity<Guid>, IMayHaveTenant
 
     [ForeignKey("DatasetId")]
     public Dataset DatasetFk { get; set; }
+
+    public virtual Guid? ContactId { get; set; }
+
+    [ForeignKey("ContactId")]
+    public Contact ContactFk { get; set; }
+
+    /// <summary>
+    /// JSON array of images provided during this conversation.
+    /// </summary>
+    public virtual string ProvidedImagesJson { get; set; }
 
 }

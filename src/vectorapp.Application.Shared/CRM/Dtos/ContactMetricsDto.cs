@@ -21,4 +21,6 @@ public class ContactMetricsDto
     public int NumEmails { get; set; }
 
     public int NumTextMessages { get; set; }
+
+    public int NumAgentHistory { get; set; }
 }

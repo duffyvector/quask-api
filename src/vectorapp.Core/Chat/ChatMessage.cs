@@ -32,4 +32,9 @@ public class ChatMessage : CreationAuditedEntity<Guid>, IMayHaveTenant
     [ForeignKey("DatasetId")]
     public Configuration.Dataset DatasetFk { get; set; }
 
+    /// <summary>
+    /// JSON array of images provided with this turn.
+    /// </summary>
+    public virtual string ProvidedImagesJson { get; set; }
+
 }

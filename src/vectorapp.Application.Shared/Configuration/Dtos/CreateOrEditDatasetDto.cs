@@ -52,5 +52,8 @@ public class CreateOrEditDatasetDto : EntityDto<Guid?>
     [StringLength(500)]
     public virtual string ArchivePathTemplate { get; set; }
     public virtual Guid? StorageConnectionId { get; set; }
+    public virtual bool IsActive { get; set; } = true;
+    public virtual bool IsHidden { get; set; } = false;
+    public virtual bool UseWithContact { get; set; }
 
 }

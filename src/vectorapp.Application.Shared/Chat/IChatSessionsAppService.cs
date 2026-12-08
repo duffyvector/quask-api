@@ -27,4 +27,6 @@ public interface IChatSessionsAppService : IApplicationService
 
     Task<PagedResultDto<ChatSessionDatasetLookupTableDto>> GetAllDatasetForLookupTable(GetAllForLookupTableInput input);
 
+    Task<PagedResultDto<ChatSessionContactLookupTableDto>> GetAllContactForLookupTable(GetAllForLookupTableInput input);
+
 }

@@ -27,6 +27,20 @@ namespace vectorapp.EntityFrameworkCore;
 
 public class vectorappDbContext : AbpZeroDbContext<Tenant, Role, User, vectorappDbContext>, IOpenIddictDbContext
 {
+        public virtual DbSet<ContactAttachment> ContactAttachments { get; set; }
+
+        public virtual DbSet<GroupMember> GroupMembers { get; set; }
+
+        public virtual DbSet<Group> Groups { get; set; }
+
+        public virtual DbSet<CampaignAction> CampaignActions { get; set; }
+
+        public virtual DbSet<CampaignSubscriber> CampaignSubscribers { get; set; }
+
+        public virtual DbSet<CampaignAudience> CampaignAudiences { get; set; }
+
+        public virtual DbSet<Campaign> Campaigns { get; set; }
+
         public virtual DbSet<Appointment> Appointments { get; set; }
 
         public virtual DbSet<Opportunity> Opportunities { get; set; }
@@ -163,7 +177,42 @@ public class vectorappDbContext : AbpZeroDbContext<Tenant, Role, User, vectorapp
            
            
            
-            modelBuilder.Entity<Appointment>(a =>
+           
+           
+           
+           
+           
+           
+           
+            modelBuilder.Entity<ContactAttachment>(c =>
+            {
+                c.HasIndex(e => new { e.TenantId });
+            });
+ modelBuilder.Entity<GroupMember>(g =>
+            {
+                g.HasIndex(e => new { e.TenantId });
+            });
+ modelBuilder.Entity<Group>(g =>
+            {
+                g.HasIndex(e => new { e.TenantId });
+            });
+ modelBuilder.Entity<CampaignAction>(c =>
+            {
+                c.HasIndex(e => new { e.TenantId });
+            });
+ modelBuilder.Entity<CampaignSubscriber>(c =>
+            {
+                c.HasIndex(e => new { e.TenantId });
+            });
+ modelBuilder.Entity<CampaignAudience>(c =>
+            {
+                c.HasIndex(e => new { e.TenantId });
+            });
+ modelBuilder.Entity<Campaign>(c =>
+            {
+                c.HasIndex(e => new { e.TenantId });
+            });
+ modelBuilder.Entity<Appointment>(a =>
             {
                 a.HasIndex(e => new { e.TenantId });
             });
@@ -346,8 +395,13 @@ public class vectorappDbContext : AbpZeroDbContext<Tenant, Role, User, vectorapp
         modelBuilder.Entity<ChatSession>(c =>
                {
                    c.HasIndex(e => new { e.TenantId });
+                   c.HasIndex(e => e.ContactId);
                    c.Property(e => e.AppointmentNotes).HasMaxLength(1000);
                    c.Property(e => e.AppointmentStatus).HasMaxLength(50);
+                   c.HasOne(e => e.ContactFk)
+                       .WithMany()
+                       .HasForeignKey(e => e.ContactId)
+                       .OnDelete(DeleteBehavior.Restrict);
                });
         modelBuilder.Entity<ImportError>(i =>
                {
@@ -376,6 +430,11 @@ public class vectorappDbContext : AbpZeroDbContext<Tenant, Role, User, vectorapp
         modelBuilder.Entity<Prompt>(p =>
                {
                    p.HasIndex(e => new { e.TenantId });
+                   p.HasIndex(e => e.ContactId);
+                   p.HasOne(e => e.ContactFk)
+                       .WithMany()
+                       .HasForeignKey(e => e.ContactId)
+                       .OnDelete(DeleteBehavior.Restrict);
                });
         modelBuilder.Entity<Panel>(p =>
                {

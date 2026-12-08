@@ -62,6 +62,24 @@ internal static class CustomDtoMapper
 {
     public static void CreateMappings(IMapperConfigurationExpression configuration)
     {
+            configuration.CreateMap<CreateOrEditContactAttachmentDto, ContactAttachment>().ReverseMap();
+            configuration.CreateMap<ContactAttachmentDto, ContactAttachment>().ReverseMap();
+            configuration.CreateMap<CreateOrEditGroupMemberDto, GroupMember>().ReverseMap();
+            configuration.CreateMap<GroupMemberDto, GroupMember>().ReverseMap();
+            configuration.CreateMap<CreateGroupForLookupInput, Group>();
+            configuration.CreateMap<CreateOrEditGroupDto, Group>().ReverseMap();
+            configuration.CreateMap<GroupDto, Group>().ReverseMap();
+            configuration.CreateMap<CreateOrEditCampaignActionDto, CampaignAction>().ReverseMap();
+            configuration.CreateMap<CampaignActionDto, CampaignAction>().ReverseMap();
+            configuration.CreateMap<CreateHTMLTemplateForLookupInput, HTMLTemplate>();
+            configuration.CreateMap<CreateMessageTemplateForLookupInput, MessageTemplate>();
+            configuration.CreateMap<CreateOrEditCampaignSubscriberDto, CampaignSubscriber>().ReverseMap();
+            configuration.CreateMap<CampaignSubscriberDto, CampaignSubscriber>().ReverseMap();
+            configuration.CreateMap<CreateOrEditCampaignAudienceDto, CampaignAudience>().ReverseMap();
+            configuration.CreateMap<CampaignAudienceDto, CampaignAudience>().ReverseMap();
+            configuration.CreateMap<CreateCampaignForLookupInput, Campaign>();
+            configuration.CreateMap<CreateOrEditCampaignDto, Campaign>().ReverseMap();
+            configuration.CreateMap<CampaignDto, Campaign>().ReverseMap();
             configuration.CreateMap<CreateOrEditAppointmentDto, Appointment>().ReverseMap();
             configuration.CreateMap<AppointmentDto, Appointment>().ReverseMap();
             configuration.CreateMap<CreateContactForLookupInput, Contact>();

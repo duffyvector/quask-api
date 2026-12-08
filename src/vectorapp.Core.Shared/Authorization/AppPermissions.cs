@@ -6,6 +6,41 @@
 /// </summary>
 public static class AppPermissions
 {
+        public const string Pages_Administration_ContactAttachments = "Pages.Administration.ContactAttachments";
+        public const string Pages_Administration_ContactAttachments_Create = "Pages.Administration.ContactAttachments.Create";
+        public const string Pages_Administration_ContactAttachments_Edit = "Pages.Administration.ContactAttachments.Edit";
+        public const string Pages_Administration_ContactAttachments_Delete = "Pages.Administration.ContactAttachments.Delete";
+
+        public const string Pages_Administration_CampaignActions = "Pages.Administration.CampaignActions";
+        public const string Pages_Administration_CampaignActions_Create = "Pages.Administration.CampaignActions.Create";
+        public const string Pages_Administration_CampaignActions_Edit = "Pages.Administration.CampaignActions.Edit";
+        public const string Pages_Administration_CampaignActions_Delete = "Pages.Administration.CampaignActions.Delete";
+
+        public const string Pages_Administration_GroupMembers = "Pages.Administration.GroupMembers";
+        public const string Pages_Administration_GroupMembers_Create = "Pages.Administration.GroupMembers.Create";
+        public const string Pages_Administration_GroupMembers_Edit = "Pages.Administration.GroupMembers.Edit";
+        public const string Pages_Administration_GroupMembers_Delete = "Pages.Administration.GroupMembers.Delete";
+
+        public const string Pages_Administration_Groups = "Pages.Administration.Groups";
+        public const string Pages_Administration_Groups_Create = "Pages.Administration.Groups.Create";
+        public const string Pages_Administration_Groups_Edit = "Pages.Administration.Groups.Edit";
+        public const string Pages_Administration_Groups_Delete = "Pages.Administration.Groups.Delete";
+
+        public const string Pages_Administration_CampaignSubscribers = "Pages.Administration.CampaignSubscribers";
+        public const string Pages_Administration_CampaignSubscribers_Create = "Pages.Administration.CampaignSubscribers.Create";
+        public const string Pages_Administration_CampaignSubscribers_Edit = "Pages.Administration.CampaignSubscribers.Edit";
+        public const string Pages_Administration_CampaignSubscribers_Delete = "Pages.Administration.CampaignSubscribers.Delete";
+
+        public const string Pages_Administration_CampaignAudiences = "Pages.Administration.CampaignAudiences";
+        public const string Pages_Administration_CampaignAudiences_Create = "Pages.Administration.CampaignAudiences.Create";
+        public const string Pages_Administration_CampaignAudiences_Edit = "Pages.Administration.CampaignAudiences.Edit";
+        public const string Pages_Administration_CampaignAudiences_Delete = "Pages.Administration.CampaignAudiences.Delete";
+
+        public const string Pages_Administration_Campaigns = "Pages.Administration.Campaigns";
+        public const string Pages_Administration_Campaigns_Create = "Pages.Administration.Campaigns.Create";
+        public const string Pages_Administration_Campaigns_Edit = "Pages.Administration.Campaigns.Edit";
+        public const string Pages_Administration_Campaigns_Delete = "Pages.Administration.Campaigns.Delete";
+
         public const string Pages_Administration_Appointments = "Pages.Administration.Appointments";
         public const string Pages_Administration_Appointments_Create = "Pages.Administration.Appointments.Create";
         public const string Pages_Administration_Appointments_Edit = "Pages.Administration.Appointments.Edit";
@@ -47,7 +82,6 @@ public static class AppPermissions
         public const string Pages_Administration_EntityFieldOverrides_Create = "Pages.Administration.EntityFieldOverrides.Create";
         public const string Pages_Administration_EntityFieldOverrides_Edit = "Pages.Administration.EntityFieldOverrides.Edit";
         public const string Pages_Administration_EntityFieldOverrides_Delete = "Pages.Administration.EntityFieldOverrides.Delete";
-
 
     public const string Pages_ExportJobExecutions = "Pages.ExportJobExecutions";
     public const string Pages_ExportJobExecutions_Create = "Pages.ExportJobExecutions.Create";

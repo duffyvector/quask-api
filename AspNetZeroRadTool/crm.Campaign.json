@@ -1,0 +1,239 @@
+{
+  "MenuPosition": "admin",
+  "EntityName": "Campaign",
+  "EntityNamePlural": "Campaigns",
+  "RelativeNamespace": "crm",
+  "PrimaryKeyType": "Guid",
+  "BaseClass": "FullAuditedEntity",
+  "TableName": "Campaigns",
+  "AutoMigration": true,
+  "UpdateDatabase": true,
+  "CreateUserInterface": true,
+  "CreateViewOnly": true,
+  "CreateExcelExport": false,
+  "CreateExcelImport": false,
+  "CreateBulkDelete": false,
+  "CreateBulkExcelExport": false,
+  "CreateBulkUpdateBoolean": false,
+  "CreateBulkUpdateEnum": false,
+  "CreateBulkAssignLookup": false,
+  "CreateBulkCustomAction": false,
+  "IsRegenerate": true,
+  "IsNonModalCRUDPage": false,
+  "IsMasterDetailPage": false,
+  "GenerateOverridableEntity": false,
+  "GenerateUnitTest": false,
+  "GenerateUiTest": false,
+  "GenerateMobile": false,
+  "CreateMauiView": false,
+  "EntityHistory": true,
+  "IsLoadedFromDatabase": false,
+  "PagePermission": {
+    "Host": true,
+    "Tenant": true
+  },
+  "Properties": [
+    {
+      "Name": "Name",
+      "Type": "string",
+      "MaxLength": 200,
+      "MinLength": 1,
+      "Range": {
+        "IsRangeSet": false,
+        "MinimumValue": 0,
+        "MaximumValue": 0
+      },
+      "Required": true,
+      "Nullable": false,
+      "Regex": "",
+      "IsMultiLingual": false,
+      "UserInterface": {
+        "AdvancedFilter": true,
+        "List": true,
+        "ListMaui": true,
+        "CreateOrUpdate": true
+      },
+      "ViewType": null,
+      "AdditionalData": {}
+    },
+    {
+      "Name": "Description",
+      "Type": "string",
+      "MaxLength": 2000,
+      "MinLength": 1,
+      "Range": {
+        "IsRangeSet": false,
+        "MinimumValue": 0,
+        "MaximumValue": 0
+      },
+      "Required": false,
+      "Nullable": false,
+      "Regex": "",
+      "IsMultiLingual": false,
+      "UserInterface": {
+        "AdvancedFilter": true,
+        "List": true,
+        "ListMaui": true,
+        "CreateOrUpdate": true
+      },
+      "ViewType": null,
+      "AdditionalData": {}
+    },
+    {
+      "Name": "CampaignType",
+      "Type": "CampaignType",
+      "MaxLength": -1,
+      "MinLength": -1,
+      "Range": {
+        "IsRangeSet": false,
+        "MinimumValue": 0,
+        "MaximumValue": 0
+      },
+      "Required": true,
+      "Nullable": false,
+      "Regex": "",
+      "IsMultiLingual": false,
+      "UserInterface": {
+        "AdvancedFilter": true,
+        "List": true,
+        "ListMaui": true,
+        "CreateOrUpdate": true
+      },
+      "ViewType": null,
+      "AdditionalData": {}
+    },
+    {
+      "Name": "CampaignEntityType",
+      "Type": "CampaignEntityType",
+      "MaxLength": -1,
+      "MinLength": -1,
+      "Range": {
+        "IsRangeSet": false,
+        "MinimumValue": 0,
+        "MaximumValue": 0
+      },
+      "Required": true,
+      "Nullable": false,
+      "Regex": "",
+      "IsMultiLingual": false,
+      "UserInterface": {
+        "AdvancedFilter": true,
+        "List": true,
+        "ListMaui": true,
+        "CreateOrUpdate": true
+      },
+      "ViewType": null,
+      "AdditionalData": {}
+    },
+    {
+      "Name": "CampaignStatus",
+      "Type": "CampaignStatus",
+      "MaxLength": -1,
+      "MinLength": -1,
+      "Range": {
+        "IsRangeSet": false,
+        "MinimumValue": 0,
+        "MaximumValue": 0
+      },
+      "Required": true,
+      "Nullable": false,
+      "Regex": "",
+      "IsMultiLingual": false,
+      "UserInterface": {
+        "AdvancedFilter": true,
+        "List": true,
+        "ListMaui": true,
+        "CreateOrUpdate": true
+      },
+      "ViewType": null,
+      "AdditionalData": {}
+    }
+  ],
+  "NavigationProperties": [],
+  "NavigationPropertyOneToManyTables": [],
+  "EnumDefinitions": [
+    {
+      "Name": "CampaignType",
+      "Namespace": "",
+      "EnumProperties": [
+        {
+          "Name": "Transactional",
+          "Value": 0
+        },
+        {
+          "Name": "Marketing",
+          "Value": 1
+        }
+      ]
+    },
+    {
+      "Name": "CampaignStatus",
+      "Namespace": "",
+      "EnumProperties": [
+        {
+          "Name": "Active",
+          "Value": 0
+        },
+        {
+          "Name": "Paused",
+          "Value": 1
+        },
+        {
+          "Name": "Inactive",
+          "Value": 2
+        }
+      ]
+    },
+    {
+      "Name": "CampaignEntityType",
+      "Namespace": "",
+      "EnumProperties": [
+        {
+          "Name": "Contact",
+          "Value": 0
+        },
+        {
+          "Name": "Opportunity",
+          "Value": 1
+        },
+        {
+          "Name": "Appointment_Sales",
+          "Value": 2
+        },
+        {
+          "Name": "Quote",
+          "Value": 5
+        },
+        {
+          "Name": "Contract",
+          "Value": 6
+        },
+        {
+          "Name": "Project",
+          "Value": 7
+        },
+        {
+          "Name": "Service",
+          "Value": 8
+        },
+        {
+          "Name": "Appointment_Project",
+          "Value": 9
+        },
+        {
+          "Name": "Appointment_Service",
+          "Value": 10
+        },
+        {
+          "Name": "User",
+          "Value": 11
+        }
+      ]
+    }
+  ],
+  "JsonClassDefinitions": [],
+  "TemplateVariants": {
+    "PageTemplate": "",
+    "CreateEditTemplate": ""
+  }
+}

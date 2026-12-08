@@ -17,4 +17,6 @@ public class GetAllChatMessagesInput : PagedAndSortedResultRequestDto
 
     public Guid? DatasetIdFilter { get; set; }
 
+    public Guid? ChatSessionIdFilter { get; set; }
+
 }

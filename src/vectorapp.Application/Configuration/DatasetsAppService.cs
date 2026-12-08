@@ -29,6 +29,8 @@ using vectorapp.Configuration.Agents;
 using vectorapp.Authorization.Roles;
 using Abp.Dependency;
 using vectorapp.Chat;
+using vectorapp.crm;
+using Azure.Storage.Blobs.Models;
 
 namespace vectorapp.Configuration;
 
@@ -63,10 +65,13 @@ public class AnthropicResponse
 }
 
 [AbpAuthorize(AppPermissions.Pages_Datasets)]
-public class DatasetsAppService : vectorappAppServiceBase, IDatasetsAppService
+public partial class DatasetsAppService : vectorappAppServiceBase, IDatasetsAppService
 {
     private readonly IRepository<Dataset, Guid> _datasetRepository;
     private readonly IRepository<Prompt, Guid> _promptRepository;
+    private readonly IRepository<ChatSession, Guid> _chatSessionRepository;
+    private readonly IRepository<ChatMessage, Guid> _chatMessageRepository;
+    private readonly IRepository<Contact, Guid> _contactRepository;
     private readonly IRepository<DatasetRole, Guid> _datasetRoleRepository;
     private readonly IRepository<EmailTemplate, Guid> _lookupEmailTemplateRepository;
     private readonly IRepository<Connection, Guid> _lookupStorageConnectionRepository;
@@ -84,10 +89,16 @@ public class DatasetsAppService : vectorappAppServiceBase, IDatasetsAppService
         IDatasetsExcelExporter datasetsExcelExporter,
         IAppConfigurationAccessor appConfigurationAccessor,
         IAgentOrchestrator agentOrchestrator,
-        RoleManager roleManager)
+        RoleManager roleManager,
+        IRepository<ChatSession, Guid> chatSessionRepository,
+        IRepository<ChatMessage, Guid> chatMessageRepository,
+        IRepository<Contact, Guid> contactRepository)
     {
         _datasetRepository = datasetRepository;
         _promptRepository = promptRepository;
+        _chatSessionRepository = chatSessionRepository;
+        _chatMessageRepository = chatMessageRepository;
+        _contactRepository = contactRepository;
         _datasetRoleRepository = datasetRoleRepository;
         _datasetsExcelExporter = datasetsExcelExporter;
         _appConfiguration = appConfigurationAccessor.Configuration;
@@ -104,7 +115,11 @@ public class DatasetsAppService : vectorappAppServiceBase, IDatasetsAppService
                     .WhereIf(!string.IsNullOrWhiteSpace(input.Filter), e => false || e.Name.Contains(input.Filter) || e.SystemPrompt.Contains(input.Filter) || e.ConnectionString.Contains(input.Filter) || e.ConnectionType.Contains(input.Filter))
                         .WhereIf(!string.IsNullOrWhiteSpace(input.NameFilter), e => e.Name.Contains(input.NameFilter))
                         .WhereIf(!string.IsNullOrWhiteSpace(input.SystemPromptFilter), e => e.SystemPrompt.Contains(input.SystemPromptFilter))
-                        .WhereIf(!string.IsNullOrWhiteSpace(input.AgentTypeFilter), e => e.AgentType.Contains(input.AgentTypeFilter));
+                        .WhereIf(!string.IsNullOrWhiteSpace(input.AgentTypeFilter), e => e.AgentType.Contains(input.AgentTypeFilter))
+                        .WhereIf(input.IsActiveFilter.HasValue, e => e.IsActive == input.IsActiveFilter.Value)
+                        .WhereIf(!input.IsActiveFilter.HasValue, e => e.IsActive == true)
+                        .WhereIf(input.IsHiddenFilter.HasValue, e => e.IsHidden == input.IsHiddenFilter.Value)
+                        .WhereIf(!input.IsHiddenFilter.HasValue, e => e.IsHidden == false);
 
         var pagedAndFilteredDatasets = filteredDatasets
             .OrderBy(input.Sorting ?? "id asc")
@@ -125,7 +140,10 @@ public class DatasetsAppService : vectorappAppServiceBase, IDatasetsAppService
                            ReportHeader = o.ReportHeader,
                            ReportFooter = o.ReportFooter,
                            EmailTemplateId = o.EmailTemplateId,
-                           ArchivePathTemplate = o.ArchivePathTemplate
+                           ArchivePathTemplate = o.ArchivePathTemplate,
+                           IsActive = o.IsActive,
+                           IsHidden = o.IsHidden,
+                           UseWithContact = o.UseWithContact
 
                        };
 
@@ -152,7 +170,10 @@ public class DatasetsAppService : vectorappAppServiceBase, IDatasetsAppService
                     ReportHeader = o.ReportHeader,
                     ReportFooter = o.ReportFooter,
                     EmailTemplateId = o.EmailTemplateId,
-                    ArchivePathTemplate = o.ArchivePathTemplate
+                    ArchivePathTemplate = o.ArchivePathTemplate,
+                    IsActive = o.IsActive,
+                    IsHidden = o.IsHidden,
+                    UseWithContact = o.UseWithContact
 
                 }
             };
@@ -311,21 +332,7 @@ public class DatasetsAppService : vectorappAppServiceBase, IDatasetsAppService
             input.ChatSessionId,
             input.Images);
 
-        // If images provided, attach them to WebChat response
-        if (input.Images?.Count > 0 && response is WebChatAgentResponseDto webChatResponse)
-        {
-            webChatResponse.Images = input.Images.Select(img => new WebChatImageDto
-            {
-                ImageBase64 = img.ImageBase64,
-                MimeType = img.MimeType,
-                FileName = img.FileName,
-                Width = img.Width,
-                Height = img.Height
-                // StorageUrl would be populated if we upload to blob storage
-            }).ToList();
-
-            Logger.Info($"Attached {webChatResponse.Images.Count} image(s) to response");
-        }
+        await AssociateConversationAsync(dataset, input, response);
 
         return response;
     }

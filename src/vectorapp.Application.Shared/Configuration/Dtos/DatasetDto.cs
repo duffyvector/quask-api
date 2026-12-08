@@ -49,5 +49,8 @@ public class DatasetDto : EntityDto<Guid>
     /// </summary>
     public string ArchivePathTemplate { get; set; }
     public Guid? StorageConnectionId { get; set; }
+    public virtual bool IsActive { get; set; } = true;
+    public virtual bool IsHidden { get; set; } = false;
+    public virtual bool UseWithContact { get; set; }
 
 }

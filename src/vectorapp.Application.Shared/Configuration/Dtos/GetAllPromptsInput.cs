@@ -11,4 +11,6 @@ public class GetAllPromptsInput : PagedAndSortedResultRequestDto
 
     public Guid? DatasetIdFilter { get; set; }
 
+    public Guid? ContactIdFilter { get; set; }
+
 }

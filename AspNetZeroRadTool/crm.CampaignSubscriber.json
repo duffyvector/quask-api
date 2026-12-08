@@ -1,0 +1,87 @@
+{
+  "MenuPosition": "admin",
+  "EntityName": "CampaignSubscriber",
+  "EntityNamePlural": "CampaignSubscribers",
+  "RelativeNamespace": "crm",
+  "PrimaryKeyType": "Guid",
+  "BaseClass": "FullAuditedEntity",
+  "TableName": "CampaignSubscribers",
+  "AutoMigration": true,
+  "UpdateDatabase": true,
+  "CreateUserInterface": true,
+  "CreateViewOnly": true,
+  "CreateExcelExport": false,
+  "CreateExcelImport": false,
+  "CreateBulkDelete": false,
+  "CreateBulkExcelExport": false,
+  "CreateBulkUpdateBoolean": false,
+  "CreateBulkUpdateEnum": false,
+  "CreateBulkAssignLookup": false,
+  "CreateBulkCustomAction": false,
+  "IsRegenerate": true,
+  "IsNonModalCRUDPage": false,
+  "IsMasterDetailPage": false,
+  "GenerateOverridableEntity": false,
+  "GenerateUnitTest": false,
+  "GenerateUiTest": false,
+  "GenerateMobile": false,
+  "CreateMauiView": false,
+  "EntityHistory": true,
+  "IsLoadedFromDatabase": false,
+  "PagePermission": {
+    "Host": true,
+    "Tenant": true
+  },
+  "Properties": [],
+  "NavigationProperties": [
+    {
+      "Namespace": "Contactmanagement",
+      "ForeignEntityName": "Contact",
+      "ForeignEntityNamePlural": "Contacts",
+      "IdType": "Guid",
+      "IsNullable": true,
+      "PropertyName": "ContactId",
+      "DisplayPropertyName": "FirstName",
+      "DuplicationNumber": 0,
+      "RelationType": "single",
+      "ViewType": "LookupTable",
+      "IsGeneratedByMasterPage": false,
+      "IsMultiLingual": false,
+      "DisplayPropertyNameInfos": {
+        "MergeFormat": null,
+        "DisplayProperties": {
+          "FirstName": "string"
+        }
+      },
+      "ParentNavigationPropertyName": ""
+    },
+    {
+      "Namespace": "Authorization.Users",
+      "ForeignEntityName": "User",
+      "ForeignEntityNamePlural": "Users",
+      "IdType": "long",
+      "IsNullable": true,
+      "PropertyName": "SubscriberUserId",
+      "DisplayPropertyName": "Name",
+      "DuplicationNumber": 0,
+      "RelationType": "single",
+      "ViewType": "LookupTable",
+      "IsGeneratedByMasterPage": false,
+      "IsMultiLingual": false,
+      "DisplayPropertyNameInfos": {
+        "MergeFormat": null,
+        "DisplayProperties": {
+          "Name": "string"
+        }
+      },
+      "ParentNavigationPropertyName": ""
+    }
+  ],
+  "NavigationPropertyOneToManyTables": [],
+  "EnumDefinitions": [],
+  "JsonClassDefinitions": [],
+  "TemplateVariants": {
+    "PageTemplate": "",
+    "CreateEditTemplate": ""
+  }
+}

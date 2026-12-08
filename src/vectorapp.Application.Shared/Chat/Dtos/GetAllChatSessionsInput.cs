@@ -37,4 +37,6 @@ public class GetAllChatSessionsInput : PagedAndSortedResultRequestDto
 
     public Guid? DatasetIdFilter { get; set; }
 
+    public Guid? ContactIdFilter { get; set; }
+
 }

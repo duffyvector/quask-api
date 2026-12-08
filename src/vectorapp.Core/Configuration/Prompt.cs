@@ -1,4 +1,5 @@
 ﻿using vectorapp.Configuration;
+using vectorapp.crm;
 using System;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -23,5 +24,15 @@ public class Prompt : FullAuditedEntity<Guid>, IMayHaveTenant
 
     [ForeignKey("DatasetId")]
     public Dataset DatasetFk { get; set; }
+
+    public virtual Guid? ContactId { get; set; }
+
+    [ForeignKey("ContactId")]
+    public Contact ContactFk { get; set; }
+
+    /// <summary>
+    /// JSON array of images provided with this prompt.
+    /// </summary>
+    public virtual string ProvidedImagesJson { get; set; }
 
 }

@@ -15,4 +15,6 @@ public class PromptDto : EntityDto<Guid>
 
     public Guid? DatasetId { get; set; }
 
+    public Guid? ContactId { get; set; }
+
 }

@@ -1,0 +1,88 @@
+{
+  "MenuPosition": "admin",
+  "EntityName": "GroupMember",
+  "EntityNamePlural": "GroupMembers",
+  "RelativeNamespace": "Configuration",
+  "PrimaryKeyType": "Guid",
+  "BaseClass": "FullAuditedEntity",
+  "TableName": "",
+  "AutoMigration": true,
+  "UpdateDatabase": true,
+  "CreateUserInterface": true,
+  "CreateViewOnly": true,
+  "CreateExcelExport": false,
+  "CreateExcelImport": false,
+  "CreateBulkDelete": false,
+  "CreateBulkExcelExport": false,
+  "CreateBulkUpdateBoolean": false,
+  "CreateBulkUpdateEnum": false,
+  "CreateBulkAssignLookup": false,
+  "CreateBulkCustomAction": false,
+  "IsRegenerate": true,
+  "IsNonModalCRUDPage": false,
+  "IsMasterDetailPage": false,
+  "GenerateOverridableEntity": false,
+  "GenerateUnitTest": false,
+  "GenerateUiTest": false,
+  "GenerateMobile": false,
+  "CreateMauiView": false,
+  "EntityHistory": false,
+  "IsLoadedFromDatabase": false,
+  "PagePermission": {
+    "Host": false,
+    "Tenant": true
+  },
+  "Properties": [],
+  "NavigationProperties": [
+    {
+      "Namespace": "Authorization.Users",
+      "ForeignEntityName": "User",
+      "ForeignEntityNamePlural": "Users",
+      "IdType": "long",
+      "IsNullable": false,
+      "PropertyName": "UserId",
+      "DisplayPropertyName": "Surname",
+      "DuplicationNumber": 0,
+      "RelationType": "single",
+      "ViewType": "LookupTable",
+      "IsGeneratedByMasterPage": false,
+      "IsMultiLingual": false,
+      "DisplayPropertyNameInfos": {
+        "MergeFormat": null,
+        "DisplayProperties": {
+          "Surname": "string"
+        }
+      },
+      "ParentNavigationPropertyName": "",
+      "id": "8eb1fda9-04b7-4241-9a6d-d6fa4e6e8e8b"
+    },
+    {
+      "Namespace": "Configuration",
+      "ForeignEntityName": "Group",
+      "ForeignEntityNamePlural": "Groups",
+      "IdType": "Guid",
+      "IsNullable": false,
+      "PropertyName": "GroupId",
+      "DisplayPropertyName": "Name",
+      "DuplicationNumber": 0,
+      "RelationType": "single",
+      "ViewType": "LookupTable",
+      "IsGeneratedByMasterPage": false,
+      "IsMultiLingual": false,
+      "DisplayPropertyNameInfos": {
+        "MergeFormat": null,
+        "DisplayProperties": {
+          "Name": "string"
+        }
+      },
+      "ParentNavigationPropertyName": ""
+    }
+  ],
+  "NavigationPropertyOneToManyTables": [],
+  "EnumDefinitions": [],
+  "JsonClassDefinitions": [],
+  "TemplateVariants": {
+    "PageTemplate": "",
+    "CreateEditTemplate": ""
+  }
+}

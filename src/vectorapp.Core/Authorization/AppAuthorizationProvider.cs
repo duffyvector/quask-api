@@ -36,8 +36,6 @@ public class AppAuthorizationProvider : AuthorizationProvider
             opportunities.CreateChildPermission(AppPermissions.Pages_Opportunities_Delete, L("DeleteOpportunity"));
             opportunities.CreateChildPermission(AppPermissions.Pages_Opportunities_ManageViews, L("ManageViewsOpportunity"));
 
-
-
         var exportJobExecutions = pages.CreateChildPermission(AppPermissions.Pages_ExportJobExecutions, L("ExportJobExecutions"));
         exportJobExecutions.CreateChildPermission(AppPermissions.Pages_ExportJobExecutions_Create, L("CreateNewExportJobExecution"));
         exportJobExecutions.CreateChildPermission(AppPermissions.Pages_ExportJobExecutions_Edit, L("EditExportJobExecution"));
@@ -193,12 +191,49 @@ public class AppAuthorizationProvider : AuthorizationProvider
 
         var administration = pages.CreateChildPermission(AppPermissions.Pages_Administration, L("Administration"));
 
+            var contactAttachments = administration.CreateChildPermission(AppPermissions.Pages_Administration_ContactAttachments, L("ContactAttachments"));
+            contactAttachments.CreateChildPermission(AppPermissions.Pages_Administration_ContactAttachments_Create, L("CreateNewContactAttachment"));
+            contactAttachments.CreateChildPermission(AppPermissions.Pages_Administration_ContactAttachments_Edit, L("EditContactAttachment"));
+            contactAttachments.CreateChildPermission(AppPermissions.Pages_Administration_ContactAttachments_Delete, L("DeleteContactAttachment"));
+
+
+
+            var campaignActions = administration.CreateChildPermission(AppPermissions.Pages_Administration_CampaignActions, L("CampaignActions"));
+            campaignActions.CreateChildPermission(AppPermissions.Pages_Administration_CampaignActions_Create, L("CreateNewCampaignAction"));
+            campaignActions.CreateChildPermission(AppPermissions.Pages_Administration_CampaignActions_Edit, L("EditCampaignAction"));
+            campaignActions.CreateChildPermission(AppPermissions.Pages_Administration_CampaignActions_Delete, L("DeleteCampaignAction"));
+
+
+
+            var groupMembers = administration.CreateChildPermission(AppPermissions.Pages_Administration_GroupMembers, L("GroupMembers"), multiTenancySides: MultiTenancySides.Tenant);
+            groupMembers.CreateChildPermission(AppPermissions.Pages_Administration_GroupMembers_Create, L("CreateNewGroupMember"), multiTenancySides: MultiTenancySides.Tenant);
+            groupMembers.CreateChildPermission(AppPermissions.Pages_Administration_GroupMembers_Edit, L("EditGroupMember"), multiTenancySides: MultiTenancySides.Tenant);
+            groupMembers.CreateChildPermission(AppPermissions.Pages_Administration_GroupMembers_Delete, L("DeleteGroupMember"), multiTenancySides: MultiTenancySides.Tenant);
+
+            var groups = administration.CreateChildPermission(AppPermissions.Pages_Administration_Groups, L("Groups"));
+            groups.CreateChildPermission(AppPermissions.Pages_Administration_Groups_Create, L("CreateNewGroup"));
+            groups.CreateChildPermission(AppPermissions.Pages_Administration_Groups_Edit, L("EditGroup"));
+            groups.CreateChildPermission(AppPermissions.Pages_Administration_Groups_Delete, L("DeleteGroup"));
+
+            var campaignSubscribers = administration.CreateChildPermission(AppPermissions.Pages_Administration_CampaignSubscribers, L("CampaignSubscribers"));
+            campaignSubscribers.CreateChildPermission(AppPermissions.Pages_Administration_CampaignSubscribers_Create, L("CreateNewCampaignSubscriber"));
+            campaignSubscribers.CreateChildPermission(AppPermissions.Pages_Administration_CampaignSubscribers_Edit, L("EditCampaignSubscriber"));
+            campaignSubscribers.CreateChildPermission(AppPermissions.Pages_Administration_CampaignSubscribers_Delete, L("DeleteCampaignSubscriber"));
+
+            var campaignAudiences = administration.CreateChildPermission(AppPermissions.Pages_Administration_CampaignAudiences, L("CampaignAudiences"));
+            campaignAudiences.CreateChildPermission(AppPermissions.Pages_Administration_CampaignAudiences_Create, L("CreateNewCampaignAudience"));
+            campaignAudiences.CreateChildPermission(AppPermissions.Pages_Administration_CampaignAudiences_Edit, L("EditCampaignAudience"));
+            campaignAudiences.CreateChildPermission(AppPermissions.Pages_Administration_CampaignAudiences_Delete, L("DeleteCampaignAudience"));
+
+            var campaigns = administration.CreateChildPermission(AppPermissions.Pages_Administration_Campaigns, L("Campaigns"));
+            campaigns.CreateChildPermission(AppPermissions.Pages_Administration_Campaigns_Create, L("CreateNewCampaign"));
+            campaigns.CreateChildPermission(AppPermissions.Pages_Administration_Campaigns_Edit, L("EditCampaign"));
+            campaigns.CreateChildPermission(AppPermissions.Pages_Administration_Campaigns_Delete, L("DeleteCampaign"));
+
             var appointments = administration.CreateChildPermission(AppPermissions.Pages_Administration_Appointments, L("Appointments"));
             appointments.CreateChildPermission(AppPermissions.Pages_Administration_Appointments_Create, L("CreateNewAppointment"));
             appointments.CreateChildPermission(AppPermissions.Pages_Administration_Appointments_Edit, L("EditAppointment"));
             appointments.CreateChildPermission(AppPermissions.Pages_Administration_Appointments_Delete, L("DeleteAppointment"));
-
-
 
             var opportunitySources = administration.CreateChildPermission(AppPermissions.Pages_Administration_OpportunitySources, L("OpportunitySources"));
             opportunitySources.CreateChildPermission(AppPermissions.Pages_Administration_OpportunitySources_Create, L("CreateNewOpportunitySource"));
@@ -206,35 +241,25 @@ public class AppAuthorizationProvider : AuthorizationProvider
             opportunitySources.CreateChildPermission(AppPermissions.Pages_Administration_OpportunitySources_Delete, L("DeleteOpportunitySource"));
             opportunitySources.CreateChildPermission(AppPermissions.Pages_Administration_OpportunitySources_ManageViews, L("ManageViewOpportunitySource"));
 
-
-
             var productCategories = administration.CreateChildPermission(AppPermissions.Pages_Administration_ProductCategories, L("ProductCategories"));
             productCategories.CreateChildPermission(AppPermissions.Pages_Administration_ProductCategories_Create, L("CreateNewProductCategory"));
             productCategories.CreateChildPermission(AppPermissions.Pages_Administration_ProductCategories_Edit, L("EditProductCategory"));
             productCategories.CreateChildPermission(AppPermissions.Pages_Administration_ProductCategories_Delete, L("DeleteProductCategory"));
-
-
 
             var assetRepos = administration.CreateChildPermission(AppPermissions.Pages_Administration_AssetRepos, L("AssetRepos"));
             assetRepos.CreateChildPermission(AppPermissions.Pages_Administration_AssetRepos_Create, L("CreateNewAssetRepo"));
             assetRepos.CreateChildPermission(AppPermissions.Pages_Administration_AssetRepos_Edit, L("EditAssetRepo"));
             assetRepos.CreateChildPermission(AppPermissions.Pages_Administration_AssetRepos_Delete, L("DeleteAssetRepo"));
 
-
-
             var templateRecordTypes = administration.CreateChildPermission(AppPermissions.Pages_Administration_TemplateRecordTypes, L("TemplateRecordTypes"));
             templateRecordTypes.CreateChildPermission(AppPermissions.Pages_Administration_TemplateRecordTypes_Create, L("CreateNewTemplateRecordType"));
             templateRecordTypes.CreateChildPermission(AppPermissions.Pages_Administration_TemplateRecordTypes_Edit, L("EditTemplateRecordType"));
             templateRecordTypes.CreateChildPermission(AppPermissions.Pages_Administration_TemplateRecordTypes_Delete, L("DeleteTemplateRecordType"));
 
-
-
             var textMessageOutboxes = administration.CreateChildPermission(AppPermissions.Pages_Administration_TextMessageOutboxes, L("TextMessageOutboxes"));
             textMessageOutboxes.CreateChildPermission(AppPermissions.Pages_Administration_TextMessageOutboxes_Create, L("CreateNewTextMessageOutbox"));
             textMessageOutboxes.CreateChildPermission(AppPermissions.Pages_Administration_TextMessageOutboxes_Edit, L("EditTextMessageOutbox"));
             textMessageOutboxes.CreateChildPermission(AppPermissions.Pages_Administration_TextMessageOutboxes_Delete, L("DeleteTextMessageOutbox"));
-
-
 
         var roles = administration.CreateChildPermission(AppPermissions.Pages_Administration_Roles, L("Roles"));
         roles.CreateChildPermission(AppPermissions.Pages_Administration_Roles_Create, L("CreatingNewRole"));

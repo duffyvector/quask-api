@@ -40,4 +40,6 @@ public class GetAllChatSessionsForExcelInput : IExcelColumnSelectionInput
     public string DatasetNameFilter { get; set; }
     public Guid DatasetIdFilter { get; set; }
 
+    public Guid? ContactIdFilter { get; set; }
+
 }

@@ -27,6 +27,12 @@ public class ExecuteAgentWithImagesInput
     public Guid? ChatSessionId { get; set; }
 
     /// <summary>
+    /// Optional contact to associate with this conversation.
+    /// Stored only when the dataset UseWithContact flag is true.
+    /// </summary>
+    public Guid? ContactId { get; set; }
+
+    /// <summary>
     /// Images to include with the prompt.
     /// The agent can use these images to answer questions about them.
     /// </summary>

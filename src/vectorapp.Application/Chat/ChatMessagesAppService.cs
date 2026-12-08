@@ -59,7 +59,8 @@ public class ChatMessagesAppService(
                         .WhereIf(!string.IsNullOrWhiteSpace(input.ContentFilter), e => e.Content.Contains(input.ContentFilter))
                         .WhereIf(!string.IsNullOrWhiteSpace(input.MessageRoleFilter), e => e.MessageRole.Contains(input.MessageRoleFilter))
                         .WhereIf(!string.IsNullOrWhiteSpace(input.ChatSessionNameFilter), e => e.ChatSessionFk != null && e.ChatSessionFk.Name == input.ChatSessionNameFilter)
-                        .WhereIf(input.DatasetIdFilter != null, e => e.DatasetId == input.DatasetIdFilter);
+                        .WhereIf(input.DatasetIdFilter != null, e => e.DatasetId == input.DatasetIdFilter)
+                        .WhereIf(input.ChatSessionIdFilter != null, e => e.ChatSessionId == input.ChatSessionIdFilter);
 
         var pagedAndFilteredChatMessages = filteredChatMessages
             .OrderBy(input.Sorting ?? "id asc")
@@ -78,6 +79,9 @@ public class ChatMessagesAppService(
                                o.StateAtSend,
                                o.Content,
                                o.MessageRole,
+                               o.ChatSessionId,
+                               o.DatasetId,
+                               o.ProvidedImagesJson,
                                Id = o.Id,
                                ChatSessionName = s1 == null || s1.Name == null ? "" : s1.Name.ToString(),
                                DatasetName = s2 == null || s2.Name == null ? "" : s2.Name.ToString()
@@ -98,6 +102,9 @@ public class ChatMessagesAppService(
                     StateAtSend = o.StateAtSend,
                     Content = o.Content,
                     MessageRole = o.MessageRole,
+                    ChatSessionId = o.ChatSessionId,
+                    DatasetId = o.DatasetId,
+                    Images = ProvidedImageJson.Deserialize(o.ProvidedImagesJson),
                     Id = o.Id,
                 },
                 ChatSessionName = o.ChatSessionName,
@@ -119,6 +126,7 @@ public class ChatMessagesAppService(
         var chatMessage = await _chatMessageRepository.GetAsync(input.Id);
 
         var output = new GetChatMessageForViewDto { ChatMessage = ObjectMapper.Map<ChatMessageDto>(chatMessage) };
+        output.ChatMessage.Images = ProvidedImageJson.Deserialize(chatMessage.ProvidedImagesJson);
 
         if (output.ChatMessage.ChatSessionId != null)
         {

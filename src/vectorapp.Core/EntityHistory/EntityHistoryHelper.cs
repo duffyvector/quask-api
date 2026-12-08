@@ -14,6 +14,10 @@ public static class EntityHistoryHelper
 
     public static readonly System.Type[] HostSideTrackedTypes =
     {
+            typeof(ContactAttachment),
+            typeof(CampaignAction),
+            typeof(CampaignSubscriber),
+            typeof(Campaign),
             typeof(Appointment),
             typeof(Opportunity),
             typeof(OpportunitySource),
@@ -34,6 +38,10 @@ public static class EntityHistoryHelper
 
     public static readonly System.Type[] TenantSideTrackedTypes =
     {
+            typeof(ContactAttachment),
+            typeof(CampaignAction),
+            typeof(CampaignSubscriber),
+            typeof(Campaign),
             typeof(Appointment),
             typeof(Opportunity),
             typeof(OpportunitySource),

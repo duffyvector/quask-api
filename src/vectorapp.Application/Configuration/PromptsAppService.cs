@@ -1,4 +1,6 @@
 ﻿using vectorapp.Configuration;
+using vectorapp.Chat;
+using vectorapp.crm;
 
 using System;
 using System.Linq;
@@ -29,12 +31,18 @@ public class PromptsAppService : vectorappAppServiceBase, IPromptsAppService
     private readonly IPromptsExcelExporter _promptsExcelExporter;
     private readonly IRepository<Dataset, Guid> _lookup_datasetRepository;
 
-    public PromptsAppService(IRepository<Prompt, Guid> promptRepository, IPromptsExcelExporter promptsExcelExporter, IRepository<Dataset, Guid> lookup_datasetRepository)
+    private readonly IRepository<Contact, Guid> _lookupContactRepository;
+
+    public PromptsAppService(
+        IRepository<Prompt, Guid> promptRepository,
+        IPromptsExcelExporter promptsExcelExporter,
+        IRepository<Dataset, Guid> lookup_datasetRepository,
+        IRepository<Contact, Guid> lookupContactRepository)
     {
         _promptRepository = promptRepository;
         _promptsExcelExporter = promptsExcelExporter;
         _lookup_datasetRepository = lookup_datasetRepository;
-
+        _lookupContactRepository = lookupContactRepository;
     }
 
     public virtual async Task<PagedResultDto<GetPromptForViewDto>> GetAll(GetAllPromptsInput input)
@@ -44,7 +52,8 @@ public class PromptsAppService : vectorappAppServiceBase, IPromptsAppService
                         .Include(e => e.DatasetFk)
                     .WhereIf(!string.IsNullOrWhiteSpace(input.Filter), e => false || e.UserPrompt.Contains(input.Filter) || e.Command.Contains(input.Filter) || e.ResultSet.Contains(input.Filter))
                         .WhereIf(!string.IsNullOrWhiteSpace(input.UserPromptFilter), e => e.UserPrompt.Contains(input.UserPromptFilter))
-                        .WhereIf(input.DatasetIdFilter != null, e => e.DatasetId == input.DatasetIdFilter);
+                        .WhereIf(input.DatasetIdFilter != null, e => e.DatasetId == input.DatasetIdFilter)
+                        .WhereIf(input.ContactIdFilter != null, e => e.ContactId == input.ContactIdFilter);
 
         var pagedAndFilteredPrompts = filteredPrompts
             .OrderBy(input.Sorting ?? "id asc")
@@ -53,13 +62,20 @@ public class PromptsAppService : vectorappAppServiceBase, IPromptsAppService
         var prompts = from o in pagedAndFilteredPrompts
                       join o1 in _lookup_datasetRepository.GetAll() on o.DatasetId equals o1.Id into j1
                       from s1 in j1.DefaultIfEmpty()
+                      join o2 in _lookupContactRepository.GetAll() on o.ContactId equals o2.Id into j2
+                      from s2 in j2.DefaultIfEmpty()
 
                       select new
                       {
 
                           o.UserPrompt,
+                          o.DatasetId,
+                          o.ContactId,
+                          o.ProvidedImagesJson,
                           Id = o.Id,
                           DatasetName = s1 == null || s1.Name == null ? "" : s1.Name.ToString(),
+                          ContactFirstName = s2 == null ? "" : s2.FirstName,
+                          ContactLastName = s2 == null ? "" : s2.LastName,
                           CreationTime = o.CreationTime
                       };
 
@@ -76,10 +92,14 @@ public class PromptsAppService : vectorappAppServiceBase, IPromptsAppService
                 {
 
                     UserPrompt = o.UserPrompt,
+                    DatasetId = o.DatasetId,
+                    ContactId = o.ContactId,
                     Id = o.Id,
                 },
                 DatasetName = o.DatasetName,
-                CreationTime = o.CreationTime
+                ContactDisplayName = $"{o.ContactFirstName} {o.ContactLastName}".Trim(),
+                CreationTime = o.CreationTime,
+                Images = ProvidedImageJson.Deserialize(o.ProvidedImagesJson)
             };
 
             results.Add(res);
@@ -96,7 +116,11 @@ public class PromptsAppService : vectorappAppServiceBase, IPromptsAppService
     {
         var prompt = await _promptRepository.GetAsync(input.Id);
 
-        var output = new GetPromptForViewDto { Prompt = ObjectMapper.Map<PromptDto>(prompt) };
+        var output = new GetPromptForViewDto
+        {
+            Prompt = ObjectMapper.Map<PromptDto>(prompt),
+            Images = ProvidedImageJson.Deserialize(prompt.ProvidedImagesJson)
+        };
 
         if (output.Prompt.DatasetId != null)
         {

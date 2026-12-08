@@ -1,4 +1,5 @@
 ﻿using vectorapp.Configuration;
+using vectorapp.crm;
 
 using vectorapp.Enums;
 using System;
@@ -32,6 +33,8 @@ public class ChatSessionsAppService(
 
                         , IRepository<Dataset, Guid> lookupDatasetRepository
 
+                        , IRepository<Contact, Guid> lookupContactRepository
+
                 )
              : vectorappAppServiceBase, IChatSessionsAppService
 {
@@ -41,6 +44,8 @@ public class ChatSessionsAppService(
     private readonly IChatSessionsExcelExporter _chatSessionsExcelExporter = chatSessionsExcelExporter;
 
     private readonly IRepository<Dataset, Guid> _lookupDatasetRepository = lookupDatasetRepository;
+
+    private readonly IRepository<Contact, Guid> _lookupContactRepository = lookupContactRepository;
 
     public virtual async Task<PagedResultDto<GetChatSessionForViewDto>> GetAll(GetAllChatSessionsInput input)
     {
@@ -66,7 +71,8 @@ public class ChatSessionsAppService(
                         .WhereIf(!string.IsNullOrWhiteSpace(input.PostalCodeFilter), e => e.PostalCode.Contains(input.PostalCodeFilter))
                         .WhereIf(!string.IsNullOrWhiteSpace(input.CountyFilter), e => e.County.Contains(input.CountyFilter))
                         .WhereIf(!string.IsNullOrWhiteSpace(input.StateFilter), e => e.State.Contains(input.StateFilter))
-                        .WhereIf(input.DatasetIdFilter != null, e => e.DatasetId == input.DatasetIdFilter);
+                        .WhereIf(input.DatasetIdFilter != null, e => e.DatasetId == input.DatasetIdFilter)
+                        .WhereIf(input.ContactIdFilter != null, e => e.ContactId == input.ContactIdFilter);
 
         var pagedAndFilteredChatSessions = filteredChatSessions
             .OrderBy(input.Sorting ?? "id asc")
@@ -75,6 +81,8 @@ public class ChatSessionsAppService(
         var chatSessions = from o in pagedAndFilteredChatSessions
                            join o1 in _lookupDatasetRepository.GetAll() on o.DatasetId equals o1.Id into j1
                            from s1 in j1.DefaultIfEmpty()
+                           join o2 in _lookupContactRepository.GetAll() on o.ContactId equals o2.Id into j2
+                           from s2 in j2.DefaultIfEmpty()
 
                            select new
                            {
@@ -92,8 +100,13 @@ public class ChatSessionsAppService(
                                o.PostalCode,
                                o.County,
                                o.State,
+                               o.DatasetId,
+                               o.ContactId,
+                               o.ProvidedImagesJson,
                                Id = o.Id,
-                               DatasetName = s1 == null || s1.Name == null ? "" : s1.Name.ToString()
+                               DatasetName = s1 == null || s1.Name == null ? "" : s1.Name.ToString(),
+                               ContactFirstName = s2 == null ? "" : s2.FirstName,
+                               ContactLastName = s2 == null ? "" : s2.LastName
                            };
 
         var totalCount = await filteredChatSessions.CountAsync();
@@ -121,9 +134,13 @@ public class ChatSessionsAppService(
                     PostalCode = o.PostalCode,
                     County = o.County,
                     State = o.State,
+                    DatasetId = o.DatasetId,
+                    ContactId = o.ContactId,
                     Id = o.Id,
                 },
-                DatasetName = o.DatasetName
+                DatasetName = o.DatasetName,
+                ContactDisplayName = FormatContactName(o.ContactFirstName, o.ContactLastName),
+                Images = ProvidedImageJson.Deserialize(o.ProvidedImagesJson)
             };
 
             results.Add(res);
@@ -141,11 +158,18 @@ public class ChatSessionsAppService(
         var chatSession = await _chatSessionRepository.GetAsync(input.Id);
 
         var output = new GetChatSessionForViewDto { ChatSession = ObjectMapper.Map<ChatSessionDto>(chatSession) };
+        output.Images = ProvidedImageJson.Deserialize(chatSession.ProvidedImagesJson);
 
         if (output.ChatSession.DatasetId != null)
         {
             var _lookupDataset = await _lookupDatasetRepository.FirstOrDefaultAsync((Guid)output.ChatSession.DatasetId);
             output.DatasetName = _lookupDataset?.Name.ToString();
+        }
+
+        if (chatSession.ContactId.HasValue)
+        {
+            var contact = await _lookupContactRepository.FirstOrDefaultAsync(chatSession.ContactId.Value);
+            output.ContactDisplayName = FormatContactName(contact?.FirstName, contact?.LastName);
         }
 
         return output;
@@ -232,7 +256,8 @@ public class ChatSessionsAppService(
                     .WhereIf(!string.IsNullOrWhiteSpace(input.CountyFilter), e => e.County.Contains(input.CountyFilter))
                     .WhereIf(!string.IsNullOrWhiteSpace(input.StateFilter), e => e.State.Contains(input.StateFilter))
                     .WhereIf(!string.IsNullOrWhiteSpace(input.DatasetNameFilter), e => e.DatasetFk != null && e.DatasetFk.Name == input.DatasetNameFilter)
-                    .WhereIf(input.DatasetIdFilter != null, e => e.DatasetId == input.DatasetIdFilter);
+                    .WhereIf(input.DatasetIdFilter != null, e => e.DatasetId == input.DatasetIdFilter)
+                    .WhereIf(input.ContactIdFilter != null, e => e.ContactId == input.ContactIdFilter);
 
         var query = (from o in filteredChatSessions
                      join o1 in _lookupDatasetRepository.GetAll() on o.DatasetId equals o1.Id into j1
@@ -301,6 +326,43 @@ public class ChatSessionsAppService(
     public async Task<List<string>> GetChatSessionExcelColumnsToExcel()
     {
         return await Task.FromResult(EntityExportHelper.GetEntityColumnNames<ChatSessionDto>());
+    }
+
+    [AbpAuthorize(AppPermissions.Pages_ChatSessions)]
+    public async Task<PagedResultDto<ChatSessionContactLookupTableDto>> GetAllContactForLookupTable(GetAllForLookupTableInput input)
+    {
+        var query = _lookupContactRepository.GetAll().WhereIf(
+            !string.IsNullOrWhiteSpace(input.Filter),
+            e => (e.FirstName != null && e.FirstName.Contains(input.Filter))
+                || (e.LastName != null && e.LastName.Contains(input.Filter))
+                || ((e.FirstName + " " + e.LastName).Contains(input.Filter)));
+
+        var totalCount = await query.CountAsync();
+
+        var contactList = await query
+            .OrderBy(input.Sorting ?? "lastName asc")
+            .PageBy(input)
+            .ToListAsync();
+
+        var lookupTableDtoList = new List<ChatSessionContactLookupTableDto>();
+        foreach (var contact in contactList)
+        {
+            lookupTableDtoList.Add(new ChatSessionContactLookupTableDto
+            {
+                Id = contact.Id.ToString(),
+                DisplayName = FormatContactName(contact.FirstName, contact.LastName)
+            });
+        }
+
+        return new PagedResultDto<ChatSessionContactLookupTableDto>(
+            totalCount,
+            lookupTableDtoList
+        );
+    }
+
+    private static string FormatContactName(string firstName, string lastName)
+    {
+        return $"{firstName} {lastName}".Trim();
     }
 
 }

@@ -1995,6 +1995,9 @@ namespace vectorapp.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
 
+                    b.Property<string>("ProvidedImagesJson")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("StateAtSend")
                         .HasColumnType("int");
 
@@ -2039,6 +2042,9 @@ namespace vectorapp.Migrations
 
                     b.Property<string>("CollectedFieldsJson")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid?>("ContactId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<int>("ConversationState")
                         .HasColumnType("int");
@@ -2103,6 +2109,9 @@ namespace vectorapp.Migrations
                     b.Property<DateTime?>("PreferredAppointmentDateTime")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("ProvidedImagesJson")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("State")
                         .HasMaxLength(2)
                         .HasColumnType("nvarchar(2)");
@@ -2121,6 +2130,8 @@ namespace vectorapp.Migrations
                         .HasColumnType("nvarchar(500)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ContactId");
 
                     b.HasIndex("DatasetId");
 
@@ -2542,7 +2553,13 @@ namespace vectorapp.Migrations
                     b.Property<Guid?>("EmailTemplateId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsHidden")
                         .HasColumnType("bit");
 
                     b.Property<DateTime?>("LastModificationTime")
@@ -2584,6 +2601,9 @@ namespace vectorapp.Migrations
 
                     b.Property<int?>("TenantId")
                         .HasColumnType("int");
+
+                    b.Property<bool>("UseWithContact")
+                        .HasColumnType("bit");
 
                     b.HasKey("Id");
 
@@ -2995,6 +3015,95 @@ namespace vectorapp.Migrations
                     b.HasIndex("TenantId");
 
                     b.ToTable("ExportJobExecutions");
+                });
+
+            modelBuilder.Entity("vectorapp.Configuration.Group", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("CreatorUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long?>("DeleterUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("DeletionTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModificationTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("LastModifierUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int?>("TenantId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TenantId");
+
+                    b.ToTable("Groups");
+                });
+
+            modelBuilder.Entity("vectorapp.Configuration.GroupMember", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("CreatorUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long?>("DeleterUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("DeletionTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("GroupId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModificationTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("LastModifierUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("TenantId")
+                        .HasColumnType("int");
+
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("GroupId");
+
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("GroupMembers");
                 });
 
             modelBuilder.Entity("vectorapp.Configuration.HTMLTemplate", b =>
@@ -3640,6 +3749,9 @@ namespace vectorapp.Migrations
                     b.Property<string>("Command")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<Guid?>("ContactId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<DateTime>("CreationTime")
                         .HasColumnType("datetime2");
 
@@ -3664,6 +3776,9 @@ namespace vectorapp.Migrations
                     b.Property<long?>("LastModifierUserId")
                         .HasColumnType("bigint");
 
+                    b.Property<string>("ProvidedImagesJson")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("ResultSet")
                         .HasColumnType("nvarchar(max)");
 
@@ -3675,6 +3790,8 @@ namespace vectorapp.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ContactId");
 
                     b.HasIndex("DatasetId");
 
@@ -4758,6 +4875,272 @@ namespace vectorapp.Migrations
                     b.ToTable("Appointments");
                 });
 
+            modelBuilder.Entity("vectorapp.crm.Campaign", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("CampaignEntityType")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CampaignStatus")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CampaignType")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("CreatorUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long?>("DeleterUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("DeletionTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModificationTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("LastModifierUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<int?>("TenantId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TenantId");
+
+                    b.ToTable("Campaigns");
+                });
+
+            modelBuilder.Entity("vectorapp.crm.CampaignAction", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("ActionType")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("CampaignId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("CreatorUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("Day")
+                        .HasColumnType("int");
+
+                    b.Property<long?>("DeleterUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("DeletionTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<Guid?>("EmailTemplateId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("GroupId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("GroupOrUser")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModificationTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("LastModifierUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<Guid?>("MessageTemplateId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("MoveToCampaignId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("TaskDueDays")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TaskDueTime")
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<int>("TaskStatus")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TaskSubject")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<long?>("TaskUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int?>("TenantId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Time")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CampaignId");
+
+                    b.HasIndex("EmailTemplateId");
+
+                    b.HasIndex("GroupId");
+
+                    b.HasIndex("MessageTemplateId");
+
+                    b.HasIndex("MoveToCampaignId");
+
+                    b.HasIndex("TaskUserId");
+
+                    b.HasIndex("TenantId");
+
+                    b.ToTable("CampaignActions");
+                });
+
+            modelBuilder.Entity("vectorapp.crm.CampaignAudience", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("AddType")
+                        .HasColumnType("int");
+
+                    b.Property<long?>("AddedByUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<Guid?>("CampaignId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("ContactId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("CreatorUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long?>("DeleterUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("DeletionTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("ExitDtm")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModificationTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("LastModifierUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<bool>("Success")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("SuccessRelatedId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("TenantId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AddedByUserId");
+
+                    b.HasIndex("CampaignId");
+
+                    b.HasIndex("ContactId");
+
+                    b.HasIndex("TenantId");
+
+                    b.ToTable("CampaignAudiences");
+                });
+
+            modelBuilder.Entity("vectorapp.crm.CampaignSubscriber", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("ContactId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("CreatorUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long?>("DeleterUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("DeletionTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModificationTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("LastModifierUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long?>("SubscriberUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int?>("TenantId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ContactId");
+
+                    b.HasIndex("SubscriberUserId");
+
+                    b.HasIndex("TenantId");
+
+                    b.ToTable("CampaignSubscribers");
+                });
+
             modelBuilder.Entity("vectorapp.crm.CommunicationThread", b =>
                 {
                     b.Property<Guid>("Id")
@@ -5031,6 +5414,83 @@ namespace vectorapp.Migrations
                     b.HasIndex("TenantId");
 
                     b.ToTable("Contacts");
+                });
+
+            modelBuilder.Entity("vectorapp.crm.ContactAttachment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("BlobUrl")
+                        .IsRequired()
+                        .HasMaxLength(2048)
+                        .HasColumnType("nvarchar(2048)");
+
+                    b.Property<Guid?>("ContactId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ContentType")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("CreatorUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long?>("DeleterUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("DeletionTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<Guid?>("File")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<long>("FileSize")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Filename")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModificationTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("LastModifierUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<Guid>("RelatedId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("RelatedType")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Tags")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<int?>("TenantId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ContactId");
+
+                    b.HasIndex("TenantId");
+
+                    b.ToTable("ContactAttachments");
                 });
 
             modelBuilder.Entity("vectorapp.crm.ContactInformation", b =>
@@ -6034,11 +6494,18 @@ namespace vectorapp.Migrations
 
             modelBuilder.Entity("vectorapp.Chat.ChatSession", b =>
                 {
+                    b.HasOne("vectorapp.crm.Contact", "ContactFk")
+                        .WithMany()
+                        .HasForeignKey("ContactId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("vectorapp.Configuration.Dataset", "DatasetFk")
                         .WithMany()
                         .HasForeignKey("DatasetId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("ContactFk");
 
                     b.Navigation("DatasetFk");
                 });
@@ -6139,6 +6606,25 @@ namespace vectorapp.Migrations
                     b.Navigation("ExportJobFk");
                 });
 
+            modelBuilder.Entity("vectorapp.Configuration.GroupMember", b =>
+                {
+                    b.HasOne("vectorapp.Configuration.Group", "GroupFk")
+                        .WithMany()
+                        .HasForeignKey("GroupId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("vectorapp.Authorization.Users.User", "UserFk")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("GroupFk");
+
+                    b.Navigation("UserFk");
+                });
+
             modelBuilder.Entity("vectorapp.Configuration.HTMLTemplate", b =>
                 {
                     b.HasOne("vectorapp.Configuration.TemplateRecordType", "TemplateRecordTypeFk")
@@ -6216,9 +6702,16 @@ namespace vectorapp.Migrations
 
             modelBuilder.Entity("vectorapp.Configuration.Prompt", b =>
                 {
+                    b.HasOne("vectorapp.crm.Contact", "ContactFk")
+                        .WithMany()
+                        .HasForeignKey("ContactId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("vectorapp.Configuration.Dataset", "DatasetFk")
                         .WithMany()
                         .HasForeignKey("DatasetId");
+
+                    b.Navigation("ContactFk");
 
                     b.Navigation("DatasetFk");
                 });
@@ -6325,6 +6818,83 @@ namespace vectorapp.Migrations
                     b.Navigation("SetterFk");
                 });
 
+            modelBuilder.Entity("vectorapp.crm.CampaignAction", b =>
+                {
+                    b.HasOne("vectorapp.crm.Campaign", "CampaignFk")
+                        .WithMany()
+                        .HasForeignKey("CampaignId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("vectorapp.Configuration.HTMLTemplate", "EmailTemplateFk")
+                        .WithMany()
+                        .HasForeignKey("EmailTemplateId");
+
+                    b.HasOne("vectorapp.Configuration.Group", "GroupFk")
+                        .WithMany()
+                        .HasForeignKey("GroupId");
+
+                    b.HasOne("vectorapp.Configuration.MessageTemplate", "MessageTemplateFk")
+                        .WithMany()
+                        .HasForeignKey("MessageTemplateId");
+
+                    b.HasOne("vectorapp.crm.Campaign", "MoveToCampaignFk")
+                        .WithMany()
+                        .HasForeignKey("MoveToCampaignId");
+
+                    b.HasOne("vectorapp.Authorization.Users.User", "TaskUserFk")
+                        .WithMany()
+                        .HasForeignKey("TaskUserId");
+
+                    b.Navigation("CampaignFk");
+
+                    b.Navigation("EmailTemplateFk");
+
+                    b.Navigation("GroupFk");
+
+                    b.Navigation("MessageTemplateFk");
+
+                    b.Navigation("MoveToCampaignFk");
+
+                    b.Navigation("TaskUserFk");
+                });
+
+            modelBuilder.Entity("vectorapp.crm.CampaignAudience", b =>
+                {
+                    b.HasOne("vectorapp.Authorization.Users.User", "AddedByUserFk")
+                        .WithMany()
+                        .HasForeignKey("AddedByUserId");
+
+                    b.HasOne("vectorapp.crm.Campaign", "CampaignFk")
+                        .WithMany()
+                        .HasForeignKey("CampaignId");
+
+                    b.HasOne("vectorapp.crm.Contact", "ContactFk")
+                        .WithMany()
+                        .HasForeignKey("ContactId");
+
+                    b.Navigation("AddedByUserFk");
+
+                    b.Navigation("CampaignFk");
+
+                    b.Navigation("ContactFk");
+                });
+
+            modelBuilder.Entity("vectorapp.crm.CampaignSubscriber", b =>
+                {
+                    b.HasOne("vectorapp.crm.Contact", "ContactFk")
+                        .WithMany()
+                        .HasForeignKey("ContactId");
+
+                    b.HasOne("vectorapp.Authorization.Users.User", "SubscriberUserFk")
+                        .WithMany()
+                        .HasForeignKey("SubscriberUserId");
+
+                    b.Navigation("ContactFk");
+
+                    b.Navigation("SubscriberUserFk");
+                });
+
             modelBuilder.Entity("vectorapp.crm.CommunicationThread", b =>
                 {
                     b.HasOne("vectorapp.crm.Contact", "ContactFk")
@@ -6359,6 +6929,15 @@ namespace vectorapp.Migrations
                     b.Navigation("DefaultOwnerFk");
 
                     b.Navigation("ProvisionUserFk");
+                });
+
+            modelBuilder.Entity("vectorapp.crm.ContactAttachment", b =>
+                {
+                    b.HasOne("vectorapp.crm.Contact", "ContactFk")
+                        .WithMany()
+                        .HasForeignKey("ContactId");
+
+                    b.Navigation("ContactFk");
                 });
 
             modelBuilder.Entity("vectorapp.crm.ContactInformation", b =>
